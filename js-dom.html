@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 10: Веб-програмування та інтерактивні сторінки — JavaScript і DOM</title>
+  <meta name="description" content="Інтерактивний урок для 10–11 класів: основи JavaScript, об’єктна модель документа (DOM), пошук елементів (querySelector), зміна вмісту та класів, події (addEventListener) та інтерактивна DOM-лабораторія.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts: Space Grotesk, Work Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Таблиці стилів -->
+  <link rel="stylesheet" href="styles/main.css?v=9">
+  <link rel="stylesheet" href="styles/hero.css?v=9">
+  <link rel="stylesheet" href="styles/modules.css?v=9">
+  <link rel="stylesheet" href="styles/dom-lesson.css?v=1">
+  <link rel="stylesheet" href="styles/responsive.css?v=9">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Stats Ribbon -->
+  <div class="stats-ribbon">
+    <div class="container stats-ribbon-content">
+      <div>
+        <span class="pulse-dot"></span>
+        Урок №10 · Тема «Веб-програмування та інтерактивні сторінки. Об’єктна модель документа (DOM)»
+      </div>
+      <div>
+        Інформатика 10–11 класи · Розділ 4 «Вебпрограмування» (§ 4.1–4.2)
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <div class="header-brand-group">
+        <a href="index.html" class="header-logo" title="На головну сторінку курсу">
+          <span class="logo-badge">&lt;/&gt;</span>
+          <span>ВЕБТЕХНОЛОГІЇ</span>
+        </a>
+
+        <!-- Випадаюче меню всіх уроків курсу -->
+        <div class="course-dropdown" id="courseDropdown">
+          <button class="course-dropdown-btn" id="courseDropdownBtn" type="button" aria-expanded="false" title="Переглянути всі уроки курсу (15 тем)">
+            <span class="course-btn-icon" aria-hidden="true">📚</span>
+            <span class="course-btn-text">Уроки курсу</span>
+            <span class="course-btn-badge" aria-label="15 уроків">15</span>
+            <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="course-dropdown-menu" id="courseDropdownMenu" role="dialog" aria-modal="true" aria-label="Навчальна програма курсу">
+            <div class="marquee-menu-topbar">
+              <div class="marquee-menu-title-group">
+                <h2 class="marquee-menu-main-title">📚 Навчальна програма курсу «Вебтехнології»</h2>
+                <span class="marquee-menu-badge">10–11 класи · 15 уроків</span>
+              </div>
+              <button class="marquee-menu-close-btn" id="courseDropdownCloseBtn" type="button" aria-label="Закрити меню">
+                <span>ЗАКРИТИ</span>
+                <span>✕</span>
+              </button>
+            </div>
+
+            <div class="marquee-menu-body">
+              <div class="marquee-menu-items-scroll">
+                <a href="index.html" class="course-dropdown-item" data-num="01" data-title="Урок 1: Тренди вебдизайну та структура сайту" data-topics="Основні тренди у веб-дизайні. Види сайтів та цільова аудиторія. Інструменти веб-розробника." data-icon="🎨" data-img="img/preview-lesson-1.png" data-badge="Розділ 1 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">01</span><span class="item-title">1. Тренди вебдизайну та структура</span></div>
+                  <span class="lesson-tag">Розділ 1</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span></div></div>
+                </a>
+                <a href="html-basics.html" class="course-dropdown-item" data-num="02" data-title="Урок 2: Основи мови HTML5" data-topics="Мова гіпертекстової розмітки. Структура HTML-документа, розмітка тексту та гіперпосилання." data-icon="📄" data-img="img/preview-lesson-2.png" data-badge="Розділ 2 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">02</span><span class="item-title">2. Основи мови HTML5</span></div>
+                  <span class="lesson-tag">Розділ 2</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span></div></div>
+                </a>
+                <a href="css-basics.html" class="course-dropdown-item" data-num="03" data-title="Урок 3: Каскадні таблиці стилів CSS" data-topics="Каскадні таблиці стилів. Підключення CSS, базові селектори та стилі тексту." data-icon="🎯" data-img="img/preview-lesson-3.png" data-badge="Розділ 3 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">03</span><span class="item-title">3. Каскадні таблиці стилів CSS</span></div>
+                  <span class="lesson-tag">Розділ 3</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span></div></div>
+                </a>
+                <a href="box-model.html" class="course-dropdown-item" data-num="04" data-title="Урок 4: Блочна модель верстки" data-topics="Проектування та верстка веб-сторінок. Блочна модель верстки (Box Model)." data-icon="📦" data-img="img/preview-lesson-4.png" data-badge="Розділ 4 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">04</span><span class="item-title">4. Блочна модель верстки</span></div>
+                  <span class="lesson-tag">Розділ 4</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span></div></div>
+                </a>
+                <a href="responsive-design.html" class="course-dropdown-item" data-num="05" data-title="Урок 5: Адаптивна верстка" data-topics="Адаптивна верстка. Viewport, медіазапити @media та flex-direction." data-icon="📱" data-img="img/preview-lesson-5.png" data-badge="Розділ 5 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">05</span><span class="item-title">5. Адаптивна верстка</span></div>
+                  <span class="lesson-tag">Розділ 5</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span></div></div>
+                </a>
+                <a href="cross-browser-optimization.html" class="course-dropdown-item" data-num="06" data-title="Урок 6: Кросбраузерність та оптимізація" data-topics="Кросбраузерність. Рушії браузерів, вендорні префікси, @supports, формати WebP/AVIF, lazy loading та мініфікація." data-icon="🌐" data-img="img/preview-lesson-6.svg" data-badge="Розділ 6 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">06</span><span class="item-title">6. Кросбраузерність та оптимізація</span></div>
+                  <span class="lesson-tag">Розділ 6</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span></div></div>
+                </a>
+                <a href="web-graphics.html" class="course-dropdown-item" data-num="07" data-title="Урок 7: Графіка для веб-середовища" data-topics="Графіка для веб-середовища. Формати зображень, SVG, WebP, AVIF, оптимізація та авторські права." data-icon="🖼️" data-img="img/preview-lesson-7.svg" data-badge="Розділ 7 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">07</span><span class="item-title">7. Графіка для веб-середовища</span></div>
+                  <span class="lesson-tag">Розділ 7</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span></div></div>
+                </a>
+                <a href="web-multimedia.html" class="course-dropdown-item" data-num="08" data-title="Урок 8: Мультимедіа на веб-сторінках" data-topics="Аудіо та відео в HTML5 (теги audio, video, source, track), MIME-типи, кодеки та інтерактивна медіа-студія." data-icon="🎬" data-img="img/preview-lesson-8.svg" data-badge="Розділ 8 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">08</span><span class="item-title">8. Мультимедіа на веб-сторінках</span></div>
+                  <span class="lesson-tag">Розділ 8</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span></div></div>
+                </a>
+                <a href="css-animations.html" class="course-dropdown-item" data-num="09" data-title="Урок 9: Анімаційні ефекти та переходи" data-topics="Анімаційні ефекти. CSS-переходи (transition), трансформації (transform), ключові кадри (@keyframes) та Практична №8." data-icon="✨" data-img="img/preview-lesson-9.svg" data-badge="Розділ 9 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">09</span><span class="item-title">9. Анімаційні ефекти та переходи</span></div>
+                  <span class="lesson-tag">Розділ 9</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span></div></div>
+                </a>
+                <a href="js-dom.html" class="course-dropdown-item active" data-num="10" data-title="Урок 10: Веб-програмування та інтерактивні сторінки" data-topics="Основи JavaScript, об’єктна модель документа (DOM), пошук елементів, події (addEventListener) та інтерактивна DOM-лабораторія." data-icon="⚡" data-img="img/preview-lesson-10.svg" data-badge="Поточний урок" data-status="current">
+                  <div class="item-left"><span class="item-num">10</span><span class="item-title">10. Веб-програмування та DOM</span></div>
+                  <span class="lesson-tag current">Поточний</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="11" data-title="Урок 11: Валідація та збереження даних форм" data-topics="Валідація та збереження даних форм. Елементи інтерактивних веб-форм." data-icon="📋" data-img="" data-badge="Розділ 11 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">11</span><span class="item-title">11. Інтерактивні веб-форми</span></div>
+                  <span class="lesson-tag upcoming">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · </span><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="12" data-title="Урок 12: Клієнт-сервер, бази даних та API" data-topics="Веб-сервер та база даних. Взаємодія клієнт-сервер. Прикладний програмний інтерфейс (API)." data-icon="🗄️" data-img="" data-badge="Розділ 12 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">12</span><span class="item-title">12. Веб-сервер, бази даних та API</span></div>
+                  <span class="lesson-tag upcoming">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗИ ДАНИХ · HTTP · API · FETCH · </span><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗИ ДАНИХ · HTTP · API · FETCH · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="13" data-title="Урок 13: Ергономіка, юзабіліті та доступність" data-topics="Правила ергономічного розміщення відомостей на веб-сторінці. Оцінка юзабіліті та доступності." data-icon="👁️" data-img="" data-badge="Розділ 13 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">13</span><span class="item-title">13. Юзабіліті та доступність</span></div>
+                  <span class="lesson-tag upcoming">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 13 · ЮЗАБІЛІТІ ТА ЕРГОНОМІКА · A11Y · ДОСТУПНІСТЬ · </span><span>УРОК 13 · ЮЗАБІЛІТІ ТА ЕРГОНОМІКА · A11Y · ДОСТУПНІСТЬ · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="14" data-title="Урок 14: Пошукова оптимізація та хостинг" data-topics="Пошукова оптимізація та просування веб-сайтів. Хостинг сайту, публікація в мережі Інтернет." data-icon="🚀" data-img="" data-badge="Розділ 14 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">14</span><span class="item-title">14. SEO-оптимізація та хостинг</span></div>
+                  <span class="lesson-tag upcoming">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · ХОСТИНГ · GITHUB PAGES · </span><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · ХОСТИНГ · GITHUB PAGES · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="15" data-title="Урок 15: Захист учнівських проєктів" data-topics="Захист учнівських проектів. Повторення і систематизація знань. Тематичне та семестрове оцінювання." data-icon="🏆" data-img="" data-badge="Розділ 15 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">15</span><span class="item-title">15. Захист учнівських проєктів</span></div>
+                  <span class="lesson-tag upcoming">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 15 · ЗАХИСТ ПРОЄКТІВ · ПРЕЗЕНТАЦІЯ · ОЦІНЮВАННЯ · </span><span>УРОК 15 · ЗАХИСТ ПРОЄКТІВ · ПРЕЗЕНТАЦІЯ · ОЦІНЮВАННЯ · </span></div></div>
+                </a>
+              </div>
+
+              <div class="marquee-menu-preview-panel">
+                <div class="preview-card-box" id="menuPreviewBox">
+                  <div class="preview-card-visual" id="previewLessonVisual">
+                    <img src="img/preview-lesson-10.svg" alt="Урок 10: Веб-програмування та інтерактивні сторінки" class="preview-card-img" loading="lazy" decoding="async">
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                    <span id="previewLessonBadge" class="lesson-tag current">Поточний урок</span>
+                    <span id="previewLessonNum" style="font-family: var(--font-mono); font-weight: 800;">УРОК #10</span>
+                  </div>
+                  <h3 id="previewLessonTitle" style="margin: 0; font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.3;">Урок 10: Веб-програмування та інтерактивні сторінки</h3>
+                  <p id="previewLessonTopics" style="margin: 0; font-size: 0.92rem; line-height: 1.5;">Основи JavaScript, об’єктна модель документа (DOM), пошук елементів, події (addEventListener) та інтерактивна DOM-лабораторія.</p>
+                  <a id="previewLessonBtn" href="js-dom.html" class="btn btn-primary" style="margin-top: 0.5rem; text-align: center; justify-content: center; width: 100%;">Перейти до уроку →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Зміст поточного уроку (десктоп) та мобільне меню -->
+      <nav class="header-nav" aria-label="Зміст уроку">
+        <ul class="nav-links" id="navLinks">
+          <li class="mobile-only-section">
+            <div class="mobile-nav-group-title">📚 Усі уроки курсу</div>
+            <ul class="mobile-nav-list">
+              <li><a href="index.html" class="mobile-nav-item">Урок 1: Вебдизайн та структура</a></li>
+              <li><a href="html-basics.html" class="mobile-nav-item">Урок 2: Основи мови HTML5</a></li>
+              <li><a href="css-basics.html" class="mobile-nav-item">Урок 3: Каскадні таблиці стилів CSS</a></li>
+              <li><a href="box-model.html" class="mobile-nav-item">Урок 4: Блочна модель верстки</a></li>
+              <li><a href="responsive-design.html" class="mobile-nav-item">Урок 5: Адаптивна верстка</a></li>
+              <li><a href="cross-browser-optimization.html" class="mobile-nav-item">Урок 6: Кросбраузерність та оптимізація</a></li>
+              <li><a href="web-graphics.html" class="mobile-nav-item">Урок 7: Графіка для веб-середовища</a></li>
+              <li><a href="web-multimedia.html" class="mobile-nav-item">Урок 8: Мультимедіа на веб-сторінках</a></li>
+              <li><a href="css-animations.html" class="mobile-nav-item">Урок 9: Анімаційні ефекти та переходи</a></li>
+              <li><a href="js-dom.html" class="mobile-nav-item active">Урок 10: Веб-програмування та DOM ★</a></li>
+            </ul>
+          </li>
+
+          <li class="mobile-nav-group-title">📌 Зміст цього уроку</li>
+          <li><a href="#hero" class="nav-link active">Вступ</a></li>
+          <li><a href="#dom-tree" class="nav-link">1. DOM-дерево</a></li>
+          <li><a href="#js-basics" class="nav-link">2. JS і пошук</a></li>
+          <li><a href="#dom-manipulation" class="nav-link">3. Зміна DOM</a></li>
+          <li><a href="#dom-events" class="nav-link">4. Події</a></li>
+          <li><a href="#practical-work" class="nav-link nav-link-highlight">🛠️ Лабораторія</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#practical-work" class="header-quick-prac-btn" title="Перейти до інтерактивної DOM-лабораторії">🛠️ Лабораторія</a>
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" title="Перемкнути тему">НІЧ 🌙</button>
+        <button id="burgerMenuBtn" class="burger-menu-btn" type="button" aria-label="Відкрити меню навігації">МЕНЮ ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION: ВЕБ-ПРОГРАМУВАННЯ, JAVASCRIPT ТА DOM
+         ===================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-pulse"></span>
+            <span>Урок 10 · JavaScript та Об’єктна модель документа DOM (§ 4.1–4.2)</span>
+          </div>
+
+          <h1 class="hero-title">
+            Веб-програмування та <span class="text-gradient">живий DOM</span>
+          </h1>
+
+          <p class="hero-description">
+            <strong>HTML</strong> створює скелет сторінки, <strong>CSS</strong> відповідає за її стиль, а <strong>JavaScript + DOM</strong> — це її «мозок і нервова система». Саме вони дозволяють сайту реагувати на кліки, змінювати текст, додавати нові блоки та працювати без перезавантаження сторінки. Урок побудований для <strong>самостійного вивчення</strong>: до кожної ідеї додано візуальну схему та живий тренажер!
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#dom-tree" class="btn btn-primary btn-lg">
+              <span>Почати вивчення</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+            <a href="#dom-events" class="btn btn-secondary btn-lg">
+              <span>⚡ Події та спливання</span>
+            </a>
+            <a href="#practical-work" class="btn btn-practical-highlight btn-lg">
+              <span>🛠️ DOM-лабораторія</span>
+            </a>
+          </div>
+
+          <div class="hero-highlight-boxes">
+            <div class="highlight-box">
+              <span class="box-value">DOM-дерево</span>
+              <span class="box-label">HTML-теги як живі об’єкти в пам’яті</span>
+            </div>
+            <div class="highlight-box">
+              <span class="box-value">querySelector</span>
+              <span class="box-label">Пошук будь-якого тегу за CSS-селектором</span>
+            </div>
+            <div class="highlight-box">
+              <span class="box-value">addEventListener</span>
+              <span class="box-label">Реакція на кліки, ввід і клавіатуру</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Права колонка: Живий демонстратор «JS оживляє DOM» -->
+        <div class="dom-hero-card">
+          <div class="dom-hero-topbar">
+            <div class="dom-hero-dots">
+              <span style="background: #ff4732;"></span>
+              <span style="background: #facc15;"></span>
+              <span style="background: #10b981;"></span>
+            </div>
+            <span>JS + DOM ENGINE · LIVE DEMO</span>
+          </div>
+
+          <div class="dom-hero-body">
+            <div class="hero-dom-pills" role="group" aria-label="Режими демонстрації DOM">
+              <button type="button" class="hero-dom-btn active" data-dom-mode="text">1. textContent</button>
+              <button type="button" class="hero-dom-btn" data-dom-mode="style">2. classList</button>
+              <button type="button" class="hero-dom-btn" data-dom-mode="create">3. createElement</button>
+            </div>
+
+            <div class="dom-hero-stage">
+              <div class="hero-dom-preview" id="heroDomCard">
+                <div class="hero-dom-preview-head">
+                  <h3 class="hero-dom-preview-title" id="heroDomTitle">Статична HTML-картка</h3>
+                  <button type="button" class="hero-dom-action-btn" id="heroDomRunBtn">▶ Змінити текст</button>
+                </div>
+                <p style="margin:0; font-size:0.84rem; color:#334155;">
+                  Натискай кнопки зверху або зелену кнопку — JavaScript змінює цю картку через DOM миттєво:
+                </p>
+                <div class="hero-dom-tags" id="heroDomTags">
+                  <span class="hero-dom-tag">#HTML5</span>
+                  <span class="hero-dom-tag">#CSS3</span>
+                </div>
+              </div>
+            </div>
+
+            <pre style="margin:0;"><code id="heroDomCode" style="font-size:0.8rem;"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Інформаційна стрічка фактів -->
+    <div class="stats-ribbon">
+      <div class="container stats-ribbon-grid">
+        <div class="stat-item">
+          <span class="stat-num">10 днів</span>
+          <span class="stat-text">саме за стільки Брендан Айк у 1995 році створив першу версію JavaScript для браузера Netscape</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">№1 у світі (~66%)</span>
+          <span class="stat-text">JavaScript утримує лідерство за рейтингом Stack Overflow 2025, а разом із TypeScript лідирує і на DOU</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">0 плагінів</span>
+          <span class="stat-text">JavaScript вбудований у кожен сучасний браузер — сторінки працюють одразу на ПК і смартфонах</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         РОЗДІЛ 1: ОБ’ЄКТНА МОДЕЛЬ ДОКУМЕНТА (DOM) — § 4.1 ПІДРУЧНИКА
+         ===================================================================== -->
+    <section class="section" id="dom-tree">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Розділ 1 · § 4.1 Підручника (с. 104–106)</span>
+          <h2 class="section-title">Що таке <span class="text-gradient">DOM-дерево</span>?</h2>
+          <p class="section-subtitle">
+            <strong>DOM</strong> (<em>Document Object Model</em> — Об’єктна модель документа) — це програмний інтерфейс (API), який перетворює звичайний текст HTML-файлу на <strong>дерево живих об’єктів</strong> у пам’яті браузера.
+          </p>
+        </div>
+
+        <div class="callout callout-definition">
+          <div class="callout-header">💡 Проста аналогія для самостійного розуміння</div>
+          <p style="margin-bottom:0;">
+            Уявіть <strong>HTML-код як архітектурне креслення</strong> будинку на папері. Коли браузер відкриває сторінку, він за цим кресленням «будує» реальний інтерактивний макет — <strong>DOM-дерево</strong>. Кожна кімната (<code>&lt;body&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;button&gt;</code>) стає окремим об’єктом із пультом керування. JavaScript бере цей пульт і може ввімкнути світло, переставити меблі або добудувати нову кімнату — і ви бачите зміни миттєво, <strong>без перезавантаження сторінки</strong>!
+          </p>
+        </div>
+
+        <!-- Наочна схема-конвеєр HTML -> Парсер -> DOM -> JS -> UI -->
+        <div class="dom-pipeline-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="margin:0; font-size:1.25rem;">🔄 Як браузер перетворює HTML на інтерактивну сторінку</h3>
+            <span class="badge badge-blue">Схема-конвеєр</span>
+          </div>
+          <div class="dom-pipeline-grid" role="list" aria-label="Етапи роботи DOM">
+            <div class="dom-pipeline-step" role="listitem">
+              <span class="dom-pipeline-num">1</span>
+              <strong>HTML-текст</strong>
+              <span>Звичайний файл <code>index.html</code> із тегами.</span>
+            </div>
+            <div class="dom-pipeline-arrow" aria-hidden="true">→</div>
+            <div class="dom-pipeline-step" role="listitem">
+              <span class="dom-pipeline-num">2</span>
+              <strong>Парсер браузера</strong>
+              <span>Читає теги згори вниз і будує зв’язки «батько ↔ дитина».</span>
+            </div>
+            <div class="dom-pipeline-arrow" aria-hidden="true">→</div>
+            <div class="dom-pipeline-step" role="listitem">
+              <span class="dom-pipeline-num">3</span>
+              <strong>DOM-дерево</strong>
+              <span>Об’єкти в пам’яті від кореня <code>document</code>.</span>
+            </div>
+            <div class="dom-pipeline-arrow" aria-hidden="true">→</div>
+            <div class="dom-pipeline-step" role="listitem">
+              <span class="dom-pipeline-num">4</span>
+              <strong>JavaScript-код</strong>
+              <span>Знаходить вузол і змінює текст, класи чи теги.</span>
+            </div>
+            <div class="dom-pipeline-arrow" aria-hidden="true">→</div>
+            <div class="dom-pipeline-step" role="listitem">
+              <span class="dom-pipeline-num">5</span>
+              <strong>Оновлений екран</strong>
+              <span>Браузер миттєво перемальовує змінену частину UI.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ВІДЖЕТ №1: Інтерактивний інспектор DOM-дерева (за рис. 4.1–4.2 с. 104–105) -->
+        <div class="dom-inspector-shell">
+          <div class="dom-inspector-header">
+            <div>
+              <span class="badge badge-yellow" style="margin-bottom:0.35rem;">Віджет №1 · За рис. 4.1–4.2 підручника (с. 104–105)</span>
+              <h3 style="margin:0; color:#ffffff; font-size:1.2rem;">🌳 Інтерактивний інспектор DOM-дерева</h3>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; color:#cbd5e1;">
+              Клікніть по будь-якому тегу в коді або вузлу на дереві:
+            </span>
+          </div>
+
+          <div class="dom-inspector-grid">
+            <!-- Зліва: клікабельна HTML-розмітка -->
+            <div class="dom-code-pane" aria-label="HTML-код прикладу">
+              <div style="font-size:0.74rem; color:#94a3b8; margin-bottom:0.35rem;">index.html (натисніть рядок):</div>
+              <button type="button" class="dom-code-line" data-dom-node="document">&lt;!DOCTYPE html&gt; <span style="color:#64748b;">/* document */</span></button>
+              <button type="button" class="dom-code-line" data-dom-node="html">&lt;html lang="uk"&gt;</button>
+              <button type="button" class="dom-code-line" data-dom-node="head">&nbsp;&nbsp;&lt;head&gt;</button>
+              <button type="button" class="dom-code-line" data-dom-node="title">&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;My title&lt;/title&gt;</button>
+              <div style="padding:0.1rem 0.5rem; color:#64748b;">&nbsp;&nbsp;&lt;/head&gt;</div>
+              <button type="button" class="dom-code-line" data-dom-node="body">&nbsp;&nbsp;&lt;body&gt;</button>
+              <button type="button" class="dom-code-line" data-dom-node="h1">&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1 id="mainTitle"&gt;My header&lt;/h1&gt;</button>
+              <button type="button" class="dom-code-line" data-dom-node="p">&nbsp;&nbsp;&nbsp;&nbsp;&lt;p class="lead"&gt;Це абзац сторінки&lt;/p&gt;</button>
+              <button type="button" class="dom-code-line active" data-dom-node="a">&nbsp;&nbsp;&nbsp;&nbsp;&lt;a href="https://example.com"&gt;My link&lt;/a&gt;</button>
+              <div style="padding:0.1rem 0.5rem; color:#64748b;">&nbsp;&nbsp;&lt;/body&gt;</div>
+              <div style="padding:0.1rem 0.5rem; color:#64748b;">&lt;/html&gt;</div>
+            </div>
+
+            <!-- Справа: клікабельне дерево вузлів -->
+            <div class="dom-tree-canvas" aria-label="Візуальне DOM-дерево">
+              <div class="dom-tree-level">
+                <button type="button" class="dom-node-pill type-doc" data-dom-node="document">📄 document</button>
+              </div>
+              <div class="dom-tree-connector" aria-hidden="true"></div>
+              <div class="dom-tree-level">
+                <button type="button" class="dom-node-pill type-root" data-dom-node="html">&lt;html&gt;</button>
+              </div>
+              <div class="dom-tree-branches">
+                <div class="dom-tree-branch">
+                  <button type="button" class="dom-node-pill type-branch" data-dom-node="head">&lt;head&gt;</button>
+                  <div class="dom-tree-connector" aria-hidden="true"></div>
+                  <button type="button" class="dom-node-pill type-el" data-dom-node="title">&lt;title&gt; "My title"</button>
+                </div>
+                <div class="dom-tree-branch">
+                  <button type="button" class="dom-node-pill type-branch" data-dom-node="body">&lt;body&gt;</button>
+                  <div class="dom-tree-connector" aria-hidden="true"></div>
+                  <div class="dom-tree-level">
+                    <button type="button" class="dom-node-pill type-el" data-dom-node="h1">&lt;h1&gt;</button>
+                    <button type="button" class="dom-node-pill type-el" data-dom-node="p">&lt;p&gt;</button>
+                    <button type="button" class="dom-node-pill type-el active" data-dom-node="a">
+                      &lt;a&gt; <span class="dom-attr-badge">href</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Панель інспектора обраного вузла -->
+          <div class="dom-props-panel" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong style="font-size:0.98rem;">🔎 Властивості обраного вузла у JavaScript:</strong>
+              <span id="inspNodeType" class="badge badge-blue">1 — Element</span>
+            </div>
+            <div class="dom-props-grid">
+              <div class="dom-prop-box">
+                <small>node.nodeName</small>
+                <code id="inspNodeName">A</code>
+              </div>
+              <div class="dom-prop-box">
+                <small>node.parentElement</small>
+                <code id="inspParentEl">&lt;body&gt;</code>
+              </div>
+              <div class="dom-prop-box">
+                <small>node.children</small>
+                <code id="inspChildren">0 елементів</code>
+              </div>
+              <div class="dom-prop-box">
+                <small>node.firstElementChild</small>
+                <code id="inspFirstChild">null</code>
+              </div>
+              <div class="dom-prop-box">
+                <small>node.nextElementSibling</small>
+                <code id="inspNextSibling">null</code>
+              </div>
+              <div class="dom-prop-box">
+                <small>node.textContent</small>
+                <code id="inspTextContent">"My link"</code>
+              </div>
+              <div class="dom-prop-box" style="grid-column: 1 / -1;">
+                <small>Атрибути (getAttribute / attributes)</small>
+                <code id="inspAttributes">href="https://example.com"</code>
+              </div>
+            </div>
+            <p id="inspNodeNote" style="margin:0.85rem 0 0; font-size:0.9rem; color:var(--text-secondary);"></p>
+          </div>
+        </div>
+
+        <!-- Таблиця 5 типів вузлів із підручника (с. 105–106) -->
+        <h3 style="font-size:1.4rem; margin-top:2.25rem; margin-bottom:0.4rem;">📋 5 головних типів вузлів DOM (с. 105–106 підручника)</h3>
+        <p style="color:var(--text-secondary); margin-bottom:0.75rem;">
+          Кожна складова HTML-файлу — тег, текст і навіть коментар — стає вузлом (<em>Node</em>) певного типу. А для зручної навігації лише між тегами (ігноруючи пробіли й переноси рядків) у JS використовують «елементні» властивості: <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>nextElementSibling</code> і <code>closest()</code>.
+        </p>
+
+        <div class="vs-table-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>Тип вузла</th>
+                <th>Що це в HTML?</th>
+                <th>Приклад у JavaScript</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Document</code></td>
+                <td>Корінь і головна точка входу до всієї сторінки (включно з <code>&lt;!DOCTYPE html&gt;</code>)</td>
+                <td><code>document.title</code>, <code>document.body</code></td>
+              </tr>
+              <tr>
+                <td><code>Element</code></td>
+                <td>Будь-який HTML-тег — основний будівельний блок (має атрибути <code>Attr</code>)</td>
+                <td><code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;button&gt;</code>, <code>a.getAttribute('href')</code></td>
+              </tr>
+              <tr>
+                <td><code>Text</code></td>
+                <td>Текстові дані всередині тегів (навіть пробіли й переноси рядків!)</td>
+                <td><code>el.textContent = 'Новий текст'</code></td>
+              </tr>
+              <tr>
+                <td><code>Comment</code></td>
+                <td>HTML-коментар <code>&lt;!-- ... --&gt;</code> — невидимий користувачу, але присутній у DOM</td>
+                <td>Зберігається в <code>childNodes</code>, ігнорується в <code>children</code></td>
+              </tr>
+              <tr>
+                <td><code>DocumentFragment</code></td>
+                <td>Легкий «невидимий контейнер» у пам’яті для групової вставки багатьох вузлів за 1 раз</td>
+                <td><code>document.createDocumentFragment()</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Callout: Як у підручнику vs Сучасний стандарт 2026 -->
+        <div class="callout callout-fact">
+          <div class="callout-header">🔄 Як у підручнику (2020) vs Сучасний стандарт 2026</div>
+          <p style="margin-bottom:0.55rem;">
+            <strong>1. Єдиний живий стандарт замість «3 рівнів DOM» (с. 106):</strong> У підручнику сказано, що DOM поділяється на 3 рівні W3C і нібито лише 1-й рівень завершено. Це дані кінця 1990-х! Із 2019 року діє єдиний <strong>WHATWG DOM Living Standard</strong>, який постійно оновлюється без старих номерів рівнів.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>2. Атрибути — це не дочірні вузли (рис. 4.2, с. 105):</strong> На схемі в підручнику <code>href</code> намальовано як окрему гілку біля <code>&lt;a&gt;</code>. За стандартом WHATWG атрибути — це <strong>метадані елемента</strong>: їх читають через <code>el.getAttribute('href')</code> або <code>el.href</code>, а в колекції <code>el.children</code> вони не потрапляють.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         РОЗДІЛ 2: JAVASCRIPT У БРАУЗЕРІ, ПІДКЛЮЧЕННЯ ТА ПОШУК ЕЛЕМЕНТІВ (§ 4.2)
+         ===================================================================== -->
+    <section class="section" id="js-basics">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Розділ 2 · § 4.2 Підручника (с. 107–112) + Основи коду</span>
+          <h2 class="section-title">JavaScript: <span class="text-gradient">підключення</span> та <span class="text-gradient">пошук елементів</span></h2>
+          <p class="section-subtitle">
+            JavaScript з’явився у <strong>1995 році</strong> під час «війни браузерів» (Netscape vs Microsoft): <strong>Брендан Айк</strong> створив мову за 10 днів, поєднавши синтаксис у стилі Java, динамічну типізацію, функції як об’єкти та прототипне наслідування. Сьогодні це єдина вбудована мова програмування всіх браузерів світу.
+          </p>
+        </div>
+
+        <!-- Інфографіка популярності JS/TS: підручник 2019–2020 vs сучасність 2025–2026 -->
+        <div class="stats-bars-grid">
+          <div class="stats-bar-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h3 style="margin:0; font-size:1.05rem;">🌍 Світ: Stack Overflow</h3>
+              <span class="badge badge-yellow">2025</span>
+            </div>
+            <p style="margin:0.45rem 0 0; font-size:0.86rem; color:var(--text-secondary);">
+              У підручнику наведено рейтинг 2019 року (JS — 67,8%). У 2025 році JavaScript досі впевнено тримає <strong>1-ше місце у світі</strong>:
+            </p>
+            <div class="lang-bar-row">
+              <div class="lang-bar-top"><span>JavaScript (#1)</span><span>~66%</span></div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:66%; background:#facc15;"></div></div>
+            </div>
+            <div class="lang-bar-row">
+              <div class="lang-bar-top"><span>HTML/CSS</span><span>~62%</span></div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:62%; background:#38bdf8;"></div></div>
+            </div>
+            <div class="lang-bar-row">
+              <div class="lang-bar-top"><span>Python</span><span>~58%</span></div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:58%; background:#34d399;"></div></div>
+            </div>
+          </div>
+
+          <div class="stats-bar-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h3 style="margin:0; font-size:1.05rem;">🇺🇦 Україна: рейтинг DOU</h3>
+              <span class="badge badge-green">2025–2026</span>
+            </div>
+            <p style="margin:0.45rem 0 0; font-size:0.86rem; color:var(--text-secondary);">
+              У 2020 році (с. 108) JS мав 18,4%, а TypeScript 5,8%. Сьогодні на перше місце вийшов <strong>TypeScript</strong> (типізований JS), і разом екосистема JS/TS охоплює понад третину ринку:
+            </p>
+            <div class="lang-bar-row">
+              <div class="lang-bar-top"><span>TypeScript (надбудова JS)</span><span>~21%</span></div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:64%; background:#2563eb;"></div></div>
+            </div>
+            <div class="lang-bar-row">
+              <div class="lang-bar-top"><span>Python</span><span>~16%</span></div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:48%; background:#10b981;"></div></div>
+            </div>
+            <div class="lang-bar-row">
+              <div class="lang-bar-top"><span>JavaScript (чистий)</span><span>~13%</span></div>
+              <div class="lang-bar-track"><div class="lang-bar-fill" style="width:40%; background:#facc15;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Callout: Фактчекінг історичних і технічних неточностей підручника (с. 110) -->
+        <div class="callout callout-attention">
+          <div class="callout-header">🧭 Уточнення фактів із підручника (с. 110): що змінилося до 2026 року</div>
+          <ul style="margin-left:1.3rem; line-height:1.75; font-size:0.93rem;">
+            <li><strong>Серверний JS не пов’язаний із Java 6:</strong> Java та JavaScript — абсолютно різні мови. На сервері JavaScript працює у середовищах <strong>Node.js, Deno або Bun</strong>.</li>
+            <li><strong>JSON та AJAX — різні автори:</strong> Формат даних <strong>JSON</strong> описав <strong>Дуглас Крокфорд</strong> (2001), а термін <strong>AJAX</strong> (оновлення даних без перезавантаження сторінки, як у Gmail чи Google Maps) запропонував <strong>Джессі Джеймс Гаррет</strong> (2005). Сьогодні замість старого XHR/XML використовують <code>fetch()</code> + <code>async/await</code> + JSON (детальніше в Уроці 12).</li>
+            <li><strong>Застарілі технології:</strong> <strong>Adobe Flash</strong> припинив роботу ще 31.12.2020 (його замінили HTML5 + Canvas/WebGL); замість <strong>Comet</strong> використовують <strong>WebSockets</strong> і <strong>SSE</strong>; а <strong>Perl</strong> у бекенді поступився Node.js, Python, Go, C# та Java.</li>
+          </ul>
+        </div>
+
+        <!-- Візуальний таймлайн: script defer vs блокуючий script -->
+        <div class="script-timeline-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="margin:0; font-size:1.25rem;">⏱️ Як правильно підключити JS-файл: чому <code>defer</code> рятує від помилок</h3>
+            <span class="badge badge-green">Стандарт 2026</span>
+          </div>
+          <p style="margin:0.5rem 0 0; font-size:0.92rem; color:var(--text-secondary);">
+            Якщо поставити звичайний <code>&lt;script src="app.js"&gt;</code> у <code>&lt;head&gt;</code>, браузер <strong>зупинить читання HTML</strong>, а ваш скрипт не знайде кнопки з <code>&lt;body&gt;</code> і поверне <code>null</code>! Додайте атрибут <strong><code>defer</code></strong> — файл завантажиться паралельно, а запуститься рівно тоді, коли DOM-дерево вже готове:
+          </p>
+
+          <div class="timeline-row">
+            <div style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700;">
+              ❌ Звичайний <code>&lt;script src="app.js"&gt;</code> у <code>&lt;head&gt;</code> (блокує сторінку, DOM ще порожній):
+            </div>
+            <div class="timeline-track" aria-label="Таймлайн блокуючого скрипта">
+              <div class="tl-seg tl-html" style="grid-column: span 2;">HTML</div>
+              <div class="tl-seg tl-pause" style="grid-column: span 2;">⏸ Завантаження JS</div>
+              <div class="tl-seg tl-exec" style="grid-column: span 2;">▶ Запуск (null!)</div>
+              <div class="tl-seg tl-html" style="grid-column: span 4;">HTML (пізно!)</div>
+            </div>
+          </div>
+
+          <div class="timeline-row">
+            <div style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700;">
+              ✅ Сучасний <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code> у <code>&lt;head&gt;</code> (швидко й безпечно):
+            </div>
+            <div class="timeline-track" aria-label="Таймлайн скрипта з defer">
+              <div class="tl-seg tl-html" style="grid-column: span 8;">HTML парситься без пауз (паралельно качається JS ⬇)</div>
+              <div class="tl-seg tl-exec" style="grid-column: span 2;">▶ JS (DOM готовий ✅)</div>
+            </div>
+          </div>
+
+          <div class="timeline-legend">
+            <span><span class="tl-dot" style="background:#34d399;"></span>Парсинг HTML</span>
+            <span><span class="tl-dot" style="background:#ef4444;"></span>Пауза (блокування)</span>
+            <span><span class="tl-dot" style="background:#facc15;"></span>Виконання JavaScript</span>
+          </div>
+        </div>
+
+        <!-- 3 компактні картки сучасного синтаксису JS -->
+        <h3 style="font-size:1.4rem; margin-top:2.25rem; margin-bottom:0.4rem;">🧩 Міні-шпаргалка сучасного JavaScript (3 основи для старту)</h3>
+        <div class="js-cheat-grid">
+          <article class="js-cheat-card">
+            <span class="badge badge-yellow" style="align-self:flex-start;">1. Змінні: const і let</span>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+              Для посилань на DOM-елементи використовуйте <code>const</code>, для чисел/станів, що змінюються — <code>let</code>. Застаріле <code>var</code> більше не пишуть.
+            </p>
+            <pre><code>const title = document.querySelector('h1');
+let clicks = 0;
+clicks = clicks + 1; // ✅ let можна змінити
+// title = ... ❌ const захищає від помилок</code></pre>
+          </article>
+
+          <article class="js-cheat-card">
+            <span class="badge badge-blue" style="align-self:flex-start;">2. Стрілкові функції</span>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+              Компактний спосіб описати дію, яку потрібно виконати під час кліку або іншої події.
+            </p>
+            <pre><code>const greet = (name) => {
+  return `Привіт, ${name}!`;
+};
+
+btn.addEventListener('click', () => {
+  console.log('Кнопку натиснуто!');
+});</code></pre>
+          </article>
+
+          <article class="js-cheat-card">
+            <span class="badge badge-green" style="align-self:flex-start;">3. Шаблонні рядки</span>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+              Зворотні лапки <code>`...`</code> дозволяють легко підставляти змінні прямо всередину тексту через <code>${...}</code>.
+            </p>
+            <pre><code>const count = 5;
+// Зручно замість "Завдань: " + count
+badge.textContent = `Завдань: ${count}`;</code></pre>
+          </article>
+        </div>
+
+        <!-- ВІДЖЕТ №2: Живий тренажер селекторів querySelector / querySelectorAll -->
+        <div class="selector-lab-box">
+          <div class="selector-topbar">
+            <div>
+              <span class="badge badge-yellow" style="margin-bottom:0.3rem;">Віджет №2 · Пошук елементів у DOM</span>
+              <h3 style="margin:0; color:#ffffff; font-size:1.2rem;">🎯 Живий тренажер: <code>querySelector()</code> vs <code>querySelectorAll()</code></h3>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; color:#cbd5e1;">
+              Використовує ті самі CSS-селектори, що й у 3-му уроці!
+            </span>
+          </div>
+
+          <div class="selector-lab-body">
+            <div class="selector-controls-row">
+              <div class="selector-mode-group" role="group" aria-label="Вибір методу пошуку">
+                <button type="button" class="selector-mode-btn" data-sel-mode="single">querySelector (1-й)</button>
+                <button type="button" class="selector-mode-btn active" data-sel-mode="all">querySelectorAll (усі)</button>
+              </div>
+
+              <input type="text" id="selectorInput" class="selector-input" value=".card" aria-label="Введіть CSS-селектор" placeholder="Введіть CSS-селектор, напр. .card або #pageTitle">
+
+              <span class="badge badge-green" id="selectorMatchCount">NodeList.length = 3</span>
+            </div>
+
+            <div class="selector-presets-row" role="group" aria-label="Готові приклади селекторів">
+              <button type="button" class="selector-preset-btn" data-selector="#pageTitle">#pageTitle</button>
+              <button type="button" class="selector-preset-btn active" data-selector=".card">.card</button>
+              <button type="button" class="selector-preset-btn" data-selector=".card.featured">.card.featured</button>
+              <button type="button" class="selector-preset-btn" data-selector="button[data-role='buy']">button[data-role="buy"]</button>
+              <button type="button" class="selector-preset-btn" data-selector=".sel-tag-list li">.sel-tag-list li</button>
+              <button type="button" class="selector-preset-btn" data-selector=".card p">.card p</button>
+            </div>
+
+            <!-- Міні-сторінка для тестування селекторів -->
+            <div class="selector-mini-page" id="selectorDemoStage">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <h4 id="pageTitle" style="margin:0; font-size:1.1rem; padding:0.25rem 0.5rem; border-radius:4px;">🛍️ Міні-каталог курсів (<code>#pageTitle</code>)</h4>
+                <ul class="sel-tag-list">
+                  <li>#HTML</li>
+                  <li>#CSS</li>
+                  <li>#JavaScript</li>
+                </ul>
+              </div>
+
+              <div class="selector-demo-cards">
+                <article class="sel-demo-card card">
+                  <strong>Картка 1 (<code>.card</code>)</strong>
+                  <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">Основи HTML5 та семантика.</p>
+                  <button type="button" class="btn btn-sm btn-secondary" data-role="info">Детальніше</button>
+                </article>
+                <article class="sel-demo-card card featured">
+                  <strong>Картка 2 (<code>.card.featured</code>)</strong>
+                  <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">Хіт: JavaScript та DOM!</p>
+                  <button type="button" class="btn btn-sm btn-primary" data-role="buy">Обрати курс</button>
+                </article>
+                <article class="sel-demo-card card">
+                  <strong>Картка 3 (<code>.card</code>)</strong>
+                  <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">Анімації та інтерактивні форми.</p>
+                  <button type="button" class="btn btn-sm btn-primary" data-role="buy">Обрати курс</button>
+                </article>
+              </div>
+            </div>
+
+            <div class="selector-result-bar">
+              <span>Виклик у коді: <strong id="selectorJsCall" style="color:#fde047;">document.querySelectorAll('.card')</strong></span>
+              <span style="color:#94a3b8;">Підказка: перемкніть на <code>querySelector (1-й)</code> і порівняйте!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Порівняльна таблиця методів пошуку -->
+        <div class="vs-table-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>Метод пошуку</th>
+                <th>Що повертає?</th>
+                <th>Коли використовувати у 2026?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>document.querySelector(css)</code></td>
+                <td>Перший знайдений <code>Element</code> або <code>null</code></td>
+                <td><strong>Головний стандарт</strong> для пошуку одного елемента за будь-яким CSS-селектором.</td>
+              </tr>
+              <tr>
+                <td><code>document.querySelectorAll(css)</code></td>
+                <td>Статичний <code>NodeList</code> (підтримує <code>.forEach()</code>)</td>
+                <td><strong>Головний стандарт</strong> для пошуку групи елементів (наприклад, усіх кнопок чи карток).</td>
+              </tr>
+              <tr>
+                <td><code>document.getElementById('id')</code></td>
+                <td><code>Element</code> або <code>null</code> (без символу <code>#</code>)</td>
+                <td>Валідний і дуже швидкий метод, коли відомий точний <code>id</code>.</td>
+              </tr>
+              <tr>
+                <td><code>getElementsByClassName / TagName</code></td>
+                <td><strong>Жива</strong> <code>HTMLCollection</code> (немає <code>.forEach()</code>)</td>
+                <td>Застаріліші методи: «жива» колекція сама змінює довжину під час циклу, що часто викликає баги.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         РОЗДІЛ 3: ЗМІНА ВМІСТУ, КЛАСІВ ТА СТВОРЕННЯ ЕЛЕМЕНТІВ (§ 4.1 -> 2026)
+         ===================================================================== -->
+    <section class="section" id="dom-manipulation">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Розділ 3 · Зміна сторінки та безпека (§ 4.1, с. 106 → 2026)</span>
+          <h2 class="section-title">Як змінювати <span class="text-gradient">вміст, стилі</span> та <span class="text-gradient">теги</span>?</h2>
+          <p class="section-subtitle">
+            Знайшовши елемент, ми можемо оновити його текст, перемкнути CSS-клас або взагалі створити новий HTML-блок із нуля. Тут важливо знати різницю між безпечним <code>textContent</code> і підступним <code>innerHTML</code>.
+          </p>
+        </div>
+
+        <!-- Інтерактивне порівняння безпеки textContent vs innerHTML -->
+        <div class="xss-demo-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <div>
+              <span class="badge badge-red" style="margin-bottom:0.35rem;">🛡️ Безпека веб-програмування</span>
+              <h3 style="margin:0; font-size:1.25rem;">Живий експеримент: <code>textContent</code> vs <code>innerHTML</code> (ризик XSS)</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              <button type="button" class="btn btn-sm btn-secondary xss-preset-btn" data-xss-sample="Привіт, 11 клас!">Звичайний текст</button>
+              <button type="button" class="btn btn-sm btn-secondary xss-preset-btn" data-xss-sample="<strong style='color:#ff4732'>Увага!</strong> <em>Це HTML-тег</em>">HTML-теги</button>
+              <button type="button" class="btn btn-sm btn-primary xss-preset-btn" data-xss-sample="<img src='x' onerror='alert(1)'> Спроба XSS-атаки!">🚨 Спроба XSS</button>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <label for="xssDemoInput" style="display:block; font-family:var(--font-mono); font-size:0.82rem; font-weight:700; margin-bottom:0.35rem;">
+              Уявімо, що користувач увів у поле коментаря цей рядок:
+            </label>
+            <input type="text" id="xssDemoInput" class="selector-input" value="<strong style='color:#ff4732'>Увага!</strong> <em>Це HTML-тег</em>">
+          </div>
+
+          <div class="xss-compare-grid">
+            <div class="xss-pane">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>✅ <code>box.textContent = input;</code></strong>
+                <span class="badge badge-green">Безпечно</span>
+              </div>
+              <div class="xss-output-box" id="xssTextContentOut"></div>
+              <small style="color:var(--text-secondary);">Браузер сприймає кутові дужки <code>&lt;...&gt;</code> як звичайні літери. Виконати шкідливий скрипт неможливо!</small>
+            </div>
+
+            <div class="xss-pane">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>⚠️ <code>box.innerHTML = input;</code></strong>
+                <span class="badge badge-red">Ризик XSS!</span>
+              </div>
+              <div class="xss-output-box" id="xssInnerHtmlOut"></div>
+              <small style="color:var(--text-secondary);">Браузер парсить рядок як HTML-код. Якщо туди потрапить ввід чужого користувача — можлива <strong>XSS-атака</strong> (викрадення сесії).</small>
+            </div>
+          </div>
+
+          <div class="xss-alert-strip" id="xssDangerAlert" role="alert">
+            🚨 Виявлено небезпечний код (<code>&lt;script&gt;</code> або <code>onerror=</code>)! На реальному сайті <code>innerHTML</code> виконав би атаку, а <code>textContent</code> надійно знешкоджує її автоматично.
+          </div>
+
+          <p style="margin:1rem 0 0; font-size:0.88rem; color:var(--text-secondary);">
+            <span class="badge badge-red" style="margin-right:0.4rem;">❌ Заборонено</span>
+            Ніколи не використовуйте старий метод <strong><code>document.write()</code></strong> — після завантаження сторінки він миттєво <strong>стирає весь документ</strong>!
+          </p>
+        </div>
+
+        <!-- classList vs className + Таблиця-місток методів DOM (підручник с. 106 -> 2026) -->
+        <div class="compare-two-col">
+          <div class="card" style="margin-bottom:0;">
+            <span class="badge badge-green" style="margin-bottom:0.6rem;">Керування стилями</span>
+            <h3 style="margin-bottom:0.5rem;">🎨 Чому <code>classList</code> краще за <code>className</code>?</h3>
+            <p style="font-size:0.92rem; color:var(--text-secondary);">
+              Запис <code>card.className = 'active'</code> стирає всі попередні класи блоку! Натомість <strong><code>classList</code></strong> акуратно працює з окремим класом, а CSS відповідає за оформлення:
+            </p>
+            <pre style="margin:0;"><code>card.classList.add('active');      // додати клас
+card.classList.remove('hidden');   // прибрати клас
+card.classList.toggle('dark');     // увімкнути / вимкнути
+card.classList.contains('active'); // true або false</code></pre>
+            <p style="margin:0.75rem 0 0; font-size:0.85rem; color:var(--text-muted);">
+              Властивість <code>el.style.color = '...'</code> варто залишати лише для динамічних значень (координат миші, ширини прогрес-бару).
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <span class="badge badge-yellow" style="margin-bottom:0.6rem;">Підручник с. 106 → Стандарт 2026</span>
+            <h3 style="margin-bottom:0.5rem;">🔧 Методи створення та видалення вузлів</h3>
+            <p style="font-size:0.92rem; color:var(--text-secondary);">
+              У підручнику на с. 106 (увага: там є друкарські пробіли <code>create Element</code> — у JS пробілів у назвах методів бути не може!) описано класичні методи. Ось як їх пишуть коротше сьогодні:
+            </p>
+            <div class="vs-table-wrap" style="margin:0.5rem 0 0; box-shadow:none;">
+              <table class="vs-table" style="min-width:0;">
+                <thead>
+                  <tr>
+                    <th>У підручнику (с. 106)</th>
+                    <th>Сучасний JS (2026)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>createTextNode('Hi')</code> + <code>appendChild</code></td>
+                    <td><code>li.textContent = 'Hi';</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>parent.appendChild(el)</code></td>
+                    <td><code>parent.append(el)</code> / <code>prepend(el)</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>parent.removeChild(el)</code></td>
+                    <td><code>el.remove()</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>parent.replaceChild(newEl, old)</code></td>
+                    <td><code>old.replaceWith(newEl)</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ВІДЖЕТ №3: Фабрика DOM-елементів -->
+        <div class="factory-box">
+          <div class="dom-inspector-header">
+            <div>
+              <span class="badge badge-green" style="margin-bottom:0.3rem;">Віджет №3 · Практика маніпуляцій</span>
+              <h3 style="margin:0; color:#ffffff; font-size:1.2rem;">🏭 Фабрика DOM-елементів у дії</h3>
+            </div>
+            <span class="badge badge-yellow" id="factoryCount">list.children.length = 2</span>
+          </div>
+
+          <div class="factory-body">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:var(--text-muted);">
+                Живий список <code>&lt;ul id="factoryList"&gt;</code>:
+              </div>
+              <ul class="factory-list" id="factoryList">
+                <li class="factory-item"><span>Елемент №1 (базовий)</span><code>&lt;li&gt;</code></li>
+                <li class="factory-item"><span>Елемент №2 (базовий)</span><code>&lt;li&gt;</code></li>
+              </ul>
+            </div>
+
+            <div class="factory-controls-panel">
+              <label for="factoryInput" style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700;">
+                Текст нового елемента (необов’язково):
+              </label>
+              <input type="text" id="factoryInput" class="selector-input" placeholder="Напр., Вивчити append()...">
+
+              <div class="factory-btn-grid">
+                <button type="button" class="btn btn-sm btn-green" id="factoryAppendBtn">+ append() (в кінець)</button>
+                <button type="button" class="btn btn-sm btn-blue" id="factoryPrependBtn">+ prepend() (на початок)</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="factoryToggleBtn">✨ classList.toggle()</button>
+                <button type="button" class="btn btn-sm btn-primary" id="factoryRemoveBtn">🗑️ .remove() (останній)</button>
+              </div>
+
+              <div>
+                <div style="font-family:var(--font-mono); font-size:0.76rem; font-weight:700; margin-bottom:0.3rem; color:var(--text-muted);">
+                  Код останньої операції:
+                </div>
+                <pre style="margin:0;"><code id="factoryLastCode" style="font-size:0.78rem;">// Натисніть будь-яку кнопку вище, щоб виконати DOM-метод!</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         РОЗДІЛ 4: ПОДІЇ, addEventListener, СПЛИВАННЯ ТА ДЕЛЕГУВАННЯ
+         ===================================================================== -->
+    <section class="section" id="dom-events">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Розділ 4 · Інтерактивність та події</span>
+          <h2 class="section-title">Події: <span class="text-gradient">addEventListener</span> та <span class="text-gradient">спливання</span></h2>
+          <p class="section-subtitle">
+            <strong>Подія (Event)</strong> — це сигнал від браузера про те, що щось трапилося: користувач клікнув кнопку, натиснув клавішу чи ввів текст. Щоб сторінка відреагувала, ми «підвішуємо» слухача події через <code>addEventListener()</code>.
+          </p>
+        </div>
+
+        <!-- Кольорова формула синтаксису addEventListener -->
+        <div class="syntax-anatomy-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="margin:0; color:#ffffff;">🧩 Формула прослуховування події за 4 частини</h3>
+            <span class="badge badge-yellow">Головний шаблон JS</span>
+          </div>
+          <p style="margin:0.55rem 0 0; color:#cbd5e1; font-size:0.94rem;">
+            Повний запис: <code style="background:#1e293b; color:#fde047; border-color:#475569;">btn.addEventListener('click', (event) =&gt; { /* дія */ });</code>
+          </p>
+
+          <div class="syntax-tokens-row">
+            <div class="syntax-token">
+              <code style="color:#38bdf8;">1. btn</code>
+              <span><strong>Хто слухає?</strong> Знайдений раніше DOM-елемент (кнопка, поле вводу або список).</span>
+            </div>
+            <div class="syntax-token">
+              <code style="color:#fde047;">2. .addEventListener</code>
+              <span><strong>Метод підписки.</strong> Дозволяє повісити кілька незалежних обробників на один елемент.</span>
+            </div>
+            <div class="syntax-token">
+              <code style="color:#34d399;">3. 'click'</code>
+              <span><strong>Назва події</strong> у лапках (без префікса <code>on</code>! Не <code>'onclick'</code>, а саме <code>'click'</code>).</span>
+            </div>
+            <div class="syntax-token">
+              <code style="color:#c084fc;">4. (event) =&gt; { ... }</code>
+              <span><strong>Функція-обробник</strong> (callback), яка запуститься в момент події й отримає об’єкт <code>event</code>.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Порівняння: onclick у HTML vs addEventListener -->
+        <div class="compare-two-col">
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <h3 style="margin:0;">❌ Старий стиль: атрибут <code>onclick="..."</code></h3>
+              <span class="badge badge-red">Не рекомендується</span>
+            </div>
+            <pre style="margin:0;"><code>&lt;!-- Змішує HTML і JavaScript в одному рядку --&gt;
+&lt;button onclick="alert('Привіт!')"&gt;Натисни&lt;/button&gt;</code></pre>
+            <p style="margin:0.7rem 0 0; font-size:0.88rem; color:var(--text-secondary);">
+              Важко підтримувати у великих проєктах, погано працює з політикою безпеки (CSP) і дозволяє лише один обробник.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <h3 style="margin:0;">✅ Сучасний стиль: <code>addEventListener</code></h3>
+              <span class="badge badge-green">Стандарт 2026</span>
+            </div>
+            <pre style="margin:0;"><code>&lt;button id="helloBtn"&gt;Натисни&lt;/button&gt;
+// У файлі script.js:
+helloBtn.addEventListener('click', () =&gt; {
+  helloBtn.textContent = 'Натиснуто! ✅';
+});</code></pre>
+            <p style="margin:0.7rem 0 0; font-size:0.88rem; color:var(--text-secondary);">
+              Чистий HTML окремо, логіка JS окремо — код легше читати, тестувати й повторно використовувати.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 найважливіших подій браузера -->
+        <h3 style="font-size:1.35rem; margin-top:2rem; margin-bottom:0.4rem;">⚡ 5 подій, які покривають 90% завдань</h3>
+        <div class="events-cards-grid">
+          <div class="event-chip-card">
+            <code style="align-self:flex-start;">click</code>
+            <strong>Клік мишею / тап</strong>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">Кнопки, перемикачі, відкриття меню, вибір карток.</span>
+          </div>
+          <div class="event-chip-card">
+            <code style="align-self:flex-start;">input</code>
+            <strong>Ввід у поле</strong>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">Спрацьовує на кожну введену літеру (живий пошук, лічильник символів).</span>
+          </div>
+          <div class="event-chip-card">
+            <code style="align-self:flex-start;">keydown</code>
+            <strong>Клавіша клавіатури</strong>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">Перевірка <code>e.key === 'Enter'</code> або <code>'Escape'</code>.</span>
+          </div>
+          <div class="event-chip-card">
+            <code style="align-self:flex-start;">submit</code>
+            <strong>Надсилання форми</strong>
+            <span style="font-size:0.84rem; color:var(--text-secondary);"><code>e.preventDefault()</code> зупиняє перезавантаження (місток до Уроку 11!).</span>
+          </div>
+          <div class="event-chip-card">
+            <code style="align-self:flex-start;">DOMContentLoaded</code>
+            <strong>Готовність DOM</strong>
+            <span style="font-size:0.84rem; color:var(--text-secondary);">Сигнал, що весь HTML розпарсено й елементи доступні для пошуку.</span>
+          </div>
+        </div>
+
+        <!-- ВІДЖЕТ №4: Візуалізатор спливання подій (Event Bubbling & Delegation) -->
+        <div class="bubbling-lab-box">
+          <div class="dom-inspector-header">
+            <div>
+              <span class="badge badge-yellow" style="margin-bottom:0.3rem;">Віджет №4 · Спливання та делегування подій</span>
+              <h3 style="margin:0; color:#ffffff; font-size:1.2rem;">⬆️ Візуалізатор Event Bubbling: як клік «спливає» вгору по DOM</h3>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:0.45rem; font-family:var(--font-mono); font-size:0.8rem; font-weight:700; cursor:pointer; background:#1e293b; padding:0.4rem 0.75rem; border-radius:6px; border:1.5px solid #475569;">
+              <input type="checkbox" id="bubbleStopPropChk">
+              <span>Увімкнути <code>e.stopPropagation()</code></span>
+            </label>
+          </div>
+
+          <div class="bubbling-split">
+            <div>
+              <div class="bubble-layer-outer" id="bubbleOuter">
+                <span class="bubble-layer-label">3. &lt;section id="bubbleOuter"&gt; (дідусь)</span>
+                <div class="bubble-layer-middle" id="bubbleMiddle">
+                  <span class="bubble-layer-label">2. &lt;div id="bubbleMiddle"&gt; (батько)</span>
+                  <button type="button" class="bubble-layer-inner" id="bubbleInner">
+                    1. &lt;button id="bubbleInner"&gt; — КЛІКНИ МЕНЕ! ⚡
+                  </button>
+                </div>
+              </div>
+              <p style="margin:0.85rem 0 0; font-size:0.88rem; color:var(--text-secondary);">
+                <strong>Навіщо потрібне спливання?</strong> Завдяки йому працює <strong>делегування подій</strong>: замість 50 окремих слухачів на кожен <code>&lt;li&gt;</code> ми вішаємо <strong>один</strong> <code>addEventListener</code> на батьківський <code>&lt;ul&gt;</code> і визначаємо натиснутий пункт через <code>event.target.closest('li')</code>! Це спрацює навіть для елементів, які додалися пізніше.
+              </p>
+            </div>
+
+            <div class="bubbling-log-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <strong style="font-family:var(--font-mono); font-size:0.84rem; color:#fde047;">📜 Журнал спливання події:</strong>
+                <button type="button" class="btn btn-sm btn-secondary" id="bubbleClearBtn">Очистити</button>
+              </div>
+              <ul class="bubbling-log-list" id="bubbleLogList" aria-live="polite">
+                <li class="bubbling-log-entry bubble-placeholder">Натисніть на кнопку всередині, щоб побачити шлях спливання події вгору по DOM.</li>
+              </ul>
+              <pre style="margin:0;"><code style="font-size:0.76rem;">// Делегування на батьківському &lt;ul&gt;:
+list.addEventListener('click', (e) =&gt; {
+  const li = e.target.closest('li');
+  if (li) li.classList.toggle('done');
+});</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         РОЗДІЛ 5: ІНТЕРАКТИВНА DOM-ЛАБОРАТОРІЯ (ФІНАЛЬНИЙ ПРАКТИКУМ)
+         ===================================================================== -->
+    <section class="section" id="practical-work">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Розділ 5 · Інтерактивна DOM-лабораторія</span>
+          <h2 class="section-title">Практикум: <span class="text-gradient">Мій DOM-трекер завдань</span></h2>
+          <p class="section-subtitle">
+            Закріпіть усе вивчене на реальному міні-додатку прямо в браузері! У редакторі нижче вже підготовлено HTML-розмітку, стилі та <strong>Крок 1</strong>. Допишіть <strong>Кроки 2 і 3</strong> у <code>script.js</code>, перевіряйте роботу в живому прев’ю справа та слідкуйте за автоматичним чек-лістом <strong>6/6</strong>.
+          </p>
+        </div>
+
+        <!-- 3 кроки завдання зі згорнутими покроковими підказками -->
+        <div class="lab-tasks-grid">
+          <article class="lab-task-card">
+            <span class="badge badge-green" style="align-self:flex-start;">Крок 1 · Готовий приклад</span>
+            <h3 style="margin:0; font-size:1.05rem;">Перемикач стилю <code>classList.toggle</code></h3>
+            <p>
+              На клік по <code>#themeBtn</code> уже перемикається клас <code>accent-mode</code> на картці <code>#appCard</code>. Спробуйте покращити його: змінюйте ще й напис на кнопці через <code>themeBtn.textContent</code>!
+            </p>
+            <button type="button" class="btn btn-sm btn-secondary lab-hint-toggle" data-hint-target="hintStep1" aria-expanded="false">💡 Показати підказку</button>
+            <div class="lab-hint-box" id="hintStep1">themeBtn.addEventListener('click', () =&gt; {
+  appCard.classList.toggle('accent-mode');
+  const on = appCard.classList.contains('accent-mode');
+  themeBtn.textContent = on ? '⬜ Звичайна тема' : '🎨 Змінити акцент';
+});</div>
+          </article>
+
+          <article class="lab-task-card">
+            <span class="badge badge-yellow" style="align-self:flex-start;">Крок 2 · Твоє завдання</span>
+            <h3 style="margin:0; font-size:1.05rem;">Додавання нового <code>&lt;li&gt;</code></h3>
+            <p>
+              Усередині обробника <code>addBtn</code> створіть новий <code>&lt;li&gt;</code> через <code>document.createElement('li')</code>, безпечно запишіть текст через <code>li.textContent = text</code>, додайте в <code>taskList.append(li)</code>, очистіть <code>taskInput.value = ''</code> і викличте <code>updateCounter()</code>.
+            </p>
+            <button type="button" class="btn btn-sm btn-secondary lab-hint-toggle" data-hint-target="hintStep2" aria-expanded="false">💡 Показати підказку</button>
+            <div class="lab-hint-box" id="hintStep2">addBtn.addEventListener('click', () =&gt; {
+  const text = taskInput.value.trim();
+  if (!text) return;
+  const li = document.createElement('li');
+  li.textContent = text;
+  taskList.append(li);
+  taskInput.value = '';
+  updateCounter();
+});</div>
+          </article>
+
+          <article class="lab-task-card">
+            <span class="badge badge-blue" style="align-self:flex-start;">Крок 3 · Делегування</span>
+            <h3 style="margin:0; font-size:1.05rem;">Виконання та видалення <code>.remove()</code></h3>
+            <p>
+              Повісьте на <code>taskList</code> два слухачі: на <code>'click'</code> перемикайте клас <code>done</code> у натиснутого <code>li</code> (<code>e.target.closest('li')</code>), а на <code>'dblclick'</code> видаляйте його через <code>item.remove()</code> і оновлюйте лічильник!
+            </p>
+            <button type="button" class="btn btn-sm btn-secondary lab-hint-toggle" data-hint-target="hintStep3" aria-expanded="false">💡 Показати підказку</button>
+            <div class="lab-hint-box" id="hintStep3">taskList.addEventListener('click', (e) =&gt; {
+  const item = e.target.closest('li');
+  if (item) item.classList.toggle('done');
+});
+
+taskList.addEventListener('dblclick', (e) =&gt; {
+  const item = e.target.closest('li');
+  if (!item) return;
+  item.remove();
+  updateCounter();
+});</div>
+          </article>
+        </div>
+
+        <!-- Жива пісочниця 3 вкладок: script.js + index.html + style.css -->
+        <div class="dom-sandbox-shell" id="domSandboxContainer">
+          <div class="dom-sandbox-topbar">
+            <div class="dom-sandbox-tabs" role="tablist" aria-label="Файли DOM-лабораторії">
+              <button type="button" class="sb-tab-btn active" id="domTabJsBtn">script.js</button>
+              <button type="button" class="sb-tab-btn" id="domTabHtmlBtn">index.html</button>
+              <button type="button" class="sb-tab-btn" id="domTabCssBtn">style.css</button>
+            </div>
+
+            <div class="dom-sandbox-actions">
+              <button type="button" class="btn btn-sm btn-primary" id="domLabRunBtn">▶ Запустити</button>
+              <button type="button" class="btn btn-sm btn-green" id="domLabTestBtn">🧪 Протестувати в дії</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="domLabSolutionBtn">✨ Показати приклад рішення</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="domLabCopyBtn">📋 Копіювати</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="domLabResetBtn">↺ Скинути</button>
+              <button type="button" class="dom-fullscreen-btn" id="domLabFullscreenBtn" title="Відкрити лабораторію на весь екран (Esc для виходу)">
+                <span class="fs-icon">⛶</span> <span class="fs-label">На всю сторінку</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dom-sandbox-workspace">
+            <div class="dom-sandbox-editor-pane">
+              <textarea id="domLabCodeArea" class="dom-sandbox-textarea" spellcheck="false" aria-label="Редактор коду JavaScript, HTML та CSS"></textarea>
+            </div>
+            <div class="dom-sandbox-preview-pane">
+              <iframe id="domLabIframe" class="dom-sandbox-iframe" title="Живий результат DOM-лабораторії"></iframe>
+              <div id="domLabConsole" class="dom-sandbox-console" aria-live="polite">
+                ▶ Код запущено. Спробуйте кнопки у прев’ю або натисніть «🧪 Протестувати в дії».
+              </div>
+            </div>
+          </div>
+
+          <!-- Автоматичний чек-ліст із 6 критеріїв -->
+          <div class="prac-checklist-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong style="font-size:0.95rem;">🤖 Автоматична самоперевірка вашого JavaScript-коду:</strong>
+              <span class="badge badge-yellow" id="domValidatorBadge">Перевірка лабораторії: 3/6</span>
+            </div>
+            <ul class="prac-checklist-items">
+              <li class="prac-chk-item" id="chkDomSelect"><span class="chk-icon">⬜</span><span>Пошук елементів (<code>querySelector</code>) + сучасні <code>const</code>/<code>let</code> (без <code>var</code>)</span></li>
+              <li class="prac-chk-item" id="chkDomListener"><span class="chk-icon">⬜</span><span>Підключено обробники подій через <code>addEventListener</code></span></li>
+              <li class="prac-chk-item" id="chkDomClassList"><span class="chk-icon">⬜</span><span>Зміна вигляду через <code>classList</code> (<code>.toggle</code> / <code>.add</code> / <code>.remove</code>)</span></li>
+              <li class="prac-chk-item" id="chkDomCreate"><span class="chk-icon">⬜</span><span>Безпечне створення елементів (<code>createElement</code> + <code>textContent</code> + <code>append</code>)</span></li>
+              <li class="prac-chk-item" id="chkDomRemove"><span class="chk-icon">⬜</span><span>Реалізовано видалення елемента через <code>.remove()</code></span></li>
+              <li class="prac-chk-item" id="chkDomLiveTest"><span class="chk-icon">⬜</span><span>Жива перевірка в дії: тема, додавання, <code>.done</code> і видалення працюють!</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Акордеон самодопомоги: 4 типові помилки новачків -->
+        <div class="accordion-item" style="margin-top: 2rem;">
+          <button type="button" class="accordion-header">
+            <span>🛟 Самодопомога: 4 типові помилки початківців у JavaScript і DOM</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <ul style="margin-left:1.35rem; line-height:1.85; font-size:0.95rem;">
+              <li><strong>Помилка 1 — <code>Cannot read properties of null</code>:</strong> Браузер не знайшов елемент. Перевірте дві речі: чи є атрибут <code>defer</code> на <code>&lt;script&gt;</code> і чи точно збігається селектор (<code>#addBtn</code>, а не <code>.addBtn</code> чи <code>#addbtn</code>).</li>
+              <li><strong>Помилка 2 — зайві дужки в <code>addEventListener('click', myFunc())</code>:</strong> Дужки <code>()</code> запускають функцію миттєво при завантаженні сторінки замість того, щоб передати її на майбутній клік. Пишіть без дужок: <code>addEventListener('click', myFunc)</code> або через <code>() =&gt; { ... }</code>.</li>
+              <li><strong>Помилка 3 — забули <code>.value</code> у поля <code>&lt;input&gt;</code>:</strong> Змінна <code>taskInput</code> — це сам об’єкт поля вводу, а набраний користувачем текст лежить у властивості <code>taskInput.value</code>!</li>
+              <li><strong>Помилка 4 — використали <code>innerHTML</code> для тексту користувача:</strong> Якщо користувач введе символи <code>&lt;</code> або HTML-тег, це може зламати верстку або відкрити вразливість XSS. Для звичайного тексту завжди використовуйте <code>textContent</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НИЖНЯ НАВІГАЦІЯ МІЖ УРОКАМИ (PAGER)
+         ===================================================================== -->
+    <section class="lesson-pager-section" aria-label="Навігація між уроками">
+      <div class="container">
+        <div class="lesson-pager">
+          <a href="css-animations.html" class="lesson-pager-card prev" title="Перейти до Уроку 9">
+            <span class="lesson-pager-direction">← Попередній урок</span>
+            <span class="lesson-pager-title">Урок 9: Анімаційні ефекти та переходи</span>
+            <span class="lesson-pager-sub">CSS transition, transform, ключові кадри @keyframes та Практична №8</span>
+          </a>
+
+          <button type="button" class="lesson-pager-all-btn" id="pagerAllLessonsBtn" title="Відкрити список усіх уроків курсу">
+            <span>📚 Усі уроки</span>
+            <span style="font-size: 0.72rem; opacity: 0.8;">(Програма курсу)</span>
+          </button>
+
+          <div class="lesson-pager-card next upcoming-next" id="upcomingLessonCard" role="button" tabindex="0" title="Урок 11 у розробці — натисніть, щоб переглянути програму курсу">
+            <span class="lesson-pager-direction">Наступний урок (У розробці) →</span>
+            <span class="lesson-pager-title">Урок 11: Інтерактивні веб-форми та валідація</span>
+            <span class="lesson-pager-sub">Елементи форм, подія submit, перевірка вводу та збереження даних у браузері</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Підвал сайту -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <span>Вебтехнології 10–11 класи</span>
+          </div>
+          <p class="footer-text">
+            Інтерактивний навчальний онлайн-курс зі створення сучасних веб-сайтів для старшокласників за програмою підручника Н. В. Речич (Видавництво «Ранок») із сучасними стандартами 2026 року.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4 class="footer-heading">Корисні ресурси до Уроку 10</h4>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction" target="_blank" rel="noopener noreferrer">MDN: Вступ до Об’єктної моделі документа (DOM)</a></li>
+            <li><a href="https://dom.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">WHATWG: DOM Living Standard (офіційний стандарт)</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events" target="_blank" rel="noopener noreferrer">MDN: Події браузера та addEventListener</a></li>
+            <li><a href="https://uk.javascript.info/document" target="_blank" rel="noopener noreferrer">JavaScript.info (українською): Браузер, документ і події</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Інтерактивний веб-курс «Вебтехнології». Урок 10: Веб-програмування та інтерактивні сторінки (DOM).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипти: core.js -> sandbox.js -> dom-lesson.js -->
+  <script src="js/core.js?v=10"></script>
+  <script src="js/sandbox.js?v=2"></script>
+  <script src="js/dom-lesson.js?v=1"></script>
+</body>
+</html>

@@ -4,14 +4,14 @@
 
 const { read, check, section, boot, report } = require('./helpers');
 
-const PAGES = ['index.html', 'html-basics.html', 'css-basics.html', 'box-model.html', 'responsive-design.html', 'cross-browser-optimization.html', 'web-graphics.html', 'web-multimedia.html', 'css-animations.html'];
-const LESSON_JS = ['app.js', 'html-lesson.js', 'css-lesson.js', 'box-model.js', 'responsive-lesson.js', 'optimization-lesson.js', 'graphics-lesson.js', 'multimedia-lesson.js', 'animations-lesson.js'];
+const PAGES = ['index.html', 'html-basics.html', 'css-basics.html', 'box-model.html', 'responsive-design.html', 'cross-browser-optimization.html', 'web-graphics.html', 'web-multimedia.html', 'css-animations.html', 'js-dom.html'];
+const LESSON_JS = ['app.js', 'html-lesson.js', 'css-lesson.js', 'box-model.js', 'responsive-lesson.js', 'optimization-lesson.js', 'graphics-lesson.js', 'multimedia-lesson.js', 'animations-lesson.js', 'dom-lesson.js'];
 const SYS_FN = ['initThemeToggle', 'initCourseDropdown', 'initMobileNavigation',
   'initActiveNavHighlight', 'initScrollProgress', 'initAccordions'];
 
 section('1. Файли проєкту');
 PAGES.forEach(p => check(p + ' існує', !!read(p).length));
-['core.js', 'sandbox.js', 'app.js', 'html-lesson.js', 'css-lesson.js', 'box-model.js', 'responsive-lesson.js', 'optimization-lesson.js', 'graphics-lesson.js', 'multimedia-lesson.js', 'animations-lesson.js']
+['core.js', 'sandbox.js', 'app.js', 'html-lesson.js', 'css-lesson.js', 'box-model.js', 'responsive-lesson.js', 'optimization-lesson.js', 'graphics-lesson.js', 'multimedia-lesson.js', 'animations-lesson.js', 'dom-lesson.js']
   .forEach(f => check('js/' + f + ' існує', read('js/' + f).length > 0));
 
 section('2. Підключення на сторінках');
@@ -21,7 +21,7 @@ PAGES.forEach(page => {
   const coreIdx = srcs.findIndex(s => s.startsWith('js/core.js'));
   const ownIdx = srcs.findIndex(s => !/^js\/(core|sandbox)\.js/.test(s));
 
-  check(page + ': підключено core.js', coreIdx !== -1);
+  check(page + ': підключено core.js?v=10', coreIdx !== -1 && srcs[coreIdx] === 'js/core.js?v=10', srcs[coreIdx] || 'відсутній');
   check(page + ': є власний уроковий скрипт', ownIdx !== -1);
   check(page + ': core.js раніше за уроковим', coreIdx !== -1 && ownIdx !== -1 && coreIdx < ownIdx);
   check(page + ': немає інлайн-скриптів', !/<script>\s/.test(html));
@@ -64,6 +64,15 @@ PAGES.forEach(page => {
   check(page + ': меню уроків має рівно 15 пунктів',
     doc.querySelectorAll('.course-dropdown-item').length === 15,
     'знайдено ' + doc.querySelectorAll('.course-dropdown-item').length);
+  const item10 = doc.querySelector('.course-dropdown-item[data-num="10"]');
+  check(page + ': Урок 10 у меню доступний і веде на js-dom.html',
+    !!item10 && !item10.classList.contains('upcoming') &&
+    item10.getAttribute('href') === 'js-dom.html' &&
+    item10.getAttribute('data-img') === 'img/preview-lesson-10.svg');
+  const menuBadge = doc.querySelector('.marquee-menu-badge');
+  check(page + ': бейдж прогресу показує 10 з 15 доступно',
+    !!menuBadge && menuBadge.textContent.includes('10 з 15 доступно'),
+    menuBadge ? menuBadge.textContent : '');
 
   const accs = doc.querySelectorAll('.accordion-header');
   accs.forEach((a, i) => check(page + ': акордеон #' + i + ' має aria-expanded', a.hasAttribute('aria-expanded')));

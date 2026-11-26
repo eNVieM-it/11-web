@@ -351,7 +351,7 @@ var COURSE_LESSONS = [
   { num: '07', title: 'Урок 7: Графіка для веб-середовища', file: 'web-graphics.html', available: true },
   { num: '08', title: 'Урок 8: Мультимедіа на веб-сторінках', file: 'web-multimedia.html', available: true },
   { num: '09', title: 'Урок 9: Анімаційні ефекти та переходи', file: 'css-animations.html', available: true },
-  { num: '10', title: 'Урок 10: Веб-програмування та DOM', file: '', available: false },
+  { num: '10', title: 'Урок 10: Веб-програмування та інтерактивні сторінки', file: 'js-dom.html', available: true },
   { num: '11', title: 'Урок 11: Інтерактивні веб-форми та валідація', file: '', available: false },
   { num: '12', title: 'Урок 12: Веб-сервер, бази даних та API', file: '', available: false },
   { num: '13', title: 'Урок 13: Юзабіліті та доступність (a11y)', file: '', available: false },

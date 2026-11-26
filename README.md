@@ -16,7 +16,8 @@
 | 7 | `web-graphics.html` | Графіка для веб-середовища: растр vs вектор, JPEG, PNG, GIF, SVG, WebP, AVIF, авторське право та ліцензії Creative Commons | Доступно |
 | 8 | `web-multimedia.html` | Мультимедіа на веб-сторінках: класифікація, MIME-типи, контейнери й кодеки, теги `<video>`, `<audio>`, `<source>`, `<track>` (WebVTT), Autoplay Policy та відеогалерея | Доступно |
 | 9 | `css-animations.html` | Анімаційні ефекти та переходи: CSS `transition`, `transform`, криві часу, `@keyframes`, `animation`, інтерактивна студія та Практична №8 | Доступно |
-| 10–15 | *В розробці* | JS/DOM, форми, клієнт-сервер, юзабіліті, SEO, захист проєктів | Заплановано |
+| 10 | `js-dom.html` | Веб-програмування та інтерактивні сторінки: основи JavaScript, DOM-дерево, `querySelector`/`querySelectorAll`, `textContent` vs `innerHTML`, `classList`, `createElement`/`append`/`remove`, події `addEventListener`, спливання та інтерактивна DOM-лабораторія | Доступно |
+| 11–15 | *В розробці* | Форми та валідація, клієнт-сервер і API, юзабіліті та доступність, SEO, захист проєктів | Заплановано |
 
 ## Структура
 
@@ -29,12 +30,14 @@
 ├── cross-browser-optimization.html Урок 6: Кросбраузерність та оптимізація
 ├── web-graphics.html             Урок 7: Графіка для веб-середовища
 ├── web-multimedia.html           Урок 8: Мультимедіа на веб-сторінках
+├── css-animations.html           Урок 9: Анімаційні ефекти та переходи
+├── js-dom.html                   Урок 10: Веб-програмування та інтерактивні сторінки (DOM)
 ├── favicon.svg
 ├── img/
 │   ├── preview-lesson-*.png      прев'ю уроків 1–5
-│   └── preview-lesson-6.svg      прев'ю Уроку 6
+│   └── preview-lesson-*.svg      прев'ю уроків 6–10
 ├── docs/                         методичні матеріали (PDF)
-├── test/                         smoke-тести (jsdom)
+├── test/                         автотести в jsdom (smoke + уроки 7–10)
 ├── js/
 │   ├── core.js                   спільне ядро інтерфейсу та навігації (усі сторінки)
 │   ├── sandbox.js                спільна логіка практикумів та копіювання коду
@@ -43,7 +46,11 @@
 │   ├── css-lesson.js             Урок 3
 │   ├── box-model.js              Урок 4
 │   ├── responsive-lesson.js      Урок 5
-│   └── optimization-lesson.js    Урок 6
+│   ├── optimization-lesson.js    Урок 6
+│   ├── graphics-lesson.js        Урок 7
+│   ├── multimedia-lesson.js      Урок 8
+│   ├── animations-lesson.js      Урок 9
+│   └── dom-lesson.js             Урок 10
 └── styles/
     ├── main.css                  змінні, теми, хедер/футер, акордеони
     ├── hero.css
@@ -51,7 +58,11 @@
     ├── responsive.css            брейкпоінти
     ├── html-lesson.css           Урок 2
     ├── css-lesson.css            Уроки 3, 4 і 5
-    └── optimization-lesson.css   Урок 6
+    ├── optimization-lesson.css   Урок 6
+    ├── graphics-lesson.css       Урок 7
+    ├── multimedia-lesson.css     Урок 8
+    ├── animations-lesson.css     Урок 9
+    └── dom-lesson.css            Урок 10
 ```
 
 ## Архітектура
@@ -68,9 +79,9 @@
 ## Версії ассетів
 
 Усі підключення мають параметр `?v=N` для інвалідації кешу браузера.
-Схема: `main.css?v=8`, спільні `hero|modules|responsive.css?v=6`,
-урокові `html-lesson.css?v=4`, `css-lesson.css?v=5`, `optimization-lesson.css?v=1`,
-`core.js?v=2`, `sandbox.js?v=2`, урокові JS — `?v=6`.
+Схема: спільні `main|hero|modules|responsive.css?v=9`,
+урокові стилі (`dom-lesson.css?v=1`, `animations-lesson.css?v=2` тощо),
+`core.js?v=10`, `sandbox.js?v=2`, урокові JS — `?v=1`–`?v=6`.
 
 **Після редагування CSS/JS піднімайте номер `?v=`**, інакше браузер
 покаже застарілу закешовану версію.
@@ -89,18 +100,19 @@ var CORE_CONFIG = {
 
 ## Тести
 
-Smoke-тест перевіряє синтаксис, порядок підключень, відсутність дублювання
-та поведінку інтерфейсу всіх сторінок уроків у jsdom.
+Автотести перевіряють синтаксис, порядок підключень, відсутність дублювання
+та поведінку інтерфейсу й інтерактивних модулів усіх сторінок уроків у jsdom.
 
 ```bash
 npm install
 node test/dom-smoke.test.js
+node test/lesson9-animations.test.js
+node test/lesson10-dom.test.js
 ```
 
-232 перевірки: підключення `core.js`, ініціалізація теми/меню/акордеонів,
-перемикання теми, Marquee-меню на 15 тем з картками прев'ю, пагінатор між уроками,
-фулскрин-режим пісочниць, кнопки копіювання/скидання, рендер `iframe.srcdoc`,
-інтерактиви Уроку 6 (лабораторія рушіїв, @supports, калькулятор Lighthouse, мініфікатор та чек-ліст).
+- **`test/dom-smoke.test.js`** — smoke-тест усіх 10 уроків: підключення `core.js`, ініціалізація теми/меню/акордеонів, Marquee-меню на 15 тем із картками прев'ю (10 з 15 доступно), пагінатор між уроками, пісочниці та рендер `iframe.srcdoc`.
+- **`test/lesson7-graphics.test.js`**, **`test/lesson8-multimedia.test.js`**, **`test/lesson9-animations.test.js`** — виділені тести інтерактивів Уроків 7–9.
+- **`test/lesson10-dom.test.js`** — виділений тест Уроку 10: Hero JS+DOM демонстратор, інспектор DOM-дерева, тренажер селекторів (`querySelector`/`querySelectorAll`), XSS-порівняння (`textContent` vs `innerHTML`), фабрика DOM-елементів, візуалізатор спливання подій та інтерактивна DOM-лабораторія з чек-лістом 6/6.
 
 ## Публікація на GitHub
 

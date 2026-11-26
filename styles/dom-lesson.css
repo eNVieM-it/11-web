@@ -1,0 +1,1463 @@
+/* ==========================================================================
+   УРОК 10: ВЕБ-ПРОГРАМУВАННЯ ТА ІНТЕРАКТИВНІ СТОРІНКИ (JS + DOM)
+   Стилі візуальних схем, інтерактивних тренажерів та DOM-лабораторії
+   Підручник: Н. В. Речич "Вебтехнології", Розділ 4 (§ 4.1–4.2, с. 104–112)
+   + сучасні стандарти WHATWG DOM Living Standard / MDN (2026)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   HERO SHOWCASE CARD: ЖИВИЙ ДЕМОНСТРАТОР JS + DOM
+   -------------------------------------------------------------------------- */
+.hero-grid > * {
+  min-width: 0;
+}
+
+.hero-highlight-boxes .highlight-box {
+  min-width: 0;
+  padding: 1.15rem 0.75rem;
+}
+
+.hero-highlight-boxes .box-value {
+  font-size: clamp(0.95rem, 1.18vw, 1.2rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dom-hero-card {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dom-hero-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border-bottom: var(--border-width) solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.dom-hero-dots {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.dom-hero-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #000;
+  display: inline-block;
+}
+
+.dom-hero-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.dom-hero-body pre {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.dom-hero-body pre code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.hero-dom-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.hero-dom-btn {
+  padding: 0.55rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.hero-dom-btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.hero-dom-btn.active {
+  background: var(--accent-yellow);
+  color: #111318;
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.dom-hero-stage {
+  background: radial-gradient(circle at 20% 20%, #172554 0%, #0f172a 68%, #020617 100%);
+  border: 2.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  min-height: 196px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.hero-dom-preview {
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff;
+  color: #111318;
+  border: 3px solid #111318;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  box-shadow: 4px 4px 0 #facc15;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-dom-preview.is-accent {
+  background: #facc15;
+  color: #111318;
+  box-shadow: 5px 5px 0 #ff4732;
+  transform: translateY(-2px);
+}
+
+.hero-dom-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-dom-preview-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111318;
+}
+
+.hero-dom-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.hero-dom-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1.5px solid #111318;
+  border-radius: 999px;
+}
+
+.hero-dom-action-btn {
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--accent-green);
+  color: #111318;
+  border: 2px solid #111318;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.hero-dom-action-btn:hover {
+  background: #34d399;
+}
+
+/* --------------------------------------------------------------------------
+   НАОЧНА СХЕМА-КОНВЕЄР: HTML -> ПАРСЕР -> DOM-ДЕРЕВО -> JS -> UI
+   -------------------------------------------------------------------------- */
+.dom-pipeline-wrap {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  margin: 2rem 0;
+}
+
+.dom-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(9, auto);
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.dom-pipeline-step {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.dom-pipeline-step strong {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.dom-pipeline-step span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.dom-pipeline-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-yellow);
+  color: #111318;
+  border: 2px solid #111318;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.dom-pipeline-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--accent-vermilion);
+}
+
+/* --------------------------------------------------------------------------
+   ВІДЖЕТ №1: ІНТЕРАКТИВНИЙ ІНСПЕКТОР DOM-ДЕРЕВА (РИС. 4.1–4.2 ПІДРУЧНИКА)
+   -------------------------------------------------------------------------- */
+.dom-inspector-shell {
+  background: var(--bg-card);
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.dom-inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.4rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border-bottom: 3px solid var(--border-color);
+}
+
+.dom-inspector-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  border-bottom: 2.5px solid var(--border-color);
+}
+
+.dom-code-pane {
+  background: #0b1120;
+  color: #e2e8f0;
+  padding: 1.25rem;
+  border-right: 2.5px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dom-code-line {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #e2e8f0;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  padding: 0.22rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dom-code-line:hover {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.dom-code-line.active {
+  background: rgba(250, 204, 21, 0.22);
+  border-color: #facc15;
+  color: #fef08a;
+  font-weight: 700;
+}
+
+.dom-tree-canvas {
+  background: var(--bg-secondary);
+  padding: 1.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  overflow-x: auto;
+}
+
+.dom-tree-level {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.dom-tree-branches {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.15rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.dom-tree-branch {
+  background: var(--bg-card);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dom-tree-connector {
+  width: 2.5px;
+  height: 16px;
+  background: var(--border-color);
+}
+
+.dom-node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: 2.5px solid #111318;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #111318;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: #111318;
+}
+
+.dom-node-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111318;
+}
+
+.dom-node-pill.active {
+  outline: 3px solid var(--accent-vermilion);
+  outline-offset: 2px;
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.dom-node-pill.type-doc { background: #facc15; }
+.dom-node-pill.type-root { background: #38bdf8; }
+.dom-node-pill.type-branch { background: #c4b5fd; }
+.dom-node-pill.type-el { background: #34d399; }
+.dom-node-pill.type-text { background: #fde68a; border-style: dashed; }
+
+.dom-attr-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: #0f172a;
+  color: #facc15;
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+}
+
+.dom-props-panel {
+  padding: 1.25rem 1.4rem;
+  background: var(--bg-card);
+}
+
+.dom-props-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.dom-prop-box {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dom-prop-box small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.dom-prop-box code {
+  align-self: flex-start;
+  font-size: 0.82rem;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   ТАБЛИЦІ ПОРІВНЯННЯ, ІСТОРІЯ ТА ТАЙМЛАЙН <script defer>
+   -------------------------------------------------------------------------- */
+.vs-table-wrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-card);
+  margin: 1.75rem 0;
+}
+
+.vs-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.vs-table th,
+.vs-table td {
+  padding: 0.9rem 1.05rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border-color);
+  font-size: 0.93rem;
+}
+
+.vs-table th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.vs-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Інфографіка рейтингів JS/TS */
+.stats-bars-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+  margin: 1.75rem 0;
+}
+
+.stats-bar-card {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.lang-bar-row {
+  margin-top: 0.8rem;
+}
+
+.lang-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.lang-bar-track {
+  height: 16px;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang-bar-fill {
+  height: 100%;
+  border-right: 2px solid #111318;
+}
+
+/* Візуальний таймлайн <script> vs <script defer> */
+.script-timeline-box {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  margin: 2rem 0;
+}
+
+.timeline-row {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  padding: 6px;
+  background: #0f172a;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.tl-seg {
+  padding: 0.45rem 0.35rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-html { background: #34d399; color: #111318; }
+.tl-pause { background: #ef4444; color: #ffffff; }
+.tl-fetch { background: #38bdf8; color: #111318; }
+.tl-exec { background: #facc15; color: #111318; }
+
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.tl-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid #111318;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+/* Шпаргалка сучасного JS (3 картки) */
+.js-cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.js-cheat-card {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.js-cheat-card pre {
+  margin: 0;
+  flex: 1;
+  display: flex;
+}
+
+.js-cheat-card pre code {
+  width: 100%;
+  font-size: 0.82rem;
+}
+
+/* --------------------------------------------------------------------------
+   ВІДЖЕТ №2: ЖИВИЙ ТРЕНАЖЕР СЕЛЕКТОРІВ (querySelector / querySelectorAll)
+   -------------------------------------------------------------------------- */
+.selector-lab-box {
+  background: var(--bg-card);
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.selector-topbar {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 1.4rem;
+  border-bottom: 3px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.selector-lab-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.selector-controls-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.selector-mode-group {
+  display: inline-flex;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.selector-mode-btn {
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: none;
+  cursor: pointer;
+}
+
+.selector-mode-btn.active {
+  background: var(--accent-yellow);
+  color: #111318;
+}
+
+.selector-input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 2.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.selector-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selector-preset-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.4rem 0.75rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+.selector-preset-btn:hover,
+.selector-preset-btn.active {
+  background: var(--accent-yellow);
+  color: #111318;
+}
+
+.selector-mini-page {
+  background: var(--bg-secondary);
+  border: 2.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.selector-demo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.sel-demo-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, outline-color 0.2s ease;
+}
+
+.sel-demo-card.featured {
+  border-color: var(--accent-blue);
+}
+
+.sel-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sel-tag-list li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 999px;
+}
+
+.sel-matched {
+  outline: 3.5px solid #ff4732 !important;
+  outline-offset: 2px;
+  background-color: rgba(250, 204, 21, 0.28) !important;
+  box-shadow: 0 0 0 4px rgba(255, 71, 50, 0.2);
+}
+
+[data-theme="dark"] .sel-matched {
+  background-color: rgba(250, 204, 21, 0.2) !important;
+}
+
+.selector-result-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------------------
+   РОЗДІЛ 3: textContent vs innerHTML (XSS-ДЕМО) + ФАБРИКА DOM-ЕЛЕМЕНТІВ
+   -------------------------------------------------------------------------- */
+.xss-demo-box {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  margin: 2rem 0;
+}
+
+.xss-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.15rem;
+}
+
+.xss-pane {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.xss-output-box {
+  min-height: 68px;
+  padding: 0.85rem;
+  background: var(--bg-card);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.xss-alert-strip {
+  display: none;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 2px solid #ef4444;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.xss-alert-strip.visible {
+  display: block;
+}
+
+[data-theme="dark"] .xss-alert-strip {
+  background: #2b181a;
+  color: #fca5a5;
+}
+
+/* Фабрика DOM-елементів */
+.factory-box {
+  background: var(--bg-card);
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.factory-body {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.factory-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  min-height: 150px;
+}
+
+.factory-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.factory-item.highlight {
+  background: var(--accent-yellow);
+  color: #111318;
+  border-color: #111318;
+  transform: translateX(4px);
+}
+
+.factory-controls-panel {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.factory-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+/* --------------------------------------------------------------------------
+   РОЗДІЛ 4: ФОРМУЛА addEventListener ТА ВІЗУАЛІЗАТОР СПЛИВАННЯ ПОДІЙ
+   -------------------------------------------------------------------------- */
+.syntax-anatomy-card {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  margin: 2rem 0;
+}
+
+.syntax-tokens-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: stretch;
+  margin-top: 1rem;
+}
+
+.syntax-token {
+  flex: 1 1 160px;
+  background: #1e293b;
+  border: 2px solid #475569;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.syntax-token code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.syntax-token span {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  line-height: 1.38;
+}
+
+.compare-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  margin: 1.75rem 0;
+}
+
+.events-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.event-chip-card {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Візуалізатор спливання подій (Event Bubbling) */
+.bubbling-lab-box {
+  background: var(--bg-card);
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.bubbling-split {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.bubble-layer-outer {
+  background: rgba(37, 99, 235, 0.12);
+  border: 3px solid var(--accent-blue);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bubble-layer-middle {
+  background: rgba(124, 58, 237, 0.14);
+  border: 3px solid var(--accent-purple);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-top: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bubble-layer-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.2rem 0.55rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 5px;
+}
+
+.bubble-layer-inner {
+  display: block;
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.95rem 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: var(--accent-vermilion);
+  color: #ffffff;
+  border: 3px solid #111318;
+  border-radius: var(--radius-sm);
+  box-shadow: 4px 4px 0 #111318;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.bubble-layer-outer.is-bubbling,
+.bubble-layer-middle.is-bubbling {
+  background: rgba(250, 204, 21, 0.42);
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.75);
+  transform: scale(1.01);
+}
+
+.bubble-layer-inner.is-bubbling {
+  background: #facc15;
+  color: #111318;
+  box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.8);
+}
+
+.bubbling-log-panel {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bubbling-log-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  min-height: 145px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.bubbling-log-entry {
+  background: #1e293b;
+  border-left: 4px solid #38bdf8;
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   РОЗДІЛ 5: ІНТЕРАКТИВНА DOM-ЛАБОРАТОРІЯ (ФІНАЛЬНИЙ ПРАКТИКУМ)
+   -------------------------------------------------------------------------- */
+.lab-tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+
+.lab-task-card {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.3rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.lab-task-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+  flex: 1;
+}
+
+.lab-hint-box {
+  display: none;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.lab-hint-box.is-open {
+  display: block;
+}
+
+.dom-sandbox-shell {
+  background: var(--bg-card);
+  border: 3px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+
+.dom-sandbox-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dom-sandbox-shell.is-fullscreen .dom-sandbox-workspace {
+  flex: 1;
+  min-height: 0;
+}
+
+.dom-sandbox-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border-bottom: 3px solid var(--border-color);
+}
+
+.dom-sandbox-tabs,
+.dom-sandbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sb-tab-btn {
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 2px solid #475569;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.sb-tab-btn.active {
+  background: var(--accent-yellow);
+  color: #111318;
+  border-color: #111318;
+}
+
+.dom-fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--accent-green);
+  color: #111318;
+  border: 2px solid #111318;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.dom-sandbox-workspace {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 440px;
+}
+
+.dom-sandbox-editor-pane {
+  border-right: 3px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  background: #0b1120;
+}
+
+.dom-sandbox-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 390px;
+  padding: 1.15rem;
+  background: #0b1120;
+  color: #e2e8f0;
+  border: none;
+  resize: none;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  outline: none;
+}
+
+.dom-sandbox-preview-pane {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.dom-sandbox-iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 350px;
+  border: none;
+  background: #ffffff;
+}
+
+.dom-sandbox-console {
+  background: #0f172a;
+  color: #cbd5e1;
+  border-top: 2px solid #334155;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  min-height: 44px;
+}
+
+.dom-sandbox-console.is-error {
+  background: #450a0a;
+  color: #fecaca;
+}
+
+.dom-sandbox-console.is-success {
+  background: #052e16;
+  color: #bbf7d0;
+}
+
+.prac-checklist-card {
+  background: var(--bg-secondary);
+  border-top: 3px solid var(--border-color);
+  padding: 1.25rem 1.5rem;
+}
+
+.prac-checklist-items {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.prac-chk-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-left: 5px solid var(--accent-vermilion);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.prac-chk-item.passed {
+  border-left-color: var(--accent-green);
+  background: #ecfdf5;
+}
+
+[data-theme="dark"] .prac-chk-item.passed {
+  background: #132820;
+}
+
+/* --------------------------------------------------------------------------
+   ЗАХИСТ ВІД ГОРИЗОНТАЛЬНОГО OVERFLOW (GRID CHILDREN + PRE + TABLES)
+   -------------------------------------------------------------------------- */
+.dom-pipeline-grid > *,
+.dom-inspector-grid > *,
+.dom-tree-branches > *,
+.dom-props-grid > *,
+.stats-bars-grid > *,
+.js-cheat-grid > *,
+.selector-controls-row > *,
+.selector-demo-cards > *,
+.xss-compare-grid > *,
+.compare-two-col > *,
+.factory-body > *,
+.events-cards-grid > *,
+.bubbling-split > *,
+.lab-tasks-grid > *,
+.dom-sandbox-workspace > *,
+.prac-checklist-items > * {
+  min-width: 0;
+}
+
+.dom-code-pane {
+  overflow-x: auto;
+}
+
+.dom-code-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.card pre,
+.js-cheat-card pre,
+.factory-controls-panel pre,
+.bubbling-log-panel pre,
+.syntax-anatomy-card {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vs-table-wrap,
+.dom-pipeline-wrap,
+.dom-inspector-shell,
+.script-timeline-box,
+.selector-lab-box,
+.xss-demo-box,
+.factory-box,
+.bubbling-lab-box,
+.dom-sandbox-shell {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   АДАПТИВНІСТЬ ТА ДОСТУПНІСТЬ
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-dom-preview,
+  .factory-item,
+  .bubble-layer-outer,
+  .bubble-layer-middle,
+  .bubble-layer-inner {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .dom-pipeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dom-pipeline-arrow {
+    transform: rotate(90deg);
+    padding: 0.15rem 0;
+  }
+
+  .dom-inspector-grid,
+  .dom-tree-branches,
+  .stats-bars-grid,
+  .js-cheat-grid,
+  .selector-demo-cards,
+  .xss-compare-grid,
+  .factory-body,
+  .compare-two-col,
+  .bubbling-split,
+  .lab-tasks-grid,
+  .dom-sandbox-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .dom-code-pane,
+  .dom-sandbox-editor-pane {
+    border-right: none;
+    border-bottom: 3px solid var(--border-color);
+  }
+
+  .selector-controls-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-highlight-boxes .box-value {
+    font-size: 1.25rem;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-dom-pills,
+  .factory-btn-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-track {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tl-seg {
+    white-space: normal;
+  }
+}
