@@ -1,0 +1,859 @@
+﻿<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 11: Інтерактивні веб-форми. Валідація та збереження даних форм</title>
+  <meta name="description" content="Інтерактивний урок для 10–11 класів: сучасні елементи HTML5-форм, доступність (label for/id), клієнтська та серверна валідація, Constraint Validation API, FormData та збереження чернетки в localStorage.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts: Space Grotesk, Work Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Таблиці стилів -->
+  <link rel="stylesheet" href="styles/main.css?v=9">
+  <link rel="stylesheet" href="styles/hero.css?v=9">
+  <link rel="stylesheet" href="styles/modules.css?v=9">
+  <link rel="stylesheet" href="styles/forms-lesson.css?v=1">
+  <link rel="stylesheet" href="styles/responsive.css?v=9">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Stats Ribbon -->
+  <div class="stats-ribbon">
+    <div class="container stats-ribbon-content">
+      <div>
+        <span class="pulse-dot"></span>
+        Урок №11 · Тема «Інтерактивні веб-форми. Валідація та збереження даних форм»
+      </div>
+      <div>
+        Інформатика 10–11 класи · Розділ 4 «Вебпрограмування» (§ 4.3–4.4)
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <div class="header-brand-group">
+        <a href="index.html" class="header-logo" title="На головну сторінку курсу">
+          <span class="logo-badge">&lt;/&gt;</span>
+          <span>ВЕБТЕХНОЛОГІЇ</span>
+        </a>
+
+        <!-- Випадаюче меню всіх уроків курсу -->
+        <div class="course-dropdown" id="courseDropdown">
+          <button class="course-dropdown-btn" id="courseDropdownBtn" type="button" aria-expanded="false" title="Переглянути всі уроки курсу (15 тем)">
+            <span class="course-btn-icon" aria-hidden="true">📚</span>
+            <span class="course-btn-text">Уроки курсу</span>
+            <span class="course-btn-badge" aria-label="15 уроків">15</span>
+            <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="course-dropdown-menu" id="courseDropdownMenu" role="dialog" aria-modal="true" aria-label="Навчальна програма курсу">
+            <div class="marquee-menu-topbar">
+              <div class="marquee-menu-title-group">
+                <h2 class="marquee-menu-main-title">📚 Навчальна програма курсу «Вебтехнології»</h2>
+                <span class="marquee-menu-badge">10–11 класи · 15 уроків</span>
+              </div>
+              <button class="marquee-menu-close-btn" id="courseDropdownCloseBtn" type="button" aria-label="Закрити меню">
+                <span>ЗАКРИТИ</span>
+                <span>✕</span>
+              </button>
+            </div>
+
+            <div class="marquee-menu-body">
+              <div class="marquee-menu-items-scroll">
+                <a href="index.html" class="course-dropdown-item" data-num="01" data-title="Урок 1: Тренди вебдизайну та структура сайту" data-topics="Основні тренди у веб-дизайні. Види сайтів та цільова аудиторія. Інструменти веб-розробника." data-icon="🎨" data-img="img/preview-lesson-1.png" data-badge="Розділ 1 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">01</span><span class="item-title">1. Тренди вебдизайну та структура</span></div>
+                  <span class="lesson-tag">Розділ 1</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span></div></div>
+                </a>
+                <a href="html-basics.html" class="course-dropdown-item" data-num="02" data-title="Урок 2: Основи мови HTML5" data-topics="Мова гіпертекстової розмітки. Структура HTML-документа, розмітка тексту та гіперпосилання." data-icon="📄" data-img="img/preview-lesson-2.png" data-badge="Розділ 2 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">02</span><span class="item-title">2. Основи мови HTML5</span></div>
+                  <span class="lesson-tag">Розділ 2</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span></div></div>
+                </a>
+                <a href="css-basics.html" class="course-dropdown-item" data-num="03" data-title="Урок 3: Каскадні таблиці стилів CSS" data-topics="Каскадні таблиці стилів. Підключення CSS, базові селектори та стилі тексту." data-icon="🎯" data-img="img/preview-lesson-3.png" data-badge="Розділ 3 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">03</span><span class="item-title">3. Каскадні таблиці стилів CSS</span></div>
+                  <span class="lesson-tag">Розділ 3</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span></div></div>
+                </a>
+                <a href="box-model.html" class="course-dropdown-item" data-num="04" data-title="Урок 4: Блочна модель верстки" data-topics="Проектування та верстка веб-сторінок. Блочна модель верстки (Box Model)." data-icon="📦" data-img="img/preview-lesson-4.png" data-badge="Розділ 4 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">04</span><span class="item-title">4. Блочна модель верстки</span></div>
+                  <span class="lesson-tag">Розділ 4</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span></div></div>
+                </a>
+                <a href="responsive-design.html" class="course-dropdown-item" data-num="05" data-title="Урок 5: Адаптивна верстка" data-topics="Адаптивна верстка. Viewport, медіазапити @media та flex-direction." data-icon="📱" data-img="img/preview-lesson-5.png" data-badge="Розділ 5 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">05</span><span class="item-title">5. Адаптивна верстка</span></div>
+                  <span class="lesson-tag">Розділ 5</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span></div></div>
+                </a>
+                <a href="cross-browser-optimization.html" class="course-dropdown-item" data-num="06" data-title="Урок 6: Кросбраузерність та оптимізація" data-topics="Кросбраузерність. Рушії браузерів, вендорні префікси, @supports, формати WebP/AVIF, lazy loading та мініфікація." data-icon="🌐" data-img="img/preview-lesson-6.svg" data-badge="Розділ 6 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">06</span><span class="item-title">6. Кросбраузерність та оптимізація</span></div>
+                  <span class="lesson-tag">Розділ 6</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span></div></div>
+                </a>
+                <a href="web-graphics.html" class="course-dropdown-item" data-num="07" data-title="Урок 7: Графіка для веб-середовища" data-topics="Графіка для веб-середовища. Формати зображень, SVG, WebP, AVIF, оптимізація та авторські права." data-icon="🖼️" data-img="img/preview-lesson-7.svg" data-badge="Розділ 7 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">07</span><span class="item-title">7. Графіка для веб-середовища</span></div>
+                  <span class="lesson-tag">Розділ 7</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span></div></div>
+                </a>
+                <a href="web-multimedia.html" class="course-dropdown-item" data-num="08" data-title="Урок 8: Мультимедіа на веб-сторінках" data-topics="Аудіо та відео в HTML5 (теги audio, video, source, track), MIME-типи, кодеки та інтерактивна медіа-студія." data-icon="🎬" data-img="img/preview-lesson-8.svg" data-badge="Розділ 8 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">08</span><span class="item-title">8. Мультимедіа на веб-сторінках</span></div>
+                  <span class="lesson-tag">Розділ 8</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span></div></div>
+                </a>
+                <a href="css-animations.html" class="course-dropdown-item" data-num="09" data-title="Урок 9: Анімаційні ефекти та переходи" data-topics="Анімаційні ефекти. CSS-переходи (transition), трансформації (transform), ключові кадри (@keyframes) та Практична №8." data-icon="✨" data-img="img/preview-lesson-9.svg" data-badge="Розділ 9 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">09</span><span class="item-title">9. Анімаційні ефекти та переходи</span></div>
+                  <span class="lesson-tag">Розділ 9</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span></div></div>
+                </a>
+                <a href="js-dom.html" class="course-dropdown-item" data-num="10" data-title="Урок 10: Веб-програмування та інтерактивні сторінки" data-topics="Основи JavaScript, об’єктна модель документа (DOM), пошук елементів, події (addEventListener) та інтерактивна DOM-лабораторія." data-icon="⚡" data-img="img/preview-lesson-10.svg" data-badge="Розділ 10 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">10</span><span class="item-title">10. Веб-програмування та DOM</span></div>
+                  <span class="lesson-tag">Розділ 10</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span></div></div>
+                </a>
+                <a href="web-forms.html" class="course-dropdown-item active" data-num="11" data-title="Урок 11: Інтерактивні веб-форми. Валідація та збереження даних" data-topics="Елементи HTML5-форм, доступність label/id, клієнтська та серверна валідація, FormData та localStorage." data-icon="📋" data-img="" data-badge="Поточний урок" data-status="current">
+                  <div class="item-left"><span class="item-num">11</span><span class="item-title">11. Валідація та збереження даних форм</span></div>
+                  <span class="lesson-tag">Ви зараз тут</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span></div></div>
+                </a>
+                <a href="web-api.html" class="course-dropdown-item" data-num="12" data-title="Урок 12: Адміністрування та наповнення" data-topics="Системи керування контентом (CMS), адміністрування сайтів та публікація матеріалів." data-icon="⚙️" data-img="" data-badge="Розділ 12 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">12</span><span class="item-title">12. Адміністрування та наповнення</span></div>
+                  <span class="lesson-tag">Розділ 12</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 12 · АДМІНІСТРУВАННЯ · CMS · НАПОВНЕННЯ · </span><span>УРОК 12 · АДМІНІСТРУВАННЯ · CMS · НАПОВНЕННЯ · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="13" data-title="Урок 13: Хостинг та доменні імена" data-topics="Розміщення сайту в Інтернеті. Хостинг, домен, DNS та протокол FTP." data-icon="🌐" data-img="" data-badge="Розділ 13 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">13</span><span class="item-title">13. Хостинг та доменні імена</span></div>
+                  <span class="lesson-tag upcoming-tag">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · FTP · </span><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · FTP · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="14" data-title="Урок 14: Просування та SEO-оптимізація" data-topics="Пошукова оптимізація (SEO), мета-теги, індексація та веб-аналітика." data-icon="📈" data-img="" data-badge="Розділ 14 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">14</span><span class="item-title">14. Просування та SEO-оптимізація</span></div>
+                  <span class="lesson-tag upcoming-tag">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · АНАЛІТИКА · </span><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · АНАЛІТИКА · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="15" data-title="Урок 15: Захист власного веб-проєкту" data-topics="Підготовка презентації, тестування та захист підсумкового веб-проєкту." data-icon="🏆" data-img="" data-badge="Розділ 15 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">15</span><span class="item-title">15. Захист власного веб-проєкту</span></div>
+                  <span class="lesson-tag upcoming-tag">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ПРЕЗЕНТАЦІЯ · ТЕСТУВАННЯ · </span><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ПРЕЗЕНТАЦІЯ · ТЕСТУВАННЯ · </span></div></div>
+                </a>
+              </div>
+
+              <!-- Права панель прев'ю -->
+              <div class="marquee-menu-preview" id="marqueeMenuPreview">
+                <div class="preview-image-box" id="previewImageBox">
+                  <span class="preview-placeholder-icon" id="previewIcon">📋</span>
+                </div>
+                <div class="preview-info">
+                  <span class="preview-badge" id="previewBadge">Поточний урок</span>
+                  <h3 class="preview-title" id="previewTitle">Урок 11: Інтерактивні веб-форми</h3>
+                  <p class="preview-topics" id="previewTopics">Елементи HTML5-форм, доступність, валідація даних та збереження чернетки у localStorage.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Якірна навігація по уроку -->
+      <nav class="main-nav" aria-label="Зміст уроку">
+        <ul class="nav-list">
+          <li><a href="#form-anatomy" class="nav-link">1. Анатомія</a></li>
+          <li><a href="#under-the-hood" class="nav-link">2. Під капотом</a></li>
+          <li><a href="#how-to-implement" class="nav-link">3. Як реалізувати</a></li>
+          <li><a href="#validation-lab" class="nav-link">4. Лабораторії</a></li>
+          <li><a href="#practical-work" class="nav-link nav-link-highlight">🛠️ Практична</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#how-to-implement" class="header-quick-prac-btn" title="Перейти до покрокових рецептів коду">💻 Рецепти коду</a>
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" title="Перемкнути тему">НІЧ 🌙</button>
+        <button id="burgerMenuBtn" class="burger-menu-btn" type="button" aria-label="Відкрити меню навігації">МЕНЮ ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-pulse"></span>
+            <span>Урок 11 · Інтерактивні веб-форми, валідація та localStorage</span>
+          </div>
+
+          <h1 class="hero-title">
+            Розумні <span class="text-gradient">веб-форми</span> без втрати даних
+          </h1>
+
+          <p class="hero-description">
+            Форми — це головний спосіб спілкування користувача із сайтом: реєстрація на турнір, пошук, коментар чи замовлення. Сьогодні навчимося будувати <strong>доступні HTML5-форми</strong>, перевіряти дані без дратуючих <code>alert()</code> та <strong>рятувати чернетки</strong> від випадкового перезавантаження через <code>localStorage</code>.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#form-anatomy" class="btn btn-primary btn-lg">
+              <span>Розпочати урок</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+            <a href="#how-to-implement" class="btn btn-secondary btn-lg">
+              <span>💻 Як реалізувати</span>
+            </a>
+            <a href="#practical-work" class="btn btn-practical-highlight btn-lg">
+              <span>🛠️ Практикум</span>
+            </a>
+          </div>
+
+          <div class="hero-highlight-boxes">
+            <div class="highlight-box">
+              <span class="box-value">HTML5 + UX</span>
+              <span class="box-label">Правильні типи input, label і datalist</span>
+            </div>
+            <div class="highlight-box">
+              <span class="box-value">FormData API</span>
+              <span class="box-label">Миттєвий збір та валідація полів у JS</span>
+            </div>
+            <div class="highlight-box">
+              <span class="box-value">localStorage</span>
+              <span class="box-label">Автозбереження чернетки в браузері</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Права колонка: Живий демонстратор -->
+        <div class="forms-hero-card">
+          <div class="forms-hero-topbar">
+            <div class="forms-hero-dots">
+              <span style="background: #ff4732;"></span>
+              <span style="background: #facc15;"></span>
+              <span style="background: #10b981;"></span>
+            </div>
+            <span>SMART FORM · LIVE PREVIEW</span>
+          </div>
+
+          <div class="forms-hero-body">
+            <div class="hero-form-preview">
+              <div class="hero-form-row">
+                <label for="heroNick">Нікнейм гравця (мін. 3 символи):</label>
+                <input id="heroNick" type="text" minlength="3" required placeholder="Наприклад: CyberFox_11">
+              </div>
+              <div class="hero-form-row">
+                <label for="heroEmail">Електронна пошта:</label>
+                <input id="heroEmail" type="email" required placeholder="player@school.ua">
+              </div>
+            </div>
+            <div class="hero-form-status" id="heroFormStatus">
+              ⏳ Заповніть нік (від 3 символів) та коректний email
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         РОЗДІЛ 1: СУЧАСНІ ЕЛЕМЕНТИ ВЕБ-ФОРМ (HTML5)
+         ===================================================================== -->
+    <section class="section-block" id="form-elements">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Крок 1 · Анатомія форми</span>
+          <h2 class="section-title">Сучасні елементи інтерактивних веб-форм</h2>
+          <p class="section-subtitle">
+            Контейнер <code>&lt;form&gt;</code> об’єднує поля вводу. Головне правило доступності: кожне поле повинне мати свій <code>&lt;label for="id"&gt;</code> — тоді клік по тексту підпису одразу ставить курсор у поле, а скрінрідери озвучують його правильно.
+          </p>
+        </div>
+
+        <div class="input-types-grid">
+          <div class="input-type-card">
+            <div class="input-type-header">
+              <span class="input-type-tag">type="email" / "tel"</span>
+              <span>📧</span>
+            </div>
+            <p class="input-type-desc">Перевіряє формат пошти або телефону та відкриває зручну клавіатуру на смартфоні.</p>
+            <input class="input-demo-control" type="email" placeholder="alex@example.com">
+          </div>
+
+          <div class="input-type-card">
+            <div class="input-type-header">
+              <span class="input-type-tag">type="date"</span>
+              <span>📅</span>
+            </div>
+            <p class="input-type-desc">Вбудований календар браузера без жодного рядка JavaScript.</p>
+            <input class="input-demo-control" type="date" value="2026-05-15">
+          </div>
+
+          <div class="input-type-card">
+            <div class="input-type-header">
+              <span class="input-type-tag">type="range"</span>
+              <span id="demoRangeVal">75 / 100</span>
+            </div>
+            <p class="input-type-desc">Зручний повзунок для вибору гучності, бюджету чи рівня складності.</p>
+            <input id="demoRangeInput" class="input-demo-control" type="range" min="0" max="100" value="75">
+          </div>
+
+          <div class="input-type-card">
+            <div class="input-type-header">
+              <span class="input-type-tag">type="color"</span>
+              <span id="demoColorVal">#3B82F6</span>
+            </div>
+            <p class="input-type-desc">Системна палітра кольорів для налаштування теми або аватара.</p>
+            <input id="demoColorInput" class="input-demo-control" type="color" value="#3b82f6">
+          </div>
+
+          <div class="input-type-card">
+            <div class="input-type-header">
+              <span class="input-type-tag">&lt;datalist&gt;</span>
+              <span>🔍</span>
+            </div>
+            <p class="input-type-desc">Поле з автопідказками: можна вибрати зі списку або вписати своє.</p>
+            <input class="input-demo-control" list="gamesList" placeholder="Обери гру або впиши...">
+            <datalist id="gamesList">
+              <option value="Counter-Strike 2">
+              <option value="Valorant">
+              <option value="Minecraft">
+              <option value="Dota 2">
+            </datalist>
+          </div>
+
+          <div class="input-type-card">
+            <div class="input-type-header">
+              <span class="input-type-tag">&lt;fieldset&gt; + &lt;legend&gt;</span>
+              <span>🗂️</span>
+            </div>
+            <p class="input-type-desc">Логічно групують пов’язані поля (наприклад, «Контакти» або «Адреса доставки»).</p>
+            <fieldset style="border: 1.5px solid var(--border-color); border-radius: 8px; padding: 0.5rem 0.75rem;">
+              <legend style="font-size: 0.78rem; font-weight: 700; padding: 0 0.35rem;">Формат участі</legend>
+              <label style="font-size: 0.85rem; margin-right: 0.8rem;"><input type="radio" name="demoMode" checked> Онлайн</label>
+              <label style="font-size: 0.85rem;"><input type="radio" name="demoMode"> Офлайн</label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         РОЗДІЛ 2: ВАЛІДАЦІЯ ДАНИХ (КЛІЄНТСЬКА VS СЕРВЕРНА)
+         ===================================================================== -->
+    <section class="section-block" id="validation-theory">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Крок 2 · Захист і UX</span>
+          <h2 class="section-title">Валідація даних: клієнтська vs серверна</h2>
+          <p class="section-subtitle">
+            Клієнтська валідація (HTML5 + JS) миттєво підказує користувачу про помилку. Але <strong>серверна валідація є обов’язковою</strong>, бо запит можна надіслати в обхід браузера.
+          </p>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-header">
+              <span>🛡️ Вбудована HTML5-валідація та CSS-псевдокласи</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>HTML5 дозволяє перевіряти дані без JavaScript за допомогою атрибутів: <code>required</code> (обов’язкове поле), <code>minlength</code>/<code>maxlength</code>, <code>min</code>/<code>max</code> та <code>pattern</code> (регулярний вираз).</p>
+              <p>У CSS стан поля можна стилізувати через <code>:valid</code> та <code>:invalid</code>. Сучасний стандарт радить використовувати <code>:user-invalid</code> — він підсвічує помилку червоним лише <strong>після того</strong>, як користувач почав взаємодіяти з полем, а не одразу при відкритті сторінки.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header">
+              <span>⚡ JS-валідація: preventDefault(), FormData та Constraint Validation API</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Коли користувач тисне «Надіслати», браузер за замовчуванням перезавантажує сторінку. Щоб цього уникнути, у слухачі події <code>submit</code> викликають <code>event.preventDefault()</code>.</p>
+              <p>Далі зручно зібрати всі значення через <code>new FormData(form)</code>, а перевірку виконати через <strong>Constraint Validation API</strong>: <code>input.checkValidity()</code> та <code>input.setCustomValidity('Текст')</code>. Чому <code>alert()</code> — погана практика? Бо він блокує всю вкладку і дратує користувача; краще показувати акуратну підказку прямо під проблемним полем.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НОВИЙ БЛОК 1: АНАТОМІЯ ФОРМИ — ЩО І ЯК НАЗИВАЄТЬСЯ
+         ===================================================================== -->
+    <section class="section-block" id="form-anatomy">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 1 · База з нуля</span>
+          <h2 class="section-title">Анатомія форми: що і як називається</h2>
+          <p class="section-subtitle">
+            Щоб форма працювала бездоганно, кожен тег і атрибут має свою чітку роль. Ось шпаргалка головних елементів, яка завжди під рукою:
+          </p>
+        </div>
+
+        <div class="anatomy-table-wrap">
+          <table class="anatomy-table">
+            <thead>
+              <tr>
+                <th>Тег / Атрибут</th>
+                <th>Для чого потрібен</th>
+                <th>Приклад</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;form&gt;</code> (<code>action</code>, <code>method</code>, <code>novalidate</code>)</td>
+                <td>Контейнер форми. <code>action</code> — куди слати дані, <code>method</code> — як (<code>GET</code>/<code>POST</code>), <code>novalidate</code> вимикає стандартні підказки браузера, якщо перевіряємо через JS.</td>
+                <td><code>&lt;form id="regForm" novalidate&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>&lt;label for="..."&gt;</code></td>
+                <td>Підпис поля. Якщо <code>for</code> збігається з <code>id</code> поля, клік по тексту одразу ставить курсор у поле, а скрінрідери озвучують його правильно.</td>
+                <td><code>&lt;label for="userEmail"&gt;Пошта&lt;/label&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>&lt;input&gt;</code> (<code>type</code>, <code>name</code>, <code>id</code>, <code>value</code>, <code>placeholder</code>, <code>autocomplete</code>)</td>
+                <td>Поле вводу. <code>type</code> задає формат (<code>email</code>, <code>password</code>, <code>number</code>), <code>autocomplete</code> підказує браузеру автозаповнення, <code>value</code> — реальне значення.</td>
+                <td><code>&lt;input id="userEmail" name="email" type="email" autocomplete="email"&gt;</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dont-confuse-box">
+          <h3>⚠️ Не плутай: <code>id</code> vs <code>name</code> vs <code>placeholder</code></h3>
+          <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.75; font-size: 0.93rem;">
+            <li><strong><code>id</code></strong> — унікальне ім’я елемента на сторінці. Потрібне для зв’язку з <code>&lt;label for="..."&gt;</code> та пошуку в JS (<code>getElementById</code>).</li>
+            <li><strong><code>name</code></strong> — ключ даних для сервера та об’єкта <code>FormData</code>. Без <code>name</code> поле взагалі не потрапить у зібрані дані!</li>
+            <li><strong><code>placeholder</code></strong> — лише сіра підказка всередині порожнього поля. Це <strong>не значення</strong> (<code>value</code>), вона зникає, щойно ви починаєте друкувати.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НОВИЙ БЛОК 2: ЯК ЦЕ ПРАЦЮЄ ПІД КАПОТОМ (ЖИТТЄВИЙ ЦИКЛ ДАНИХ)
+         ===================================================================== -->
+    <section class="section-block" id="under-the-hood">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 2 · Життєвий цикл даних</span>
+          <h2 class="section-title">Як це працює під капотом</h2>
+          <p class="section-subtitle">
+            Простежте повний шлях даних від натискання кнопки «Надіслати» до збереження в пам’яті браузера:
+          </p>
+        </div>
+
+        <div class="lifecycle-flow">
+          <div class="lifecycle-step">
+            <span class="lifecycle-num">КРОК 1</span>
+            <strong>Submit</strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Користувач натискає кнопку відправки форми.</span>
+          </div>
+          <div class="lifecycle-step">
+            <span class="lifecycle-num">КРОК 2</span>
+            <strong>HTML5-перевірка</strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Браузер перевіряє <code>required</code>, <code>minlength</code>, <code>pattern</code>.</span>
+          </div>
+          <div class="lifecycle-step">
+            <span class="lifecycle-num">КРОК 3</span>
+            <strong>Подія <code>submit</code> у JS</strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);"><code>event.preventDefault()</code> зупиняє перезавантаження сторінки.</span>
+          </div>
+          <div class="lifecycle-step">
+            <span class="lifecycle-num">КРОК 4</span>
+            <strong><code>new FormData(form)</code></strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Збирає всі пари <code>name: value</code> із полів форми.</span>
+          </div>
+          <div class="lifecycle-step">
+            <span class="lifecycle-num">КРОК 5</span>
+            <strong><code>Object.fromEntries()</code></strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Перетворює <code>FormData</code> у звичайний JS-об’єкт.</span>
+          </div>
+          <div class="lifecycle-step">
+            <span class="lifecycle-num">КРОК 6</span>
+            <strong><code>JSON.stringify()</code></strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Перетворює об’єкт у текст, бо сховище зберігає лише рядки.</span>
+          </div>
+          <div class="lifecycle-step">
+            <span class="lifecycle-num">КРОК 7</span>
+            <strong><code>localStorage.setItem()</code></strong>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Надійно зберігає чернетку або дані у браузері.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НОВИЙ БЛОК 3: ЯК РЕАЛІЗУВАТИ — ПОКРОКОВІ РЕЦЕПТИ КОДУ
+         ===================================================================== -->
+    <section class="section-block" id="how-to-implement">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 3 · Готові рецепти</span>
+          <h2 class="section-title">Як реалізувати: покрокові рецепти коду</h2>
+          <p class="section-subtitle">
+            Кожен ключовий рядок прокоментований — копіюйте та використовуйте у власних проєктах.
+          </p>
+        </div>
+
+        <!-- Крок 1: HTML -->
+        <div class="recipe-card">
+          <div class="recipe-header">
+            <span>Крок 1 (HTML) — Правильна розмітка поля з підписом та помилкою</span>
+            <button type="button" class="copy-code-btn" data-copy-target="recipeHtml">📋 Копіювати код</button>
+          </div>
+          <pre class="recipe-pre" id="recipeHtml">&lt;form id="signupForm" novalidate&gt;
+  &lt;div class="field"&gt;
+    &lt;!-- for="nick" зв'язує підпис із полем id="nick" --&gt;
+    &lt;label for="nick"&gt;Нікнейм *&lt;/label&gt;
+    &lt;!-- name="nickname" потрібен, щоб FormData зібрала це поле --&gt;
+    &lt;input id="nick" name="nickname" type="text" required minlength="3" placeholder="CyberFox"&gt;
+    &lt;!-- Сюди JS запише текст помилки замість alert() --&gt;
+    &lt;span class="error-msg" id="nickError"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button type="submit"&gt;Надіслати&lt;/button&gt;
+&lt;/form&gt;</pre>
+        </div>
+
+        <!-- Крок 2: CSS -->
+        <div class="recipe-card">
+          <div class="recipe-header">
+            <span>Крок 2 (CSS) — Стилізація :focus, :valid та :user-invalid</span>
+            <button type="button" class="copy-code-btn" data-copy-target="recipeCss">📋 Копіювати код</button>
+          </div>
+          <pre class="recipe-pre" id="recipeCss">/* Підсвічуємо активне поле, коли користувач у ньому друкує */
+input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* Зелена рамка, коли поле заповнене правильно */
+input:valid {
+  border-color: #10b981;
+}
+
+/* :user-invalid кращий за :invalid, бо спрацьовує ЛИШЕ після взаємодії з полем,
+   а не світиться червоним одразу при відкритті порожньої сторінки */
+input:user-invalid {
+  border-color: #ef4444;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 0.82rem;
+}</pre>
+        </div>
+
+        <!-- Крок 3: JS Валідація -->
+        <div class="recipe-card">
+          <div class="recipe-header">
+            <span>Крок 3 (JS) — Перехоплення submit, FormData та вивід помилки під полем</span>
+            <button type="button" class="copy-code-btn" data-copy-target="recipeJsVal">📋 Копіювати код</button>
+          </div>
+          <pre class="recipe-pre" id="recipeJsVal">const form = document.getElementById('signupForm');
+const nickInput = document.getElementById('nick');
+const nickError = document.getElementById('nickError');
+
+form.addEventListener('submit', (event) =&gt; {
+  event.preventDefault(); // Зупиняємо стандартне перезавантаження сторінки
+
+  if (!nickInput.checkValidity()) {
+    // Показуємо зрозумілу підказку прямо під полем
+    nickError.textContent = 'Нікнейм обов’язковий (мінімум 3 символи).';
+    return;
+  }
+
+  nickError.textContent = ''; // Очищаємо помилку, якщо все добре
+  const data = Object.fromEntries(new FormData(form)); // Збираємо пари name: value
+  console.log('Готові дані:', data);
+});</pre>
+        </div>
+
+        <!-- Крок 4: JS Автозбереження -->
+        <div class="recipe-card">
+          <div class="recipe-header">
+            <span>Крок 4 (JS) — Автозбереження на input і відновлення з localStorage (try/catch)</span>
+            <button type="button" class="copy-code-btn" data-copy-target="recipeJsLs">📋 Копіювати код</button>
+          </div>
+          <pre class="recipe-pre" id="recipeJsLs">const DRAFT_KEY = 'signup_draft';
+
+// 1. Зберігаємо чернетку щоразу, коли користувач щось вводить
+form.addEventListener('input', () =&gt; {
+  const draft = Object.fromEntries(new FormData(form));
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); // Об'єкт -&gt; JSON-рядок
+});
+
+// 2. Відновлюємо дані після завантаження сторінки (try/catch захищає від битого JSON)
+try {
+  const saved = localStorage.getItem(DRAFT_KEY);
+  if (saved) {
+    const parsed = JSON.parse(saved); // JSON-рядок -&gt; JS-об'єкт
+    if (parsed.nickname) nickInput.value = parsed.nickname;
+  }
+} catch (err) {
+  console.warn('Не вдалося прочитати чернетку:', err);
+}</pre>
+        </div>
+
+        <!-- Міні-блок: Типові граблі новачків -->
+        <h3 style="margin-top: 2rem; margin-bottom: 0.4rem;">🚧 Типові граблі новачків</h3>
+        <div class="rakes-grid">
+          <div class="rake-card">
+            <strong>1. Забули атрибут <code>name</code></strong>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.4rem 0 0;">Якщо в <code>&lt;input&gt;</code> є <code>id</code>, але немає <code>name</code>, то <code>new FormData(form)</code> поверне порожній об’єкт.</p>
+          </div>
+          <div class="rake-card">
+            <strong>2. <code>&lt;button&gt;</code> без <code>type="button"</code></strong>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.4rem 0 0;">Усередині <code>&lt;form&gt;</code> будь-яка кнопка за замовчуванням має <code>type="submit"</code> і випадково відправляє форму.</p>
+          </div>
+          <div class="rake-card">
+            <strong>3. Паролі в <code>localStorage</code></strong>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.4rem 0 0;">Ніколи не зберігайте паролі чи токени в <code>localStorage</code> — будь-який скрипт на сторінці може їх прочитати.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ЛАБОРАТОРІЯ 1: КОНСТРУКТОР І РЕНТГЕН ФОРМИ (VALIDATION LAB)
+         ===================================================================== -->
+    <section class="section-block" id="validation-lab">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Лабораторія №1 · Інтерактив</span>
+          <h2 class="section-title">Конструктор і рентген форми (Validation Lab)</h2>
+          <p class="section-subtitle">
+            Перемикайте режими валідації, вводьте дані та спостерігайте в реальному часі, які CSS-псевдокласи спрацьовують і який об’єкт <code>FormData</code> формується.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-toolbar">
+            <div class="lab-mode-group" role="group" aria-label="Режими валідації">
+              <button type="button" class="lab-mode-btn" data-val-mode="none">1. Без валідації</button>
+              <button type="button" class="lab-mode-btn" data-val-mode="html5">2. Тільки HTML5</button>
+              <button type="button" class="lab-mode-btn active" data-val-mode="js">3. JS + UX-підказки</button>
+            </div>
+            <span id="valModeDesc" style="font-size: 0.84rem; color: var(--text-muted);"></span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-form-pane">
+              <h3 style="margin-top: 0; margin-bottom: 1rem;">🎮 Реєстрація на шкільний кібертурнір</h3>
+              <form id="validationLabForm">
+                <div class="lab-field">
+                  <label for="labNick">Нікнейм гравця * <span style="font-size: 0.76rem; color: var(--text-muted);">pattern: a-z, 0-9, _</span></label>
+                  <input id="labNick" name="nickname" type="text" required minlength="3" maxlength="16" pattern="^[a-zA-Z0-9_]{3,16}$" placeholder="CyberWolf_07">
+                  <span class="field-error-msg" id="errNick"></span>
+                </div>
+
+                <div class="lab-field">
+                  <label for="labEmail">Email для зв’язку *</label>
+                  <input id="labEmail" name="email" type="email" required placeholder="wolf@school.ua">
+                  <span class="field-error-msg" id="errEmail"></span>
+                </div>
+
+                <div class="lab-field">
+                  <label for="labPass">Пароль турнірного акаунта *</label>
+                  <input id="labPass" name="password" type="password" required minlength="6" placeholder="Мінімум 6 символів">
+                  <div class="password-meter"><div class="password-meter-fill" id="passMeterFill"></div></div>
+                  <span class="password-meter-label" id="passMeterLabel">Надійність: введіть пароль</span>
+                  <span class="field-error-msg" id="errPass"></span>
+                </div>
+
+                <div class="lab-field">
+                  <label for="labAge">Вік учасника (12–19 років) *</label>
+                  <input id="labAge" name="age" type="number" required min="12" max="19" placeholder="16">
+                  <span class="field-error-msg" id="errAge"></span>
+                </div>
+
+                <div class="lab-field">
+                  <label for="labRole">Роль у команді *</label>
+                  <select id="labRole" name="role" required>
+                    <option value="">— Оберіть роль —</option>
+                    <option value="captain">Капітан / Координатор</option>
+                    <option value="sniper">Снайпер</option>
+                    <option value="support">Сапорт</option>
+                  </select>
+                  <span class="field-error-msg" id="errRole"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Надіслати заявку</button>
+                <div class="lab-submit-feedback" id="labSubmitFeedback"></div>
+              </form>
+            </div>
+
+            <div class="lab-xray-pane">
+              <div class="xray-box">
+                <div class="xray-box-title">🔍 Рентген CSS-псевдокласів</div>
+                <div class="pseudo-badges" id="xrayPseudos"></div>
+              </div>
+
+              <div class="xray-box">
+                <div class="xray-box-title">📦 Живий об’єкт FormData (JSON)</div>
+                <pre class="xray-pre" id="xrayFormData">{}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ЛАБОРАТОРІЯ 2: СИМУЛЯТОР LOCALSTORAGE (АВТОЗБЕРЕЖЕННЯ)
+         ===================================================================== -->
+    <section class="section-block" id="localstorage-lab">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Лабораторія №2 · Збереження даних</span>
+          <h2 class="section-title">Симулятор LocalStorage (Автозбереження чернетки)</h2>
+          <p class="section-subtitle">
+            Щоб користувач не втратив заповнену анкету при випадковому оновленні вкладки, зберігайте чернетку в <code>localStorage</code> через <code>JSON.stringify()</code> та відновлюйте через <code>JSON.parse()</code>.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-toolbar">
+            <span class="storage-status-pill" id="lsStatusPill">💾 Готово до автозбереження</span>
+            <div class="storage-actions">
+              <button type="button" class="btn btn-secondary" id="lsSimulateReloadBtn">🔄 Імітувати перезавантаження / збій вкладки</button>
+              <button type="button" class="btn btn-secondary" id="lsClearBtn">🗑️ Очистити сховище</button>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-form-pane">
+              <div class="lab-field">
+                <label for="lsName">Твоє ім’я або нік</label>
+                <input id="lsName" type="text" placeholder="Почни вводити текст...">
+              </div>
+              <div class="lab-field">
+                <label for="lsTech">Улюблена технологія</label>
+                <select id="lsTech">
+                  <option value="HTML + CSS">HTML + CSS</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="UI/UX Дизайн">UI/UX Дизайн</option>
+                </select>
+              </div>
+              <div class="lab-field">
+                <label for="lsIdea">Ідея власного веб-проєкту</label>
+                <textarea id="lsIdea" rows="3" placeholder="Наприклад: сайт для шкільного кіноклубу..."></textarea>
+              </div>
+            </div>
+
+            <div class="lab-xray-pane">
+              <div class="xray-box">
+                <div class="xray-box-title">🗄️ Живий вміст localStorage["webtech_lesson11_draft"]</div>
+                <pre class="xray-pre" id="lsJsonOutput">{}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ПРАКТИЧНА РОБОТА
+         ===================================================================== -->
+    <section class="section-block" id="practical-work">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 5 · Практикум</span>
+          <h2 class="section-title">Практична робота</h2>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item active">
+            <button type="button" class="accordion-header">
+              <span>🛠️ Практична робота: Форма зворотного зв’язку з валідацією та чернеткою (до 12 балів)</span>
+              <span class="accordion-icon">−</span>
+            </button>
+            <div class="accordion-content" style="display: block;">
+              <p><strong>Завдання:</strong> Створіть сторінку <code>feedback.html</code> із формою зворотного зв’язку для шкільного сайту або власного проєкту.</p>
+              <ol style="margin-left: 1.25rem; line-height: 1.8;">
+                <li>Додайте поля: <strong>Ім’я</strong> (<code>required</code>, <code>minlength="2"</code>), <strong>Email</strong> (<code>type="email"</code>), <strong>Тема звернення</strong> (<code>&lt;select&gt;</code>) та <strong>Повідомлення</strong> (<code>&lt;textarea&gt;</code>). Зв’яжіть кожне поле з <code>&lt;label for="..."&gt;</code>.</li>
+                <li>Налаштуйте стилізацію помилок у CSS через <code>:user-invalid</code> та <code>:valid</code>.</li>
+                <li>У JavaScript перехопіть подію <code>submit</code> через <code>preventDefault()</code>, перевірте поля та виведіть під формою акуратне повідомлення про успіх (без <code>alert()</code>).</li>
+                <li>Реалізуйте автозбереження чернетки форми в <code>localStorage</code> при вводі тексту та відновлення даних після оновлення сторінки.</li>
+              </ol>
+              <p><strong>Критерії оцінювання:</strong></p>
+              <ul style="margin-left: 1.25rem; line-height: 1.75;">
+                <li><strong>1–6 балів:</strong> створено HTML-форму з базовими полями та <code>&lt;label&gt;</code>.</li>
+                <li><strong>7–9 балів:</strong> додано HTML5-валідацію, CSS-стилі та обробку <code>submit</code> у JS.</li>
+                <li><strong>10 балів:</strong> реалізовано збереження й відновлення чернетки через <code>localStorage</code>.</li>
+                <li><strong>11–12 балів:</strong> самостійне творче доопрацювання (наприклад, лічильник символів у <code>textarea</code>, індикатор надійності або темна тема).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НИЖНЯ НАВІГАЦІЯ МІЖ УРОКАМИ (PAGER)
+         ===================================================================== -->
+    <section class="lesson-pager-section" aria-label="Навігація між уроками">
+      <div class="container">
+        <div class="lesson-pager">
+          <a href="js-dom.html" class="lesson-pager-card prev" title="Перейти до Уроку 10">
+            <span class="lesson-pager-direction">← Попередній урок</span>
+            <span class="lesson-pager-title">Урок 10: Веб-програмування та DOM</span>
+            <span class="lesson-pager-sub">Основи JavaScript, пошук елементів, події та DOM-лабораторія</span>
+          </a>
+
+          <button type="button" class="lesson-pager-all-btn" id="pagerAllLessonsBtn" title="Відкрити список усіх уроків курсу">
+            <span>📚 Усі уроки</span>
+            <span style="font-size: 0.72rem; opacity: 0.8;">(Програма курсу)</span>
+          </button>
+
+          <a href="web-api.html" class="lesson-pager-card next" title="Перейти до Уроку 12">
+            <span class="lesson-pager-direction">Наступний урок →</span>
+            <span class="lesson-pager-title">Урок 12: Веб-сервер, база даних та API</span>
+            <span class="lesson-pager-sub">Клієнт–сервер, HTTP-методи, SQL vs NoSQL, JSON та fetch()</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Підвал сайту -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <span>Вебтехнології 10–11 класи</span>
+          </div>
+          <p class="footer-text">
+            Інтерактивний навчальний онлайн-курс зі створення сучасних веб-сайтів для старшокласників за програмою підручника Н. В. Речич (Видавництво «Ранок») із сучасними стандартами 2026 року.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4 class="footer-heading">Корисні ресурси до Уроку 11</h4>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms" target="_blank" rel="noopener noreferrer">MDN: Посібник із веб-форм</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener noreferrer">MDN: Валідація даних форм на клієнті</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer">MDN: Робота з Window.localStorage</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Інтерактивний веб-курс «Вебтехнології». Урок 11: Інтерактивні веб-форми, валідація та збереження даних.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипти: core.js -> forms-lesson.js -->
+  <script src="js/core.js?v=10"></script>
+  <script src="js/forms-lesson.js?v=1"></script>
+</body>
+</html>

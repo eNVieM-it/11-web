@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 12: Веб-сервер та база даних. Взаємодія клієнт-сервер та API</title>
+  <meta name="description" content="Інтерактивний урок для 10–11 класів: архітектура Клієнт–Сервер, HTTP-методи (CRUD), статус-коди, SQL vs NoSQL, REST API, JSON, fetch() та async/await.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts: Space Grotesk, Work Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Таблиці стилів -->
+  <link rel="stylesheet" href="styles/main.css?v=9">
+  <link rel="stylesheet" href="styles/hero.css?v=9">
+  <link rel="stylesheet" href="styles/modules.css?v=9">
+  <link rel="stylesheet" href="styles/api-lesson.css?v=1">
+  <link rel="stylesheet" href="styles/responsive.css?v=9">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Stats Ribbon -->
+  <div class="stats-ribbon">
+    <div class="container stats-ribbon-content">
+      <div>
+        <span class="pulse-dot"></span>
+        Урок №12 · Тема «Веб-сервер та база даних. Взаємодія клієнт-сервер. Прикладний програмний інтерфейс (API)»
+      </div>
+      <div>
+        Інформатика 10–11 класи · Розділ 4 «Вебпрограмування» (§ 4.5–4.6)
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <div class="header-brand-group">
+        <a href="index.html" class="header-logo" title="На головну сторінку курсу">
+          <span class="logo-badge">&lt;/&gt;</span>
+          <span>ВЕБТЕХНОЛОГІЇ</span>
+        </a>
+
+        <!-- Випадаюче меню всіх уроків курсу -->
+        <div class="course-dropdown" id="courseDropdown">
+          <button class="course-dropdown-btn" id="courseDropdownBtn" type="button" aria-expanded="false" title="Переглянути всі уроки курсу (15 тем)">
+            <span class="course-btn-icon" aria-hidden="true">📚</span>
+            <span class="course-btn-text">Уроки курсу</span>
+            <span class="course-btn-badge" aria-label="15 уроків">15</span>
+            <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="course-dropdown-menu" id="courseDropdownMenu" role="dialog" aria-modal="true" aria-label="Навчальна програма курсу">
+            <div class="marquee-menu-topbar">
+              <div class="marquee-menu-title-group">
+                <h2 class="marquee-menu-main-title">📚 Навчальна програма курсу «Вебтехнології»</h2>
+                <span class="marquee-menu-badge">10–11 класи · 15 уроків</span>
+              </div>
+              <button class="marquee-menu-close-btn" id="courseDropdownCloseBtn" type="button" aria-label="Закрити меню">
+                <span>ЗАКРИТИ</span>
+                <span>✕</span>
+              </button>
+            </div>
+
+            <div class="marquee-menu-body">
+              <div class="marquee-menu-items-scroll">
+                <a href="index.html" class="course-dropdown-item" data-num="01" data-title="Урок 1: Тренди вебдизайну та структура сайту" data-topics="Основні тренди у веб-дизайні. Види сайтів та цільова аудиторія. Інструменти веб-розробника." data-icon="🎨" data-img="img/preview-lesson-1.png" data-badge="Розділ 1 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">01</span><span class="item-title">1. Тренди вебдизайну та структура</span></div>
+                  <span class="lesson-tag">Розділ 1</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span></div></div>
+                </a>
+                <a href="html-basics.html" class="course-dropdown-item" data-num="02" data-title="Урок 2: Основи мови HTML5" data-topics="Мова гіпертекстової розмітки. Структура HTML-документа, розмітка тексту та гіперпосилання." data-icon="📄" data-img="img/preview-lesson-2.png" data-badge="Розділ 2 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">02</span><span class="item-title">2. Основи мови HTML5</span></div>
+                  <span class="lesson-tag">Розділ 2</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span></div></div>
+                </a>
+                <a href="css-basics.html" class="course-dropdown-item" data-num="03" data-title="Урок 3: Каскадні таблиці стилів CSS" data-topics="Каскадні таблиці стилів. Підключення CSS, базові селектори та стилі тексту." data-icon="🎯" data-img="img/preview-lesson-3.png" data-badge="Розділ 3 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">03</span><span class="item-title">3. Каскадні таблиці стилів CSS</span></div>
+                  <span class="lesson-tag">Розділ 3</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span></div></div>
+                </a>
+                <a href="box-model.html" class="course-dropdown-item" data-num="04" data-title="Урок 4: Блочна модель верстки" data-topics="Проектування та верстка веб-сторінок. Блочна модель верстки (Box Model)." data-icon="📦" data-img="img/preview-lesson-4.png" data-badge="Розділ 4 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">04</span><span class="item-title">4. Блочна модель верстки</span></div>
+                  <span class="lesson-tag">Розділ 4</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span></div></div>
+                </a>
+                <a href="responsive-design.html" class="course-dropdown-item" data-num="05" data-title="Урок 5: Адаптивна верстка" data-topics="Адаптивна верстка. Viewport, медіазапити @media та flex-direction." data-icon="📱" data-img="img/preview-lesson-5.png" data-badge="Розділ 5 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">05</span><span class="item-title">5. Адаптивна верстка</span></div>
+                  <span class="lesson-tag">Розділ 5</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span></div></div>
+                </a>
+                <a href="cross-browser-optimization.html" class="course-dropdown-item" data-num="06" data-title="Урок 6: Кросбраузерність та оптимізація" data-topics="Кросбраузерність. Рушії браузерів, вендорні префікси, @supports, формати WebP/AVIF, lazy loading та мініфікація." data-icon="🌐" data-img="img/preview-lesson-6.svg" data-badge="Розділ 6 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">06</span><span class="item-title">6. Кросбраузерність та оптимізація</span></div>
+                  <span class="lesson-tag">Розділ 6</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span></div></div>
+                </a>
+                <a href="web-graphics.html" class="course-dropdown-item" data-num="07" data-title="Урок 7: Графіка для веб-середовища" data-topics="Графіка для веб-середовища. Формати зображень, SVG, WebP, AVIF, оптимізація та авторські права." data-icon="🖼️" data-img="img/preview-lesson-7.svg" data-badge="Розділ 7 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">07</span><span class="item-title">7. Графіка для веб-середовища</span></div>
+                  <span class="lesson-tag">Розділ 7</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span></div></div>
+                </a>
+                <a href="web-multimedia.html" class="course-dropdown-item" data-num="08" data-title="Урок 8: Мультимедіа на веб-сторінках" data-topics="Аудіо та відео в HTML5 (теги audio, video, source, track), MIME-типи, кодеки та інтерактивна медіа-студія." data-icon="🎬" data-img="img/preview-lesson-8.svg" data-badge="Розділ 8 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">08</span><span class="item-title">8. Мультимедіа на веб-сторінках</span></div>
+                  <span class="lesson-tag">Розділ 8</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span></div></div>
+                </a>
+                <a href="css-animations.html" class="course-dropdown-item" data-num="09" data-title="Урок 9: Анімаційні ефекти та переходи" data-topics="Анімаційні ефекти. CSS-переходи (transition), трансформації (transform), ключові кадри (@keyframes) та Практична №8." data-icon="✨" data-img="img/preview-lesson-9.svg" data-badge="Розділ 9 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">09</span><span class="item-title">9. Анімаційні ефекти та переходи</span></div>
+                  <span class="lesson-tag">Розділ 9</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span></div></div>
+                </a>
+                <a href="js-dom.html" class="course-dropdown-item" data-num="10" data-title="Урок 10: Веб-програмування та інтерактивні сторінки" data-topics="Основи JavaScript, об’єктна модель документа (DOM), пошук елементів, події (addEventListener) та інтерактивна DOM-лабораторія." data-icon="⚡" data-img="img/preview-lesson-10.svg" data-badge="Розділ 10 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">10</span><span class="item-title">10. Веб-програмування та DOM</span></div>
+                  <span class="lesson-tag">Розділ 10</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span></div></div>
+                </a>
+                <a href="web-forms.html" class="course-dropdown-item" data-num="11" data-title="Урок 11: Інтерактивні веб-форми. Валідація та збереження даних" data-topics="Елементи HTML5-форм, доступність label/id, клієнтська та серверна валідація, FormData та localStorage." data-icon="📋" data-img="" data-badge="Розділ 11 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">11</span><span class="item-title">11. Валідація та збереження даних форм</span></div>
+                  <span class="lesson-tag">Розділ 11</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span></div></div>
+                </a>
+                <a href="web-api.html" class="course-dropdown-item active" data-num="12" data-title="Урок 12: Веб-сервер, база даних та API" data-topics="Архітектура Клієнт–Сервер, HTTP-методи, статус-коди, SQL vs NoSQL, REST API, JSON та fetch() + async/await." data-icon="🔌" data-img="" data-badge="Поточний урок" data-status="current">
+                  <div class="item-left"><span class="item-num">12</span><span class="item-title">12. Веб-сервер, БД та API</span></div>
+                  <span class="lesson-tag">Ви зараз тут</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗА ДАНИХ · REST API · FETCH · JSON · </span><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗА ДАНИХ · REST API · FETCH · JSON · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="13" data-title="Урок 13: Хостинг та доменні імена" data-topics="Розміщення сайту в Інтернеті. Хостинг, домен, DNS та протокол FTP." data-icon="🌐" data-img="" data-badge="Розділ 13 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">13</span><span class="item-title">13. Хостинг та доменні імена</span></div>
+                  <span class="lesson-tag upcoming-tag">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · FTP · </span><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · FTP · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="14" data-title="Урок 14: Просування та SEO-оптимізація" data-topics="Пошукова оптимізація (SEO), мета-теги, індексація та веб-аналітика." data-icon="📈" data-img="" data-badge="Розділ 14 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">14</span><span class="item-title">14. Просування та SEO-оптимізація</span></div>
+                  <span class="lesson-tag upcoming-tag">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · АНАЛІТИКА · </span><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · АНАЛІТИКА · </span></div></div>
+                </a>
+                <a href="#" class="course-dropdown-item upcoming" data-num="15" data-title="Урок 15: Захист власного веб-проєкту" data-topics="Підготовка презентації, тестування та захист підсумкового веб-проєкту." data-icon="🏆" data-img="" data-badge="Розділ 15 · Скоро" data-status="upcoming">
+                  <div class="item-left"><span class="item-num">15</span><span class="item-title">15. Захист власного веб-проєкту</span></div>
+                  <span class="lesson-tag upcoming-tag">Скоро</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ПРЕЗЕНТАЦІЯ · ТЕСТУВАННЯ · </span><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ПРЕЗЕНТАЦІЯ · ТЕСТУВАННЯ · </span></div></div>
+                </a>
+              </div>
+
+              <!-- Права панель прев'ю -->
+              <div class="marquee-menu-preview" id="marqueeMenuPreview">
+                <div class="preview-image-box" id="previewImageBox">
+                  <span class="preview-placeholder-icon" id="previewIcon">🔌</span>
+                </div>
+                <div class="preview-info">
+                  <span class="preview-badge" id="previewBadge">Поточний урок</span>
+                  <h3 class="preview-title" id="previewTitle">Урок 12: Веб-сервер, БД та API</h3>
+                  <p class="preview-topics" id="previewTopics">Клієнт–сервер, HTTP-методи (CRUD), статус-коди, SQL vs NoSQL, JSON та fetch() + async/await.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Якірна навігація по уроку -->
+      <nav class="main-nav" aria-label="Зміст уроку">
+        <ul class="nav-list">
+          <li><a href="#request-anatomy" class="nav-link">1. Анатомія запиту</a></li>
+          <li><a href="#async-fetch" class="nav-link">2. Як працює fetch()</a></li>
+          <li><a href="#api-recipes" class="nav-link">3. Рецепти коду</a></li>
+          <li><a href="#mini-postman" class="nav-link">4. Симулятори</a></li>
+          <li><a href="#practical-work" class="nav-link nav-link-highlight">🛠️ Практична</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#mini-postman" class="header-quick-prac-btn" title="Перейти до Міні-Postman">🔌 Міні-Postman</a>
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" title="Перемкнути тему">НІЧ 🌙</button>
+        <button id="burgerMenuBtn" class="burger-menu-btn" type="button" aria-label="Відкрити меню навігації">МЕНЮ ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-pulse"></span>
+            <span>Урок 12 · Веб-сервер, База даних та REST API</span>
+          </div>
+
+          <h1 class="hero-title">
+            Як <span class="text-gradient">фронтенд</span> спілкується з <span class="text-gradient">бекендом</span>
+          </h1>
+
+          <p class="hero-description">
+            Коли ти відкриваєш TikTok, YouTube чи ігровий рейтинг, браузер не зберігає мільйони відео у себе. Він надсилає запит через <strong>API</strong> до веб-сервера, сервер дістає дані з <strong>бази даних</strong> і повертає їх у форматі <strong>JSON</strong>. Сьогодні розберемося, як це працює під капотом!
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#client-server" class="btn btn-primary btn-lg">
+              <span>Почати вивчення</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+            <a href="#mini-postman" class="btn btn-secondary btn-lg">
+              <span>🔌 Міні-Postman</span>
+            </a>
+            <a href="#real-fetch" class="btn btn-practical-highlight btn-lg">
+              <span>⚡ Живий Fetch API</span>
+            </a>
+          </div>
+
+          <div class="hero-highlight-boxes">
+            <div class="highlight-box">
+              <span class="box-value">HTTP + CRUD</span>
+              <span class="box-label">GET, POST, PATCH, DELETE та статус-коди</span>
+            </div>
+            <div class="highlight-box">
+              <span class="box-value">SQL vs NoSQL</span>
+              <span class="box-label">Таблиці PostgreSQL чи JSON у MongoDB</span>
+            </div>
+            <div class="highlight-box">
+              <span class="box-value">fetch() + async</span>
+              <span class="box-label">Сучасні запити без XMLHttpRequest</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Права колонка: Ресторанна аналогія -->
+        <div class="api-hero-card">
+          <div class="api-hero-topbar">
+            <div class="api-hero-dots">
+              <span style="background: #ff4732;"></span>
+              <span style="background: #facc15;"></span>
+              <span style="background: #10b981;"></span>
+            </div>
+            <span>RESTAURANT ANALOGY · CLIENT-SERVER</span>
+          </div>
+
+          <div class="api-hero-body">
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+              Уяви звичайний ресторан. Браузер (клієнт) не заходить сам на кухню — він замовляє страву через офіціанта (API):
+            </p>
+            <div class="arch-flow-steps">
+              <div class="arch-step-box">
+                <span class="arch-step-icon">💻</span>
+                <div class="arch-step-title">Клієнт</div>
+                <div class="arch-step-sub">Гість у залі (Браузер)</div>
+              </div>
+              <div class="arch-step-box">
+                <span class="arch-step-icon">🤵</span>
+                <div class="arch-step-title">API</div>
+                <div class="arch-step-sub">Офіціант (HTTP/JSON)</div>
+              </div>
+              <div class="arch-step-box">
+                <span class="arch-step-icon">👨‍🍳</span>
+                <div class="arch-step-title">Сервер</div>
+                <div class="arch-step-sub">Кухня (Логіка)</div>
+              </div>
+              <div class="arch-step-box">
+                <span class="arch-step-icon">🗄️</span>
+                <div class="arch-step-title">База даних</div>
+                <div class="arch-step-sub">Склад продуктів</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         РОЗДІЛ 1: АРХІТЕКТУРА КЛІЄНТ–СЕРВЕР ТА HTTP
+         ===================================================================== -->
+    <section class="section-block" id="client-server">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Крок 1 · Мережа</span>
+          <h2 class="section-title">Шлях запиту: DNS → HTTPS → Сервер → Відповідь</h2>
+          <p class="section-subtitle">
+            1) Браузер дізнається IP-адресу сайту через <strong>DNS</strong>. 2) Надсилає зашифрований <strong>HTTPS-запит</strong>. 3) Сервер обробляє його, звертається до БД і повертає <strong>JSON</strong> або HTML.
+          </p>
+        </div>
+
+        <div class="http-grid" id="http-crud">
+          <div class="http-card">
+            <span class="http-badge method-get">GET</span>
+            <strong>Читання (Read)</strong>
+            <p class="input-type-desc">Отримати список відео, профіль гравця чи новини. Дані на сервері не змінюються.</p>
+          </div>
+          <div class="http-card">
+            <span class="http-badge method-post">POST</span>
+            <strong>Створення (Create)</strong>
+            <p class="input-type-desc">Надіслати форму реєстрації, опублікувати коментар або додати товар у кошик.</p>
+          </div>
+          <div class="http-card">
+            <span class="http-badge method-patch">PUT / PATCH</span>
+            <strong>Оновлення (Update)</strong>
+            <p class="input-type-desc">Змінити аватарку чи нікнейм (<code>PATCH</code> оновлює лише частину, <code>PUT</code> — весь об’єкт).</p>
+          </div>
+          <div class="http-card">
+            <span class="http-badge method-delete">DELETE</span>
+            <strong>Видалення (Delete)</strong>
+            <p class="input-type-desc">Видалити повідомлення в чаті або скасувати замовлення.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.75rem; margin-bottom: 0.4rem;">🚦 Головні HTTP статус-коди</h3>
+        <div class="status-pills">
+          <span class="status-pill status-2xx">200 OK — Успішно</span>
+          <span class="status-pill status-2xx">201 Created — Створено</span>
+          <span class="status-pill status-4xx">400 Bad Request — Помилка в даних</span>
+          <span class="status-pill status-4xx">401/403 — Немає доступу</span>
+          <span class="status-pill status-4xx">404 Not Found — Не знайдено</span>
+          <span class="status-pill status-5xx">500 Server Error — Збій сервера</span>
+        </div>
+
+        <div class="db-compare-grid">
+          <div class="db-card">
+            <h3>📊 SQL (Реляційні БД)</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Приклади: <strong>PostgreSQL, MySQL</strong>. Дані лежать у чітких таблицях зі стовпцями та зв’язками. Ідеально для банків, інтернет-магазинів і шкільних журналів, де важлива точність.
+            </p>
+          </div>
+          <div class="db-card">
+            <h3>🧩 NoSQL (Документні БД)</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Приклади: <strong>MongoDB, Firebase</strong>. Дані зберігаються як гнучкі JSON-документи. Зручно для чатів, стрічок новин та ігор, де структура даних часто змінюється.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НОВИЙ БЛОК 1: СЛОВНИК І АНАТОМІЯ ВЕБ-ЗАПИТУ
+         ===================================================================== -->
+    <section class="section-block" id="request-anatomy">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 1 · Словник і анатомія</span>
+          <h2 class="section-title">Словник і анатомія веб-запиту: що як називається</h2>
+          <p class="section-subtitle">
+            Перш ніж писати запити в коді, розберемо, з яких частин складається URL та сам HTTP-пакет.
+          </p>
+        </div>
+
+        <div class="url-anatomy-bar" aria-label="Розбір URL на частини">
+          <span class="url-part url-proto" title="Протокол">https://</span>
+          <span class="url-part url-host" title="Домен / Хост">api.shop.ua</span>
+          <span class="url-part url-path" title="Шлях / Ендпоінт">/v1/products</span>
+          <span class="url-part url-query" title="Query-параметри">?category=games&amp;limit=10</span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.5rem;">
+          <strong style="color:#3b82f6;">Протокол</strong> (захищене з’єднання) + <strong style="color:#10b981;">Домен/Хост</strong> (адреса сервера) + <strong style="color:#f59e0b;">Шлях/Ендпоінт</strong> (конкретний ресурс) + <strong style="color:#a855f7;">Query-параметри</strong> (фільтри після <code>?</code>).
+        </p>
+
+        <div class="db-compare-grid">
+          <div class="db-card">
+            <h3>📨 З чого складається HTTP-запит і відповідь</h3>
+            <ul style="padding-left: 1.2rem; line-height: 1.75; font-size: 0.9rem; margin: 0;">
+              <li><strong>Стартовий рядок:</strong> у запиті — метод (<code>GET</code>, <code>POST</code>) і шлях; у відповіді — статус-код (<code>200 OK</code>, <code>404</code>).</li>
+              <li><strong>Заголовки (<code>Headers</code>):</strong> службова інформація. Головні на практиці: <code>Content-Type: application/json</code> (формат даних) та <code>Authorization</code> (ключ/токен доступу).</li>
+              <li><strong>Тіло (<code>Body</code>):</strong> самі дані у форматі JSON (використовується в <code>POST</code>/<code>PATCH</code> та у відповіді сервера).</li>
+            </ul>
+          </div>
+
+          <div class="db-card">
+            <h3>📖 Ключові терміни простими словами</h3>
+            <ul style="padding-left: 1.2rem; line-height: 1.75; font-size: 0.9rem; margin: 0;">
+              <li><strong>Endpoint:</strong> конкретна адреса на сервері, наприклад <code>/api/users</code>.</li>
+              <li><strong>Payload:</strong> корисне навантаження — дані, які ви передаєте в тілі запиту.</li>
+              <li><strong>JSON vs JS-об’єкт:</strong> у JSON ключі й рядки <strong>завжди у подвійних лапках</strong> (<code>{"name": "Alex"}</code>), а в JS-об’єкті лапки на ключах не обов’язкові.</li>
+              <li><strong>REST API та CRUD:</strong> правила, де <code>POST</code> = Create, <code>GET</code> = Read, <code>PATCH</code> = Update, <code>DELETE</code> = Delete.</li>
+              <li><strong>CORS:</strong> захист браузера, який блокує запити до чужого домену, якщо сервер явно не дозволив це заголовком.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НОВИЙ БЛОК 2: ЯК ПРАЦЮЄ FETCH() ТА АСИНХРОННІСТЬ ПІД КАПОТОМ
+         ===================================================================== -->
+    <section class="section-block" id="async-fetch">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 2 · Асинхронність</span>
+          <h2 class="section-title">Як працює <code>fetch()</code> та асинхронність під капотом</h2>
+          <p class="section-subtitle">
+            Поки сервер готує відповідь, браузер не «зависає» — користувач може скролити й клікати далі. За це відповідає <code>Promise</code> (обіцянка повернути результат пізніше) та синтаксис <code>async / await</code>.
+          </p>
+        </div>
+
+        <div class="promise-states">
+          <div class="promise-card">
+            <strong style="color: #f59e0b;">⏳ 1. pending</strong>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.35rem 0 0;">Запит полетів на сервер, ми ще чекаємо відповідь.</p>
+          </div>
+          <div class="promise-card">
+            <strong style="color: #10b981;">✅ 2. fulfilled</strong>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.35rem 0 0;">Сервер відповів успішно, дані отримано.</p>
+          </div>
+          <div class="promise-card">
+            <strong style="color: #ef4444;">❌ 3. rejected</strong>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.35rem 0 0;">Мережа зникла або запит впав з помилкою.</p>
+          </div>
+        </div>
+
+        <div class="nuance-box">
+          <h3 style="margin-top: 0; margin-bottom: 0.6rem;">💡 Два нюанси, на яких «сипляться» всі початківці</h3>
+          <ol style="margin: 0; padding-left: 1.25rem; line-height: 1.8; font-size: 0.93rem;">
+            <li><strong>Чому в <code>fetch()</code> потрібно два <code>await</code>?</strong> Перший <code>const res = await fetch(url)</code> отримує лише статус і заголовки. Другий <code>const data = await res.json()</code> зчитує та розпаковує тіло відповіді в JS-об’єкт.</li>
+            <li><strong>Чому <code>fetch()</code> не переходить у <code>catch</code> при 404 або 500?</strong> Бо сервер усе ж відповів! Для <code>fetch()</code> помилкою вважається лише обрив інтернету. Тому завжди пишіть: <code>if (!res.ok) throw new Error(res.status)</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НОВИЙ БЛОК 3: ГОТОВІ РЕЦЕПТИ КОДУ + DEVTOOLS NETWORK
+         ===================================================================== -->
+    <section class="section-block" id="api-recipes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 3 · Практичний код</span>
+          <h2 class="section-title">Як реалізувати: готові рецепти коду</h2>
+        </div>
+
+        <div class="recipe-card">
+          <div class="recipe-header">
+            <span>Рецепт 1 (GET + рендер у DOM) — Завантаження списку з індикатором та try/catch</span>
+            <button type="button" class="copy-code-btn" data-copy-target="recipeGetCode">📋 Копіювати</button>
+          </div>
+          <pre class="recipe-pre" id="recipeGetCode">const listEl = document.getElementById('usersList');
+
+async function loadUsers() {
+  listEl.textContent = '⏳ Завантаження...'; // Показуємо індикатор очікування
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/users');
+    if (!res.ok) throw new Error(`Помилка HTTP: ${res.status}`); // Ловимо 404/500
+
+    const users = await res.json(); // Другий await розпаковує JSON
+    listEl.innerHTML = users
+      .map((u) =&gt; `&lt;li&gt;&lt;strong&gt;${u.name}&lt;/strong&gt; — ${u.email}&lt;/li&gt;`)
+      .join('');
+  } catch (err) {
+    listEl.textContent = '❌ Не вдалося завантажити дані. Перевірте інтернет.';
+    console.error(err);
+  }
+}
+
+loadUsers();</pre>
+        </div>
+
+        <div class="recipe-card">
+          <div class="recipe-header">
+            <span>Рецепт 2 (POST — зв’язка з Уроком 11) — Відправка HTML-форми через FormData</span>
+            <button type="button" class="copy-code-btn" data-copy-target="recipePostCode">📋 Копіювати</button>
+          </div>
+          <pre class="recipe-pre" id="recipePostCode">const form = document.getElementById('orderForm');
+
+form.addEventListener('submit', async (event) =&gt; {
+  event.preventDefault(); // Не перезавантажуємо сторінку
+  const payload = Object.fromEntries(new FormData(form)); // Збираємо поля форми
+
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST', // Вказуємо метод створення
+      headers: { 'Content-Type': 'application/json' }, // Повідомляємо серверу про JSON
+      body: JSON.stringify(payload) // Перетворюємо об'єкт у JSON-рядок
+    });
+    if (!res.ok) throw new Error(`Помилка: ${res.status}`);
+    const created = await res.json();
+    console.log('Створено на сервері:', created);
+  } catch (err) {
+    console.error('Помилка відправки:', err);
+  }
+});</pre>
+        </div>
+
+        <div class="devtools-guide">
+          <h3 style="margin-top: 0; margin-bottom: 0.6rem;">🔍 Як підглядати запити в браузері (DevTools → Network)</h3>
+          <ol style="margin: 0; padding-left: 1.25rem; line-height: 1.8; font-size: 0.92rem;">
+            <li>Натисніть <strong>F12</strong> (або ПКМ → «Перевірити») і відкрийте вкладку <strong>Network</strong>.</li>
+            <li>Увімкніть фільтр <strong>Fetch/XHR</strong>, щоб бачити лише API-запити (без картинок і шрифтів).</li>
+            <li>Клікніть по запиту: у <strong>Headers</strong> перевірте URL, метод і статус-код; у <strong>Payload</strong> — що ви відправили; у <strong>Preview / Response</strong> — що повернув сервер.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ЛАБОРАТОРІЯ 1: МІНІ-POSTMAN (КЛІЄНТ -> СЕРВЕР -> БД)
+         ===================================================================== -->
+    <section class="section-block" id="mini-postman">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Лабораторія №1 · Симулятор бекенду</span>
+          <h2 class="section-title">Візуалізатор «Клієнт → Сервер → БД» (Міні-Postman)</h2>
+          <p class="section-subtitle">
+            Оберіть метод (<code>GET</code>, <code>POST</code>, <code>DELETE</code>), перевірте ендпоінт <code>/api/games</code> або <code>/api/users</code> (або зламайте URL, щоб побачити <code>404</code>) та спостерігайте, як змінюється база даних.
+          </p>
+        </div>
+
+        <div class="postman-shell">
+          <div class="postman-bar">
+            <select id="pmMethod" class="postman-select" aria-label="HTTP метод">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+            <input id="pmUrl" class="postman-url-input" type="text" value="/api/games" aria-label="API URL">
+            <button type="button" id="pmSendBtn" class="btn btn-primary">🚀 Надіслати запит</button>
+          </div>
+
+          <div class="packet-pipeline">
+            <div class="pipeline-node" id="pipeClient">💻 Браузер (Клієнт)</div>
+            <div class="pipeline-arrow" id="pipeArrow1">━━▶</div>
+            <div class="pipeline-node" id="pipeServer">⚙️ Сервер (API)</div>
+            <div class="pipeline-arrow" id="pipeArrow2">━━▶</div>
+            <div class="pipeline-node" id="pipeDb">🗄️ База даних</div>
+          </div>
+
+          <div class="postman-grid">
+            <div class="postman-pane">
+              <h4 style="margin-top: 0;">📤 Тіло запиту (JSON для POST)</h4>
+              <textarea id="pmBody" class="postman-textarea"></textarea>
+
+              <h4 style="margin-top: 1rem;">📥 Відповідь сервера</h4>
+              <div class="response-meta">
+                <span class="status-pill status-2xx" id="pmStatusBadge">Готово</span>
+                <span id="pmTimeText" style="color: var(--text-muted);">⏱️ 0 ms</span>
+              </div>
+              <pre class="api-pre" id="pmResponseJson">// Натисніть «Надіслати запит»</pre>
+            </div>
+
+            <div class="postman-pane">
+              <h4 style="margin-top: 0;">🗄️ Стан Бази Даних у реальному часі</h4>
+              <pre class="api-pre" id="pmDbView" style="max-height: 360px;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ЛАБОРАТОРІЯ 2: ЖИВИЙ API-ЕКСПЕРИМЕНТ (REAL FETCH PLAYGROUND)
+         ===================================================================== -->
+    <section class="section-block" id="real-fetch">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Лабораторія №2 · Справжній запит</span>
+          <h2 class="section-title">Живий API-експеримент (fetch + async/await)</h2>
+          <p class="section-subtitle">
+            Натисніть кнопку, щоб виконати реальний <code>fetch()</code>-запит до відкритого API <strong>JSONPlaceholder</strong> і побачити, як <code>async/await</code> та <code>try/catch</code> працюють у браузері.
+          </p>
+        </div>
+
+        <div class="postman-shell">
+          <div class="postman-bar">
+            <label for="fetchUserId" style="font-weight: 600; font-size: 0.9rem;">ID користувача (1–10):</label>
+            <input id="fetchUserId" class="postman-select" type="number" min="1" max="10" value="1" style="width: 80px;">
+            <button type="button" id="realFetchBtn" class="btn btn-primary">⚡ Виконати fetch()</button>
+          </div>
+
+          <div class="postman-grid">
+            <div class="postman-pane">
+              <h4 style="margin-top: 0;">👤 Отримана картка користувача</h4>
+              <div class="fetch-result-card">
+                <div class="fetch-avatar" id="fetchCardAvatar">L</div>
+                <div>
+                  <div style="font-weight: 700; font-size: 1rem;" id="fetchCardName">Завантаження...</div>
+                  <div style="font-size: 0.85rem; color: var(--text-muted);" id="fetchCardMeta">...</div>
+                </div>
+              </div>
+              <h4 style="margin-top: 0.75rem;">📦 Сирий JSON із сервера</h4>
+              <pre class="api-pre" id="fetchRawJson">{}</pre>
+            </div>
+
+            <div class="postman-pane">
+              <h4 style="margin-top: 0;">💻 JavaScript-код, який щойно виконався</h4>
+              <pre class="api-pre" id="fetchCodeView" style="max-height: 360px;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ПРАКТИЧНА РОБОТА
+         ===================================================================== -->
+    <section class="section-block" id="practical-work">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Розділ 5 · Практикум</span>
+          <h2 class="section-title">Практична робота</h2>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item active">
+            <button type="button" class="accordion-header">
+              <span>🛠️ Практична робота: Міні-каталог користувачів через fetch() (до 12 балів)</span>
+              <span class="accordion-icon">−</span>
+            </button>
+            <div class="accordion-content" style="display: block;">
+              <p><strong>Завдання:</strong> Створіть сторінку <code>users-api.html</code>, яка завантажує список користувачів із публічного API <code>https://jsonplaceholder.typicode.com/users</code> та рендерить їх у вигляді карток.</p>
+              <pre class="api-pre" style="margin-bottom: 0.85rem;">async function loadUsers() {
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/users');
+    if (!res.ok) throw new Error('Помилка сервера');
+    const users = await res.json();
+    // Виведіть users у DOM (ім'я, email, місто)
+  } catch (err) {
+    console.error(err);
+  }
+}</pre>
+              <p><strong>Критерії оцінювання:</strong></p>
+              <ul style="margin-left: 1.25rem; line-height: 1.75;">
+                <li><strong>1–6 балів:</strong> виконано <code>fetch()</code> і виведено дані в консоль.</li>
+                <li><strong>7–9 балів:</strong> дані красиво відрендерено на сторінці у вигляді карток.</li>
+                <li><strong>10 балів:</strong> додано обробку помилок <code>try/catch</code> та індикатор «Завантаження...».</li>
+                <li><strong>11–12 балів:</strong> додано живий пошук/фільтрацію карток за ім’ям або кнопку оновлення.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НИЖНЯ НАВІГАЦІЯ МІЖ УРОКАМИ (PAGER)
+         ===================================================================== -->
+    <section class="lesson-pager-section" aria-label="Навігація між уроками">
+      <div class="container">
+        <div class="lesson-pager">
+          <a href="web-forms.html" class="lesson-pager-card prev" title="Перейти до Уроку 11">
+            <span class="lesson-pager-direction">← Попередній урок</span>
+            <span class="lesson-pager-title">Урок 11: Інтерактивні веб-форми</span>
+            <span class="lesson-pager-sub">Елементи форм, валідація, FormData та localStorage</span>
+          </a>
+
+          <button type="button" class="lesson-pager-all-btn" id="pagerAllLessonsBtn" title="Відкрити список усіх уроків курсу">
+            <span>📚 Усі уроки</span>
+            <span style="font-size: 0.72rem; opacity: 0.8;">(Програма курсу)</span>
+          </button>
+
+          <div class="lesson-pager-card next upcoming-next" id="upcomingLessonCard" role="button" tabindex="0" title="Урок 13 у розробці — натисніть, щоб переглянути програму курсу">
+            <span class="lesson-pager-direction">Наступний урок (У розробці) →</span>
+            <span class="lesson-pager-title">Урок 13: Хостинг та доменні імена</span>
+            <span class="lesson-pager-sub">Розміщення сайту в Інтернеті, DNS та публікація</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Підвал сайту -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <span>Вебтехнології 10–11 класи</span>
+          </div>
+          <p class="footer-text">
+            Інтерактивний навчальний онлайн-курс зі створення сучасних веб-сайтів для старшокласників за програмою підручника Н. В. Речич (Видавництво «Ранок») із сучасними стандартами 2026 року.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4 class="footer-heading">Корисні ресурси до Уроку 12</h4>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer">MDN: Використання Fetch API</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener noreferrer">MDN: HTTP статус-коди</a></li>
+            <li><a href="https://jsonplaceholder.typicode.com/" target="_blank" rel="noopener noreferrer">JSONPlaceholder: Безкоштовне тестове API</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Інтерактивний веб-курс «Вебтехнології». Урок 12: Веб-сервер, база даних та API.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипти: core.js -> api-lesson.js -->
+  <script src="js/core.js?v=10"></script>
+  <script src="js/api-lesson.js?v=1"></script>
+</body>
+</html>

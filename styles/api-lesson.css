@@ -1,0 +1,429 @@
+/* ==========================================================================
+   УРОК 12: ВЕБ-СЕРВЕР, БАЗА ДАНИХ ТА API
+   Локальні стилі для Міні-Postman, анімації клієнт-сервер та Fetch-лабораторії
+   ========================================================================== */
+
+/* ---------- Hero-демонстратор: Ресторанна аналогія / Живий запит ---------- */
+.api-hero-card {
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.api-hero-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.15rem;
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.api-hero-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.api-hero-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.api-hero-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.arch-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+@media (max-width: 600px) {
+  .arch-flow-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.arch-step-box {
+  background: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.75rem 0.6rem;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.arch-step-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.arch-step-icon {
+  font-size: 1.4rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.arch-step-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.arch-step-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ---------- HTTP-методи та статус-коди ---------- */
+.http-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.http-card {
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.http-badge {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.method-get { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+.method-post { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
+.method-patch { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+.method-delete { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
+
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+}
+
+.status-2xx { border-color: rgba(16, 185, 129, 0.45); color: #10b981; }
+.status-4xx { border-color: rgba(245, 158, 11, 0.45); color: #f59e0b; }
+.status-5xx { border-color: rgba(239, 68, 68, 0.45); color: #ef4444; }
+
+/* ---------- SQL vs NoSQL ---------- */
+.db-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.db-card {
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.db-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Лабораторія 1: Міні-Postman ---------- */
+.postman-shell {
+  background: var(--surface-color);
+  border: 2px solid var(--border-color);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  margin-top: 1.5rem;
+}
+
+.postman-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-color);
+  border-bottom: 1.5px solid var(--border-color);
+  align-items: center;
+}
+
+.postman-select,
+.postman-url-input {
+  padding: 0.58rem 0.8rem;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.postman-url-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Анімація руху пакета */
+.packet-pipeline {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-color);
+  border-bottom: 1.5px solid var(--border-color);
+}
+
+.pipeline-node {
+  text-align: center;
+  padding: 0.65rem 0.5rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
+  background: var(--surface-color);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.pipeline-node.active-node {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.pipeline-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.pipeline-arrow.pulse {
+  color: var(--accent-primary);
+  transform: scale(1.25);
+}
+
+.postman-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .postman-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.postman-pane {
+  padding: 1.25rem;
+}
+
+.postman-pane:first-child {
+  border-right: 1.5px solid var(--border-color);
+}
+
+@media (max-width: 900px) {
+  .postman-pane:first-child {
+    border-right: none;
+    border-bottom: 1.5px solid var(--border-color);
+  }
+}
+
+.postman-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 0.75rem;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  resize: vertical;
+}
+
+.response-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.api-pre {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* ---------- Лабораторія 2: Real Fetch Playground ---------- */
+.fetch-result-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  margin-bottom: 0.85rem;
+}
+
+.fetch-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ---------- Нові навчальні блоки: URL-анатомія, Promise, Рецепти, DevTools ---------- */
+.url-anatomy-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  margin-top: 1.25rem;
+}
+
+.url-part {
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.url-proto { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
+.url-host { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+.url-path { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+.url-query { background: rgba(168, 85, 247, 0.14); color: #a855f7; }
+
+.promise-states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.promise-card {
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.nuance-box {
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.recipe-card {
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 1.15rem;
+}
+
+.recipe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 700;
+}
+
+.copy-code-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-code-btn:hover {
+  border-color: var(--accent-primary);
+}
+
+.recipe-pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.devtools-guide {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+}
