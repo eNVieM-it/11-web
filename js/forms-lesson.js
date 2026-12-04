@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroDemo();
   initInputShowcase();
   initCopyButtons();
+  initGuideInteractive();
   initValidationLab();
   initLocalStorageLab();
 });
@@ -350,4 +351,29 @@ function initCopyButtons() {
       }
     });
   });
+}
+
+
+/* ---------- 6. Інтерактив вбудованого конспекту (#lesson-guide) ---------- */
+function initGuideInteractive() {
+  const rangeInput = document.getElementById('d-range');
+  const rangeVal = document.getElementById('d-range-val');
+  if (rangeInput && rangeVal) {
+    rangeInput.addEventListener('input', () => {
+      rangeVal.textContent = rangeInput.value;
+    });
+  }
+
+  const colorInput = document.getElementById('d-color');
+  const colorVal = document.getElementById('d-color-val');
+  if (colorInput && colorVal) {
+    colorInput.addEventListener('input', () => {
+      colorVal.textContent = colorInput.value;
+    });
+  }
+
+  const printBtn = document.getElementById('guidePrintBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
 }

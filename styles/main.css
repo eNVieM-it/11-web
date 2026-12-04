@@ -499,7 +499,7 @@ pre code {
 .header-nav {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   flex: 1 1 auto;
   min-width: 0;
   overflow-x: auto;
@@ -2072,3 +2072,14 @@ body.sandbox-fullscreen-active {
 }
 
 
+
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .nav-links {
+    gap: 0.2rem;
+  }
+  .nav-link {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.82rem;
+  }
+}

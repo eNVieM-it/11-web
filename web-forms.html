@@ -126,8 +126,8 @@
                   <span class="lesson-tag">Ви зараз тут</span>
                   <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span></div></div>
                 </a>
-                <a href="web-api.html" class="course-dropdown-item" data-num="12" data-title="Урок 12: Адміністрування та наповнення" data-topics="Системи керування контентом (CMS), адміністрування сайтів та публікація матеріалів." data-icon="⚙️" data-img="" data-badge="Розділ 12 · Доступно" data-status="available">
-                  <div class="item-left"><span class="item-num">12</span><span class="item-title">12. Адміністрування та наповнення</span></div>
+                <a href="web-api.html" class="course-dropdown-item" data-num="12" data-title="Урок 12: Веб-сервер, бази даних та API" data-topics="Системи керування контентом (CMS), адміністрування сайтів та публікація матеріалів." data-icon="⚙️" data-img="" data-badge="Розділ 12 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">12</span><span class="item-title">12. Веб-сервер, бази даних та API</span></div>
                   <span class="lesson-tag">Розділ 12</span>
                   <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 12 · АДМІНІСТРУВАННЯ · CMS · НАПОВНЕННЯ · </span><span>УРОК 12 · АДМІНІСТРУВАННЯ · CMS · НАПОВНЕННЯ · </span></div></div>
                 </a>
@@ -165,12 +165,32 @@
       </div>
 
       <!-- Якірна навігація по уроку -->
-      <nav class="main-nav" aria-label="Зміст уроку">
-        <ul class="nav-list">
+      <nav class="header-nav" aria-label="Зміст уроку">
+        <ul class="nav-links" id="navLinks">
+          <li class="mobile-only-section">
+            <div class="mobile-nav-group-title">📚 Усі уроки курсу</div>
+            <ul class="mobile-nav-list">
+              <li><a href="index.html" class="mobile-nav-item">Урок 1: Вебдизайн та структура</a></li>
+              <li><a href="html-basics.html" class="mobile-nav-item">Урок 2: Основи мови HTML5</a></li>
+              <li><a href="css-basics.html" class="mobile-nav-item">Урок 3: Каскадні таблиці стилів CSS</a></li>
+              <li><a href="box-model.html" class="mobile-nav-item">Урок 4: Блочна модель верстки</a></li>
+              <li><a href="responsive-design.html" class="mobile-nav-item">Урок 5: Адаптивна верстка</a></li>
+              <li><a href="cross-browser-optimization.html" class="mobile-nav-item">Урок 6: Кросбраузерність та оптимізація</a></li>
+              <li><a href="web-graphics.html" class="mobile-nav-item">Урок 7: Графіка для веб-середовища</a></li>
+              <li><a href="web-multimedia.html" class="mobile-nav-item">Урок 8: Мультимедіа на веб-сторінках</a></li>
+              <li><a href="css-animations.html" class="mobile-nav-item">Урок 9: Анімаційні ефекти та переходи</a></li>
+              <li><a href="js-dom.html" class="mobile-nav-item">Урок 10: Веб-програмування та DOM</a></li>
+              <li><a href="web-forms.html" class="mobile-nav-item active">Урок 11: Інтерактивні веб-форми ★</a></li>
+              <li><a href="web-api.html" class="mobile-nav-item">Урок 12: Веб-сервер, бази даних та API</a></li>
+            </ul>
+          </li>
+
+          <li class="mobile-nav-group-title">📌 Зміст цього уроку</li>
           <li><a href="#form-anatomy" class="nav-link">1. Анатомія</a></li>
           <li><a href="#under-the-hood" class="nav-link">2. Під капотом</a></li>
-          <li><a href="#how-to-implement" class="nav-link">3. Як реалізувати</a></li>
-          <li><a href="#validation-lab" class="nav-link">4. Лабораторії</a></li>
+          <li><a href="#how-to-implement" class="nav-link">3. Рецепти</a></li>
+          <li><a href="#validation-lab" class="nav-link">4. Лаби</a></li>
+          <li><a href="#lesson-guide" class="nav-link">📖 Конспект</a></li>
           <li><a href="#practical-work" class="nav-link nav-link-highlight">🛠️ Практична</a></li>
         </ul>
       </nav>
@@ -213,6 +233,9 @@
             </a>
             <a href="#practical-work" class="btn btn-practical-highlight btn-lg">
               <span>🛠️ Практикум</span>
+            </a>
+            <a href="#lesson-guide" class="btn btn-secondary btn-lg">
+              <span>📖 Конспект-шпаргалка</span>
             </a>
           </div>
 
@@ -750,6 +773,159 @@ try {
               <div class="xray-box">
                 <div class="xray-box-title">🗄️ Живий вміст localStorage["webtech_lesson11_draft"]</div>
                 <pre class="xray-pre" id="lsJsonOutput">{}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ВБУДОВАНИЙ КОНСПЕКТ-ШПАРГАЛКА (#lesson-guide)
+         ===================================================================== -->
+    <section class="section-block" id="lesson-guide">
+      <div class="container">
+        <div class="guide-header-bar">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-eyebrow">📖 Конспект-шпаргалка</span>
+            <h2 class="section-title">Детальний конспект і розбір Уроку 11</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" id="guidePrintBtn">🖨️ Друк / PDF</button>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item active">
+            <button type="button" class="accordion-header">
+              <span>0. Вступне слово на урок та верхній екран сайту</span>
+              <span class="accordion-icon">−</span>
+            </button>
+            <div class="accordion-content" style="display: block;">
+              <div class="guide-speech">
+                <p>«Підніміть руку, у кого хоч раз було таке: ви довго заповнюєте якусь анкету, випадково натискаєте <code>F5</code> або зникає інтернет — і вся форма стає чистою? Або сайт ще до введення першої літери кричить червоними рамками "Помилка!".</p>
+                <p>Сьогодні ми навчимося робити <strong>розумні веб-форми</strong>: 1) правильний HTML5 (зручна клавіатура, календар, клік по підписах); 2) чемна валідація без <code>alert()</code>; 3) страховка від втрати даних через <code>localStorage</code>.»</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header">
+              <span>1. Анатомія і 6 карток + мінімальний код + живе прев’ю</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>Тег <code>&lt;input&gt;</code> — це <em>тег-хамелеон</em>: змінюєш <code>type="..."</code> і він стає календарем, повзунком або палітрою. А <code>&lt;datalist&gt;</code>, <code>&lt;fieldset&gt;</code> і <code>&lt;legend&gt;</code> — окремі теги-помічники.</p>
+              <div class="recipe-card">
+                <div class="recipe-header">
+                  <span>HTML · Мінімальний приклад 6 елементів</span>
+                  <button type="button" class="copy-code-btn" data-copy-target="guideMinCode">📋 Копіювати</button>
+                </div>
+                <pre class="recipe-pre" id="guideMinCode">&lt;form&gt;
+  &lt;input type="email" placeholder="Пошта"&gt;
+  &lt;input type="tel" placeholder="Телефон"&gt;
+  &lt;input type="date"&gt;
+  &lt;input type="range" min="0" max="100" value="75"&gt;
+  &lt;input type="color" value="#3B82F6"&gt;
+  &lt;input list="cities" placeholder="Місто"&gt;
+  &lt;datalist id="cities"&gt;
+    &lt;option value="Полтава"&gt;
+    &lt;option value="Київ"&gt;
+  &lt;/datalist&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Формат&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="fmt"&gt; Онлайн&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="fmt"&gt; Офлайн&lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</pre>
+              </div>
+              <div class="guide-demo-box">
+                <strong>🧪 Живе прев’ю елементів:</strong>
+                <div class="guide-demo-grid">
+                  <div class="guide-demo-item">
+                    <label for="d-email">1. email</label>
+                    <input id="d-email" type="email" placeholder="student@school.ua">
+                  </div>
+                  <div class="guide-demo-item">
+                    <label for="d-date">2. date</label>
+                    <input id="d-date" type="date">
+                  </div>
+                  <div class="guide-demo-item">
+                    <label for="d-range">3. range: <span id="d-range-val">75</span> / 100</label>
+                    <input id="d-range" type="range" min="0" max="100" value="75" style="width:100%">
+                  </div>
+                  <div class="guide-demo-item">
+                    <label for="d-color">4. color: <span id="d-color-val">#3b82f6</span></label>
+                    <input id="d-color" type="color" value="#3b82f6">
+                  </div>
+                  <div class="guide-demo-item">
+                    <label for="d-city">5. &lt;datalist&gt;</label>
+                    <input id="d-city" list="demo-cities" placeholder="Полтава або своє...">
+                    <datalist id="demo-cities">
+                      <option value="Полтава"></option>
+                      <option value="Київ"></option>
+                      <option value="Львів"></option>
+                    </datalist>
+                  </div>
+                  <div class="guide-demo-item">
+                    <fieldset style="border:1px solid var(--border-color); border-radius:8px; padding:6px 8px; margin:0;">
+                      <legend style="font-size:0.8rem; font-weight:700;">6. Формат</legend>
+                      <label style="display:inline-flex; gap:4px; margin-right:8px;"><input type="radio" name="demo-fmt" checked> Онлайн</label>
+                      <label style="display:inline-flex; gap:4px;"><input type="radio" name="demo-fmt"> Офлайн</label>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header">
+              <span>2. Валідація (HTML5 + JS) та таблиця «Тег / Атрибут / Значення»</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="guide-callout amber">
+                <div class="guide-callout-title">💡 Аналогія: Клієнтська vs Серверна</div>
+                Клієнтська валідація — це <strong>дзеркало в коридорі</strong> (зручність UX), а серверна — <strong>охоронець на вході</strong> (обов’язкова безпека).
+              </div>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr>
+                      <th>Елемент</th>
+                      <th>Тип</th>
+                      <th>За що відповідає</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>&lt;form&gt;</code></td><td><span class="guide-pill guide-pill-tag">ТЕГ</span></td><td>Головний контейнер-обгортка для всієї форми.</td></tr>
+                    <tr><td><code>action</code> / <code>method</code> / <code>novalidate</code></td><td><span class="guide-pill guide-pill-attr">АТРИБУТИ</span></td><td>Куди слати, як (<code>GET</code> / <code>POST</code>) та вимкнення стандартних бульбашок браузера.</td></tr>
+                    <tr><td><code>&lt;label for="id"&gt;</code></td><td><span class="guide-pill guide-pill-tag">ТЕГ</span></td><td>Підпис поля; клік по ньому фокусує відповідний <code>&lt;input&gt;</code>.</td></tr>
+                    <tr><td><code>type</code> / <code>name</code> / <code>id</code> / <code>placeholder</code></td><td><span class="guide-pill guide-pill-attr">АТРИБУТИ</span></td><td><code>id</code> — для верстки й JS, <code>name</code> — ключ для <code>FormData</code>, <code>placeholder</code> — лише підказка.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header">
+              <span>3. 7 кроків під капотом, типові граблі та кнопки submit / button / reset</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="guide-transform-row">
+                <div class="guide-transform-box"><small>Крок 4 · FormData</small>Набір пар <code>nick → Alex</code></div>
+                <div class="guide-transform-box"><small>Крок 5 · fromEntries</small><code>{ nick: "Alex" }</code></div>
+                <div class="guide-transform-box"><small>Крок 6 · stringify</small><code>'{"nick":"Alex"}'</code></div>
+                <div class="guide-transform-box"><small>Крок 7 · setItem</small>Збережено в <code>"draft"</code></div>
+              </div>
+              <div class="guide-callout purple">
+                <div class="guide-callout-title">🔘 Кнопки всередині &lt;form&gt;</div>
+                <ul style="margin:0; padding-left:1.2rem;">
+                  <li><code>&lt;button type="submit"&gt;</code> — відправляє форму (ловимо <code>submit</code> + <code>preventDefault()</code>).</li>
+                  <li><code>&lt;button type="button"&gt;</code> — допоміжна кнопка, не перезавантажує сторінку (ловимо <code>click</code>).</li>
+                  <li><code>&lt;button type="reset"&gt;</code> — скидає поля форми без JS.</li>
+                </ul>
               </div>
             </div>
           </div>

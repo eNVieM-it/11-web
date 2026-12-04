@@ -557,3 +557,241 @@
   border-radius: 12px;
   padding: 1rem 1.15rem;
 }
+
+
+/* ==========================================================================
+   ВБУДОВАНИЙ КОНСПЕКТ-ШПАРГАЛКА (#lesson-guide)
+   Усі селектори скоуповані під #lesson-guide, щоб не зачіпати глобальні стилі
+   ========================================================================== */
+#lesson-guide .guide-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#lesson-guide .guide-speech {
+  background: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  border-left: 5px solid var(--accent-primary);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+#lesson-guide .guide-callout {
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+  border-left: 4px solid var(--accent-primary);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+#lesson-guide .guide-callout.green {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.09);
+}
+
+#lesson-guide .guide-callout.amber {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.09);
+}
+
+#lesson-guide .guide-callout.purple {
+  border-left-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.09);
+}
+
+#lesson-guide .guide-callout-title {
+  font-weight: 800;
+  font-size: 0.94rem;
+  margin-bottom: 0.45rem;
+}
+
+#lesson-guide .guide-pill {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+#lesson-guide .guide-pill-tag {
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--accent-primary);
+}
+
+#lesson-guide .guide-pill-attr {
+  background: rgba(139, 92, 246, 0.14);
+  color: #8b5cf6;
+}
+
+#lesson-guide .guide-pill-val {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+}
+
+#lesson-guide .guide-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+}
+
+#lesson-guide .guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+#lesson-guide .guide-table th,
+#lesson-guide .guide-table td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+}
+
+#lesson-guide .guide-table th {
+  background: var(--bg-color);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+#lesson-guide .guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+#lesson-guide .guide-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+#lesson-guide .guide-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+#lesson-guide .guide-mini-card {
+  background: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem;
+}
+
+#lesson-guide .guide-mini-card h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.96rem;
+}
+
+#lesson-guide .guide-pipeline {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+#lesson-guide .guide-pipe-step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  background: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+#lesson-guide .guide-pipe-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+#lesson-guide .guide-demo-box {
+  border: 2px dashed var(--border-color);
+  background: var(--bg-color);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+#lesson-guide .guide-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+#lesson-guide .guide-demo-item {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+#lesson-guide .guide-demo-item label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+#lesson-guide .guide-demo-item input[type="email"],
+#lesson-guide .guide-demo-item input[type="date"],
+#lesson-guide .guide-demo-item input[list] {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+#lesson-guide .guide-transform-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.85rem 0;
+}
+
+#lesson-guide .guide-transform-box {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  flex: 1 1 150px;
+}
+
+#lesson-guide .guide-transform-box small {
+  display: block;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+@media print {
+  .site-header, .stats-ribbon, .scroll-progress-container, .lesson-pager-section, .site-footer, .copy-code-btn, #guidePrintBtn {
+    display: none !important;
+  }
+}
