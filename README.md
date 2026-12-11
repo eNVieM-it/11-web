@@ -17,7 +17,11 @@
 | 8 | `web-multimedia.html` | Мультимедіа на веб-сторінках: класифікація, MIME-типи, контейнери й кодеки, теги `<video>`, `<audio>`, `<source>`, `<track>` (WebVTT), Autoplay Policy та відеогалерея | Доступно |
 | 9 | `css-animations.html` | Анімаційні ефекти та переходи: CSS `transition`, `transform`, криві часу, `@keyframes`, `animation`, інтерактивна студія та Практична №8 | Доступно |
 | 10 | `js-dom.html` | Веб-програмування та інтерактивні сторінки: основи JavaScript, DOM-дерево, `querySelector`/`querySelectorAll`, `textContent` vs `innerHTML`, `classList`, `createElement`/`append`/`remove`, події `addEventListener`, спливання та інтерактивна DOM-лабораторія | Доступно |
-| 11–15 | *В розробці* | Форми та валідація, клієнт-сервер і API, юзабіліті та доступність, SEO, захист проєктів | Заплановано |
+| 11 | `web-forms.html` | Інтерактивні веб-форми: елементи HTML5-форм, доступність `label/id`, валідація, `FormData` та `localStorage` | Доступно |
+| 12 | `web-api.html` | Веб-сервер, база даних та API: клієнт–сервер, HTTP-методи, статус-коди, SQL vs NoSQL, REST API, JSON, `fetch()` | Доступно |
+| 13 | `web-hosting.html` | Хостинг та доменні імена: DNS, види хостингу, SSL/HTTPS, FTP та публікація на GitHub Pages | Доступно |
+| 14 | `web-seo.html` | Просування та SEO-оптимізація: мета-теги, Open Graph, `robots.txt`, `sitemap.xml`, веб-аналітика та SEO-аудит | Доступно |
+| 15 | `final-project.html` | Захист власного веб-проєкту: юзабіліті та доступність (a11y), QA чек-ліст, таймер презентації та 12-бальні критерії | Доступно |
 
 ## Структура
 

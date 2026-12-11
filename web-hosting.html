@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 13: Хостинг та доменні імена. Публікація сайту в Інтернеті</title>
+  <meta name="description" content="Інтерактивний урок для 10–11 класів: доменні імена, система DNS, види хостингу, SSL/HTTPS, FTP/SFTP та безкоштовна публікація сайту на GitHub Pages.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts: Space Grotesk, Work Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Таблиці стилів -->
+  <link rel="stylesheet" href="styles/main.css?v=9">
+  <link rel="stylesheet" href="styles/hero.css?v=9">
+  <link rel="stylesheet" href="styles/modules.css?v=9">
+  <link rel="stylesheet" href="styles/hosting-lesson.css?v=1">
+  <link rel="stylesheet" href="styles/responsive.css?v=9">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Stats Ribbon -->
+  <div class="stats-ribbon">
+    <div class="container stats-ribbon-content">
+      <div>
+        <span class="pulse-dot"></span>
+        Урок №13 · Тема «Хостинг та доменні імена. Розміщення сайту в Інтернеті»
+      </div>
+      <div>
+        Інформатика 10–11 класи · Розділ 5 «Публікація та просування веб-сайтів»
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <div class="header-brand-group">
+        <a href="index.html" class="header-logo" title="На головну сторінку курсу">
+          <span class="logo-badge">&lt;/&gt;</span>
+          <span>ВЕБТЕХНОЛОГІЇ</span>
+        </a>
+
+        <!-- Випадаюче меню всіх уроків курсу -->
+        <div class="course-dropdown" id="courseDropdown">
+          <button class="course-dropdown-btn" id="courseDropdownBtn" type="button" aria-expanded="false" title="Переглянути всі уроки курсу (15 тем)">
+            <span class="course-btn-icon" aria-hidden="true">📚</span>
+            <span class="course-btn-text">Уроки курсу</span>
+            <span class="course-btn-badge" aria-label="15 уроків">15</span>
+            <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="course-dropdown-menu" id="courseDropdownMenu" role="dialog" aria-modal="true" aria-label="Навчальна програма курсу">
+            <div class="marquee-menu-topbar">
+              <div class="marquee-menu-title-group">
+                <h2 class="marquee-menu-main-title">📚 Навчальна програма курсу «Вебтехнології»</h2>
+                <span class="marquee-menu-badge">10–11 класи · 15 уроків</span>
+              </div>
+              <button class="marquee-menu-close-btn" id="courseDropdownCloseBtn" type="button" aria-label="Закрити меню">
+                <span>ЗАКРИТИ</span>
+                <span>✕</span>
+              </button>
+            </div>
+
+            <div class="marquee-menu-body">
+              <div class="marquee-menu-items-scroll">
+                <a href="index.html" class="course-dropdown-item" data-num="01" data-title="Урок 1: Тренди вебдизайну та структура сайту" data-topics="Основні тренди у веб-дизайні. Види сайтів та цільова аудиторія. Інструменти веб-розробника." data-icon="🎨" data-img="img/preview-lesson-1.png" data-badge="Розділ 1 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">01</span><span class="item-title">1. Тренди вебдизайну та структура</span></div>
+                  <span class="lesson-tag">Розділ 1</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span></div></div>
+                </a>
+                <a href="html-basics.html" class="course-dropdown-item" data-num="02" data-title="Урок 2: Основи мови HTML5" data-topics="Мова гіпертекстової розмітки. Структура HTML-документа, розмітка тексту та гіперпосилання." data-icon="📄" data-img="img/preview-lesson-2.png" data-badge="Розділ 2 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">02</span><span class="item-title">2. Основи мови HTML5</span></div>
+                  <span class="lesson-tag">Розділ 2</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span></div></div>
+                </a>
+                <a href="css-basics.html" class="course-dropdown-item" data-num="03" data-title="Урок 3: Каскадні таблиці стилів CSS" data-topics="Каскадні таблиці стилів. Підключення CSS, базові селектори та стилі тексту." data-icon="🎯" data-img="img/preview-lesson-3.png" data-badge="Розділ 3 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">03</span><span class="item-title">3. Каскадні таблиці стилів CSS</span></div>
+                  <span class="lesson-tag">Розділ 3</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span></div></div>
+                </a>
+                <a href="box-model.html" class="course-dropdown-item" data-num="04" data-title="Урок 4: Блочна модель верстки" data-topics="Проектування та верстка веб-сторінок. Блочна модель верстки (Box Model)." data-icon="📦" data-img="img/preview-lesson-4.png" data-badge="Розділ 4 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">04</span><span class="item-title">4. Блочна модель верстки</span></div>
+                  <span class="lesson-tag">Розділ 4</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span></div></div>
+                </a>
+                <a href="responsive-design.html" class="course-dropdown-item" data-num="05" data-title="Урок 5: Адаптивна верстка" data-topics="Адаптивна верстка. Viewport, медіазапити @media та flex-direction." data-icon="📱" data-img="img/preview-lesson-5.png" data-badge="Розділ 5 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">05</span><span class="item-title">5. Адаптивна верстка</span></div>
+                  <span class="lesson-tag">Розділ 5</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span></div></div>
+                </a>
+                <a href="cross-browser-optimization.html" class="course-dropdown-item" data-num="06" data-title="Урок 6: Кросбраузерність та оптимізація" data-topics="Кросбраузерність. Рушії браузерів, вендорні префікси, @supports, формати WebP/AVIF, lazy loading та мініфікація." data-icon="🌐" data-img="img/preview-lesson-6.svg" data-badge="Розділ 6 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">06</span><span class="item-title">6. Кросбраузерність та оптимізація</span></div>
+                  <span class="lesson-tag">Розділ 6</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span></div></div>
+                </a>
+                <a href="web-graphics.html" class="course-dropdown-item" data-num="07" data-title="Урок 7: Графіка для веб-середовища" data-topics="Графіка для веб-середовища. Формати зображень, SVG, WebP, AVIF, оптимізація та авторські права." data-icon="🖼️" data-img="img/preview-lesson-7.svg" data-badge="Розділ 7 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">07</span><span class="item-title">7. Графіка для веб-середовища</span></div>
+                  <span class="lesson-tag">Розділ 7</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span></div></div>
+                </a>
+                <a href="web-multimedia.html" class="course-dropdown-item" data-num="08" data-title="Урок 8: Мультимедіа на веб-сторінках" data-topics="Аудіо та відео в HTML5 (теги audio, video, source, track), MIME-типи, кодеки та інтерактивна медіа-студія." data-icon="🎬" data-img="img/preview-lesson-8.svg" data-badge="Розділ 8 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">08</span><span class="item-title">8. Мультимедіа на веб-сторінках</span></div>
+                  <span class="lesson-tag">Розділ 8</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span></div></div>
+                </a>
+                <a href="css-animations.html" class="course-dropdown-item" data-num="09" data-title="Урок 9: Анімаційні ефекти та переходи" data-topics="Анімаційні ефекти. CSS-переходи (transition), трансформації (transform), ключові кадри (@keyframes) та Практична №8." data-icon="✨" data-img="img/preview-lesson-9.svg" data-badge="Розділ 9 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">09</span><span class="item-title">9. Анімаційні ефекти та переходи</span></div>
+                  <span class="lesson-tag">Розділ 9</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span></div></div>
+                </a>
+                <a href="js-dom.html" class="course-dropdown-item" data-num="10" data-title="Урок 10: Веб-програмування та інтерактивні сторінки" data-topics="Основи JavaScript, об’єктна модель документа (DOM), пошук елементів, події (addEventListener) та інтерактивна DOM-лабораторія." data-icon="⚡" data-img="img/preview-lesson-10.svg" data-badge="Розділ 10 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">10</span><span class="item-title">10. Веб-програмування та DOM</span></div>
+                  <span class="lesson-tag">Розділ 10</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span></div></div>
+                </a>
+                <a href="web-forms.html" class="course-dropdown-item" data-num="11" data-title="Урок 11: Інтерактивні веб-форми. Валідація та збереження даних" data-topics="Елементи HTML5-форм, доступність label/id, клієнтська та серверна валідація, FormData та localStorage." data-icon="📋" data-img="img/preview-lesson-11.svg" data-badge="Розділ 11 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">11</span><span class="item-title">11. Валідація та збереження даних форм</span></div>
+                  <span class="lesson-tag">Розділ 11</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span></div></div>
+                </a>
+                <a href="web-api.html" class="course-dropdown-item" data-num="12" data-title="Урок 12: Веб-сервер, база даних та API" data-topics="Архітектура Клієнт–Сервер, HTTP-методи, статус-коди, SQL vs NoSQL, REST API, JSON та fetch() + async/await." data-icon="🔌" data-img="img/preview-lesson-12.svg" data-badge="Розділ 12 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">12</span><span class="item-title">12. Веб-сервер, БД та API</span></div>
+                  <span class="lesson-tag">Розділ 12</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗА ДАНИХ · REST API · FETCH · JSON · </span><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗА ДАНИХ · REST API · FETCH · JSON · </span></div></div>
+                </a>
+                <a href="web-hosting.html" class="course-dropdown-item active" data-num="13" data-title="Урок 13: Хостинг та доменні імена" data-topics="Розміщення сайту в Інтернеті. Хостинг, доменні імена, DNS, SSL/HTTPS, FTP та GitHub Pages." data-icon="🌐" data-img="img/preview-lesson-13.svg" data-badge="Поточний урок" data-status="current">
+                  <div class="item-left"><span class="item-num">13</span><span class="item-title">13. Хостинг та доменні імена</span></div>
+                  <span class="lesson-tag">Ви зараз тут</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · HTTPS · GITHUB PAGES · </span><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · HTTPS · GITHUB PAGES · </span></div></div>
+                </a>
+                <a href="web-seo.html" class="course-dropdown-item" data-num="14" data-title="Урок 14: Просування та SEO-оптимізація" data-topics="Пошукова оптимізація (SEO), мета-теги, Open Graph, robots.txt, sitemap.xml та веб-аналітика." data-icon="📈" data-img="img/preview-lesson-14.svg" data-badge="Розділ 14 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">14</span><span class="item-title">14. Просування та SEO-оптимізація</span></div>
+                  <span class="lesson-tag">Розділ 14</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · OPEN GRAPH · АНАЛІТИКА · </span><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · OPEN GRAPH · АНАЛІТИКА · </span></div></div>
+                </a>
+                <a href="final-project.html" class="course-dropdown-item" data-num="15" data-title="Урок 15: Захист власного веб-проєкту" data-topics="Юзабіліті та доступність (a11y), чек-лист тестування, структура презентації та захист підсумкового веб-проєкту." data-icon="🏆" data-img="img/preview-lesson-15.svg" data-badge="Розділ 15 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">15</span><span class="item-title">15. Захист власного веб-проєкту</span></div>
+                  <span class="lesson-tag">Розділ 15</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ЮЗАБІЛІТІ · ТЕСТУВАННЯ · ПРЕЗЕНТАЦІЯ · </span><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ЮЗАБІЛІТІ · ТЕСТУВАННЯ · ПРЕЗЕНТАЦІЯ · </span></div></div>
+                </a>
+              </div>
+
+              <!-- Права панель прев'ю -->
+              <div class="marquee-menu-preview" id="marqueeMenuPreview">
+                <div class="preview-card-visual" id="previewLessonVisual">
+                  <img src="img/preview-lesson-13.svg" alt="Урок 13: Хостинг та доменні імена" class="preview-card-img" loading="lazy" decoding="async" />
+                </div>
+                <div class="preview-card-content">
+                  <div class="preview-card-meta">
+                    <span class="preview-card-num" id="previewLessonNum">УРОК #13</span>
+                    <span class="lesson-tag current" id="previewLessonBadge">Поточний урок</span>
+                  </div>
+                  <h3 class="preview-card-title" id="previewLessonTitle">Урок 13: Хостинг та доменні імена</h3>
+                  <p class="preview-card-topics" id="previewLessonTopics">Розміщення сайту в Інтернеті. Хостинг, доменні імена, DNS, SSL/HTTPS, FTP та GitHub Pages.</p>
+                  <a href="web-hosting.html" class="btn btn-primary preview-card-btn" id="previewLessonBtn">Перейти до уроку →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Навігація по секціях уроку -->
+      <nav class="nav-links" id="navLinks" aria-label="Навігація по уроку">
+        <a href="#domains" class="nav-link">Домени &amp; DNS</a>
+        <a href="#hosting" class="nav-link">Хостинг &amp; SSL</a>
+        <a href="#deploy" class="nav-link">Публікація</a>
+        <a href="#practice" class="nav-link">Практикум</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Перемкнути тему">НІЧ 🌙</button>
+        <button class="burger-menu-btn" id="burgerMenuBtn" type="button" aria-expanded="false" aria-controls="navLinks">МЕНЮ ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO-СЕКЦІЯ
+         ===================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">🌐 УРОК 13 · ПУБЛІКАЦІЯ В ІНТЕРНЕТІ</div>
+          <h1 class="hero-title">Хостинг, доменні імена та <span>публікація сайту</span></h1>
+          <p class="hero-subtitle">
+            Як ваш локальний файл <code>index.html</code> стає доступним для всього світу? Розберемо систему доменних імен (DNS), види хостингу, захист HTTPS/SSL та навчимося безкоштовно публікувати сайти на GitHub Pages.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#domains" class="btn btn-primary">Дослідити DNS →</a>
+            <a href="#deploy" class="btn btn-secondary">Симулятор деплою</a>
+          </div>
+        </div>
+
+        <!-- Інтерактивна картка: шлях DNS-запиту -->
+        <div class="hosting-hero-card" aria-label="Шлях DNS-запиту від браузера до сервера">
+          <div class="hosting-hero-topbar">
+            <div class="hosting-hero-dots" aria-hidden="true">
+              <span style="background:#ef4444;"></span>
+              <span style="background:#f59e0b;"></span>
+              <span style="background:#10b981;"></span>
+            </div>
+            <span>dns-trace://school-site.edu.ua</span>
+          </div>
+          <div class="hosting-hero-body">
+            <div class="dns-flow-steps">
+              <button type="button" class="dns-step-btn active" data-step="1">
+                <span class="dns-step-icon">💻</span>
+                <span class="dns-step-title">1. Браузер</span>
+                <span class="dns-step-sub">Вводимо URL</span>
+              </button>
+              <button type="button" class="dns-step-btn" data-step="2">
+                <span class="dns-step-icon">📖</span>
+                <span class="dns-step-title">2. DNS-запит</span>
+                <span class="dns-step-sub">Пошук IP</span>
+              </button>
+              <button type="button" class="dns-step-btn" data-step="3">
+                <span class="dns-step-icon">📍</span>
+                <span class="dns-step-title">3. IP-адреса</span>
+                <span class="dns-step-sub">185.199.108.153</span>
+              </button>
+              <button type="button" class="dns-step-btn" data-step="4">
+                <span class="dns-step-icon">🔒</span>
+                <span class="dns-step-title">4. HTTPS</span>
+                <span class="dns-step-sub">200 OK · HTML</span>
+              </button>
+            </div>
+            <div class="dns-trace-box" id="dnsTraceBox">1) Браузер отримує URL: https://school-site.edu.ua/index.html
+→ Перевіряє локальний кеш DNS на комп’ютері.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 1: ДОМЕННІ ІМЕНА ТА DNS
+         ===================================================================== -->
+    <section class="content-section" id="domains">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 1 · Адресація в мережі</span>
+          <h2 class="section-title">Доменні імена та система DNS</h2>
+          <p class="section-desc">
+            Кожен сервер в Інтернеті має числову <strong>IP-адресу</strong> (наприклад, <code>185.199.108.153</code>), але людям зручніше запам’ятовувати текстові імена. <strong>DNS (Domain Name System)</strong> — це «телефонна книга» Інтернету, яка перекладає домен у IP-адресу.
+          </p>
+        </div>
+
+        <div class="domain-lab">
+          <h3>🔎 Інтерактивний інспектор домену та DNS-записів</h3>
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Введіть будь-який домен або оберіть приклад, щоб побачити його структуру та типові DNS-записи:</p>
+
+          <div class="domain-input-row">
+            <input type="text" id="domainInput" class="domain-input" value="https://lyceum.edu.ua" aria-label="Введіть доменне ім'я" placeholder="Наприклад: blog.my-site.com.ua">
+          </div>
+
+          <div class="domain-presets">
+            <button type="button" class="domain-preset-btn" data-domain="https://lyceum.edu.ua">lyceum.edu.ua</button>
+            <button type="button" class="domain-preset-btn" data-domain="https://student.github.io">student.github.io</button>
+            <button type="button" class="domain-preset-btn" data-domain="https://shop.brand.com.ua">shop.brand.com.ua</button>
+            <button type="button" class="domain-preset-btn" data-domain="https://developer.mozilla.org">developer.mozilla.org</button>
+          </div>
+
+          <div class="domain-status-banner valid" id="domainStatusBanner"></div>
+
+          <div class="domain-parts-grid">
+            <div class="domain-part-card">
+              <div class="domain-part-label">Протокол</div>
+              <div class="domain-part-value" id="partProtocol">https://</div>
+            </div>
+            <div class="domain-part-card">
+              <div class="domain-part-label">Піддомен (Subdomain)</div>
+              <div class="domain-part-value" id="partSubdomain">(немає / www)</div>
+            </div>
+            <div class="domain-part-card">
+              <div class="domain-part-label">Домен 2-го рівня (SLD)</div>
+              <div class="domain-part-value" id="partSld">lyceum</div>
+            </div>
+            <div class="domain-part-card">
+              <div class="domain-part-label">Доменна зона (TLD)</div>
+              <div class="domain-part-value" id="partTld">.edu.ua</div>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="dns-records-table">
+              <thead>
+                <tr>
+                  <th>Тип запису</th>
+                  <th>Хост / Ім’я</th>
+                  <th>Значення (куди вказує)</th>
+                </tr>
+              </thead>
+              <tbody id="dnsRecordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 2: ВИДИ ХОСТИНГУ ТА SSL/HTTPS
+         ===================================================================== -->
+    <section class="content-section" id="hosting">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 2 · Де живуть файли сайту</span>
+          <h2 class="section-title">Види хостингу та безпека HTTPS</h2>
+          <p class="section-desc">
+            <strong>Хостинг</strong> — це послуга оренди місця та обчислювальних ресурсів на постійно підключеному до Інтернету сервері. А протокол <strong>HTTPS</strong> із SSL/TLS-сертифікатом шифрує трафік між браузером і сервером.
+          </p>
+        </div>
+
+        <div class="hosting-grid">
+          <div class="hosting-card">
+            <span class="hosting-badge">STATIC / CLOUD</span>
+            <h3>GitHub Pages / Netlify</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Безкоштовний хостинг для HTML/CSS/JS сайтів. Автоматичний HTTPS та деплой напряму з Git-репозиторію.</p>
+          </div>
+          <div class="hosting-card">
+            <span class="hosting-badge">SHARED HOSTING</span>
+            <h3>Віртуальний хостинг</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Один фізичний сервер ділять десятки сайтів. Доступна ціна, зручна панель керування, підтримка PHP/MySQL.</p>
+          </div>
+          <div class="hosting-card">
+            <span class="hosting-badge">VPS / VDS</span>
+            <h3>Віртуальний сервер</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Виділені ресурси CPU/RAM та повний контроль над ОС (Linux). Підходить для інтернет-магазинів і Node.js/Python API.</p>
+          </div>
+          <div class="hosting-card">
+            <span class="hosting-badge">DEDICATED / CLOUD</span>
+            <h3>Виділений / Хмарний</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Потужні сервери AWS, Google Cloud або власний фізичний сервер для високонавантажених проєктів.</p>
+          </div>
+        </div>
+
+        <!-- Інтерактивний підбір хостингу -->
+        <div class="hosting-selector-box">
+          <h3>🧭 Підбір хостингу під ваш проєкт</h3>
+          <div class="selector-controls">
+            <div class="selector-group">
+              <label for="projectTypeSelect">Тип веб-проєкту</label>
+              <select id="projectTypeSelect">
+                <option value="static">Шкільне портфоліо / Лендінг (HTML + CSS + JS)</option>
+                <option value="cms">Блог або сайт школи на CMS (WordPress)</option>
+                <option value="shop">Інтернет-магазин із власною БД та API</option>
+                <option value="highload">Великий веб-сервіс / Онлайн-платформа</option>
+              </select>
+            </div>
+            <div class="selector-group">
+              <label for="projectBudgetSelect">Бюджет</label>
+              <select id="projectBudgetSelect">
+                <option value="free">Безкоштовно (0 грн)</option>
+                <option value="low">Невеликий (до 200 грн/міс)</option>
+                <option value="high">Комерційний проєкт</option>
+              </select>
+            </div>
+          </div>
+          <div class="hosting-recommendation" id="hostingRecommendation"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 3: ПУБЛІКАЦІЯ САЙТУ (GITHUB PAGES ТА FTP)
+         ===================================================================== -->
+    <section class="content-section" id="deploy">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 3 · Деплой</span>
+          <h2 class="section-title">Як опублікувати сайт: GitHub Pages та FTP</h2>
+          <p class="section-desc">
+            Раніше файли завантажували на сервер через протоколи <strong>FTP / SFTP</strong> (наприклад, у програмі FileZilla). Сьогодні індустріальний стандарт — <strong>Git-деплой</strong>: ви робите <code>git push</code>, і хостинг автоматично оновлює сайт.
+          </p>
+        </div>
+
+        <div class="deploy-sim">
+          <h3>🚀 Симулятор публікації на GitHub Pages</h3>
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Пройдіть 4 кроки від локальної папки до живого HTTPS-посилання:</p>
+
+          <div class="deploy-steps-bar">
+            <button type="button" class="deploy-step-pill" data-deploy-step="1">1. git commit</button>
+            <button type="button" class="deploy-step-pill" data-deploy-step="2">2. git push</button>
+            <button type="button" class="deploy-step-pill" data-deploy-step="3">3. Settings → Pages</button>
+            <button type="button" class="deploy-step-pill" data-deploy-step="4">4. Live HTTPS URL</button>
+          </div>
+
+          <div class="deploy-terminal" id="deployTerminal" aria-live="polite"></div>
+
+          <div class="deploy-actions">
+            <button type="button" class="btn btn-primary" id="deployNextBtn">Наступний крок деплою ▶</button>
+            <button type="button" class="btn btn-secondary" id="deployResetBtn">Скинути ↺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 4: ПРАКТИЧНА РОБОТА
+         ===================================================================== -->
+    <section class="content-section" id="practice">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 4 · Закріплення</span>
+          <h2 class="section-title">Практична робота №12: Публікація власного сайту</h2>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item active">
+            <button class="accordion-header" type="button" aria-expanded="true">
+              <span>🛠️ Завдання та критерії оцінювання</span>
+              <span class="accordion-icon">−</span>
+            </button>
+            <div class="accordion-content" style="display: block;">
+              <p><strong>Завдання:</strong> Опублікуйте свій навчальний веб-сайт (портфоліо або тематичний проєкт) на безкоштовному хостингу <strong>GitHub Pages</strong>.</p>
+              <ol style="margin-left: 1.25rem; line-height: 1.8; margin-bottom: 1rem;">
+                <li>Перевірте, що головна сторінка називається <code>index.html</code>, а всі шляхи до CSS, JS та зображень — відносні (без <code>C:\...</code>).</li>
+                <li>Створіть публічний репозиторій на <code>github.com</code> та завантажте файли сайту.</li>
+                <li>У налаштуваннях репозиторію відкрийте <strong>Settings → Pages</strong>, оберіть гілку <code>main</code> і папку <code>/ (root)</code>.</li>
+                <li>Дочекайтеся публікації та перевірте, що сайт відкривається за адресою <code>https://username.github.io/repo-name/</code> із зеленим замком HTTPS.</li>
+              </ol>
+              <p><strong>Критерії оцінювання:</strong></p>
+              <ul style="margin-left: 1.25rem; line-height: 1.75;">
+                <li><strong>1–6 балів:</strong> створено репозиторій і завантажено файли сайту.</li>
+                <li><strong>7–9 балів:</strong> увімкнено GitHub Pages, сайт відкривається за публічним URL.</li>
+                <li><strong>10 балів:</strong> усі стилі, скрипти та зображення коректно завантажуються без помилок 404 у DevTools.</li>
+                <li><strong>11–12 балів:</strong> додано <code>favicon</code>, файл <code>README.md</code> із описом та посиланням на демо, перевірено роботу на смартфоні.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НИЖНЯ НАВІГАЦІЯ МІЖ УРОКАМИ (PAGER)
+         ===================================================================== -->
+    <section class="lesson-pager-section" aria-label="Навігація між уроками">
+      <div class="container">
+        <div class="lesson-pager">
+          <a href="web-api.html" class="lesson-pager-card prev" title="Перейти до Уроку 12">
+            <span class="lesson-pager-direction">← Попередній урок</span>
+            <span class="lesson-pager-title">Урок 12: Веб-сервер, БД та API</span>
+            <span class="lesson-pager-sub">Клієнт–сервер, HTTP, REST API та fetch()</span>
+          </a>
+
+          <button type="button" class="lesson-pager-all-btn" id="pagerAllLessonsBtn" title="Відкрити список усіх уроків курсу">
+            <span>📚 Усі уроки</span>
+            <span style="font-size: 0.72rem; opacity: 0.8;">(Програма курсу)</span>
+          </button>
+
+          <a href="web-seo.html" class="lesson-pager-card next" title="Перейти до Уроку 14">
+            <span class="lesson-pager-direction">Наступний урок →</span>
+            <span class="lesson-pager-title">Урок 14: Просування та SEO-оптимізація</span>
+            <span class="lesson-pager-sub">Мета-теги, Open Graph, індексація та аналітика</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Підвал сайту -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <span>Вебтехнології 10–11 класи</span>
+          </div>
+          <p class="footer-text">
+            Інтерактивний навчальний онлайн-курс зі створення сучасних веб-сайтів для старшокласників за програмою підручника Н. В. Речич (Видавництво «Ранок») із сучасними стандартами 2026 року.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4 class="footer-heading">Корисні ресурси до Уроку 13</h4>
+          <ul>
+            <li><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages — безкоштовний хостинг</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name" target="_blank" rel="noopener noreferrer">MDN: Що таке доменне ім’я та DNS</a></li>
+            <li><a href="https://letsencrypt.org/" target="_blank" rel="noopener noreferrer">Let’s Encrypt — безкоштовні SSL-сертифікати</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Інтерактивний веб-курс «Вебтехнології». Урок 13: Хостинг та доменні імена.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипти: core.js -> hosting-lesson.js -->
+  <script src="js/core.js?v=11"></script>
+  <script src="js/hosting-lesson.js?v=1"></script>
+</body>
+</html>

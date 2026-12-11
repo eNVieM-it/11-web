@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 14: Просування та SEO-оптимізація веб-сайту</title>
+  <meta name="description" content="Інтерактивний урок для 10–11 класів: пошукова оптимізація (SEO), мета-теги, Open Graph, robots.txt, sitemap.xml, Core Web Vitals та веб-аналітика.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts: Space Grotesk, Work Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Таблиці стилів -->
+  <link rel="stylesheet" href="styles/main.css?v=9">
+  <link rel="stylesheet" href="styles/hero.css?v=9">
+  <link rel="stylesheet" href="styles/modules.css?v=9">
+  <link rel="stylesheet" href="styles/seo-lesson.css?v=1">
+  <link rel="stylesheet" href="styles/responsive.css?v=9">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Stats Ribbon -->
+  <div class="stats-ribbon">
+    <div class="container stats-ribbon-content">
+      <div>
+        <span class="pulse-dot"></span>
+        Урок №14 · Тема «Просування та SEO-оптимізація веб-сайту. Веб-аналітика»
+      </div>
+      <div>
+        Інформатика 10–11 класи · Розділ 5 «Публікація та просування веб-сайтів»
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <div class="header-brand-group">
+        <a href="index.html" class="header-logo" title="На головну сторінку курсу">
+          <span class="logo-badge">&lt;/&gt;</span>
+          <span>ВЕБТЕХНОЛОГІЇ</span>
+        </a>
+
+        <!-- Випадаюче меню всіх уроків курсу -->
+        <div class="course-dropdown" id="courseDropdown">
+          <button class="course-dropdown-btn" id="courseDropdownBtn" type="button" aria-expanded="false" title="Переглянути всі уроки курсу (15 тем)">
+            <span class="course-btn-icon" aria-hidden="true">📚</span>
+            <span class="course-btn-text">Уроки курсу</span>
+            <span class="course-btn-badge" aria-label="15 уроків">15</span>
+            <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="course-dropdown-menu" id="courseDropdownMenu" role="dialog" aria-modal="true" aria-label="Навчальна програма курсу">
+            <div class="marquee-menu-topbar">
+              <div class="marquee-menu-title-group">
+                <h2 class="marquee-menu-main-title">📚 Навчальна програма курсу «Вебтехнології»</h2>
+                <span class="marquee-menu-badge">10–11 класи · 15 уроків</span>
+              </div>
+              <button class="marquee-menu-close-btn" id="courseDropdownCloseBtn" type="button" aria-label="Закрити меню">
+                <span>ЗАКРИТИ</span>
+                <span>✕</span>
+              </button>
+            </div>
+
+            <div class="marquee-menu-body">
+              <div class="marquee-menu-items-scroll">
+                <a href="index.html" class="course-dropdown-item" data-num="01" data-title="Урок 1: Тренди вебдизайну та структура сайту" data-topics="Основні тренди у веб-дизайні. Види сайтів та цільова аудиторія. Інструменти веб-розробника." data-icon="🎨" data-img="img/preview-lesson-1.png" data-badge="Розділ 1 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">01</span><span class="item-title">1. Тренди вебдизайну та структура</span></div>
+                  <span class="lesson-tag">Розділ 1</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span><span>УРОК 1 · ТРЕНДИ ВЕБДИЗАЙНУ · СТРУКТУРА САЙТУ · </span></div></div>
+                </a>
+                <a href="html-basics.html" class="course-dropdown-item" data-num="02" data-title="Урок 2: Основи мови HTML5" data-topics="Мова гіпертекстової розмітки. Структура HTML-документа, розмітка тексту та гіперпосилання." data-icon="📄" data-img="img/preview-lesson-2.png" data-badge="Розділ 2 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">02</span><span class="item-title">2. Основи мови HTML5</span></div>
+                  <span class="lesson-tag">Розділ 2</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span><span>УРОК 2 · ОСНОВИ HTML5 · СТРУКТУРА ДОКУМЕНТА · </span></div></div>
+                </a>
+                <a href="css-basics.html" class="course-dropdown-item" data-num="03" data-title="Урок 3: Каскадні таблиці стилів CSS" data-topics="Каскадні таблиці стилів. Підключення CSS, базові селектори та стилі тексту." data-icon="🎯" data-img="img/preview-lesson-3.png" data-badge="Розділ 3 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">03</span><span class="item-title">3. Каскадні таблиці стилів CSS</span></div>
+                  <span class="lesson-tag">Розділ 3</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span><span>УРОК 3 · ТАБЛИЦІ СТИЛІВ CSS · СЕЛЕКТОРИ · </span></div></div>
+                </a>
+                <a href="box-model.html" class="course-dropdown-item" data-num="04" data-title="Урок 4: Блочна модель верстки" data-topics="Проектування та верстка веб-сторінок. Блочна модель верстки (Box Model)." data-icon="📦" data-img="img/preview-lesson-4.png" data-badge="Розділ 4 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">04</span><span class="item-title">4. Блочна модель верстки</span></div>
+                  <span class="lesson-tag">Розділ 4</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span><span>УРОК 4 · БЛОЧНА МОДЕЛЬ ВЕРСТКИ · BOX MODEL · </span></div></div>
+                </a>
+                <a href="responsive-design.html" class="course-dropdown-item" data-num="05" data-title="Урок 5: Адаптивна верстка" data-topics="Адаптивна верстка. Viewport, медіазапити @media та flex-direction." data-icon="📱" data-img="img/preview-lesson-5.png" data-badge="Розділ 5 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">05</span><span class="item-title">5. Адаптивна верстка</span></div>
+                  <span class="lesson-tag">Розділ 5</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span><span>УРОК 5 · АДАПТИВНА ВЕРСТКА · VIEWPORT · @MEDIA · </span></div></div>
+                </a>
+                <a href="cross-browser-optimization.html" class="course-dropdown-item" data-num="06" data-title="Урок 6: Кросбраузерність та оптимізація" data-topics="Кросбраузерність. Рушії браузерів, вендорні префікси, @supports, формати WebP/AVIF, lazy loading та мініфікація." data-icon="🌐" data-img="img/preview-lesson-6.svg" data-badge="Розділ 6 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">06</span><span class="item-title">6. Кросбраузерність та оптимізація</span></div>
+                  <span class="lesson-tag">Розділ 6</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span><span>УРОК 6 · КРОСБРАУЗЕРНІСТЬ · ПРЕФІКСИ · ОПТИМІЗАЦІЯ · </span></div></div>
+                </a>
+                <a href="web-graphics.html" class="course-dropdown-item" data-num="07" data-title="Урок 7: Графіка для веб-середовища" data-topics="Графіка для веб-середовища. Формати зображень, SVG, WebP, AVIF, оптимізація та авторські права." data-icon="🖼️" data-img="img/preview-lesson-7.svg" data-badge="Розділ 7 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">07</span><span class="item-title">7. Графіка для веб-середовища</span></div>
+                  <span class="lesson-tag">Розділ 7</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span><span>УРОК 7 · ГРАФІКА ДЛЯ ВЕБ · SVG · WEBP · AVIF · ЛІЦЕНЗІЇ CC · </span></div></div>
+                </a>
+                <a href="web-multimedia.html" class="course-dropdown-item" data-num="08" data-title="Урок 8: Мультимедіа на веб-сторінках" data-topics="Аудіо та відео в HTML5 (теги audio, video, source, track), MIME-типи, кодеки та інтерактивна медіа-студія." data-icon="🎬" data-img="img/preview-lesson-8.svg" data-badge="Розділ 8 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">08</span><span class="item-title">8. Мультимедіа на веб-сторінках</span></div>
+                  <span class="lesson-tag">Розділ 8</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span><span>УРОК 8 · МУЛЬТИМЕДІА · AUDIO · VIDEO · MIME · WEBVTT · </span></div></div>
+                </a>
+                <a href="css-animations.html" class="course-dropdown-item" data-num="09" data-title="Урок 9: Анімаційні ефекти та переходи" data-topics="Анімаційні ефекти. CSS-переходи (transition), трансформації (transform), ключові кадри (@keyframes) та Практична №8." data-icon="✨" data-img="img/preview-lesson-9.svg" data-badge="Розділ 9 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">09</span><span class="item-title">9. Анімаційні ефекти та переходи</span></div>
+                  <span class="lesson-tag">Розділ 9</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span><span>УРОК 9 · АНІМАЦІЙНІ ЕФЕКТИ · TRANSITION · TRANSFORM · KEYFRAMES · </span></div></div>
+                </a>
+                <a href="js-dom.html" class="course-dropdown-item" data-num="10" data-title="Урок 10: Веб-програмування та інтерактивні сторінки" data-topics="Основи JavaScript, об’єктна модель документа (DOM), пошук елементів, події (addEventListener) та інтерактивна DOM-лабораторія." data-icon="⚡" data-img="img/preview-lesson-10.svg" data-badge="Розділ 10 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">10</span><span class="item-title">10. Веб-програмування та DOM</span></div>
+                  <span class="lesson-tag">Розділ 10</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span><span>УРОК 10 · ВЕБ-ПРОГРАМУВАННЯ · JAVASCRIPT · DOM · ПОДІЇ · </span></div></div>
+                </a>
+                <a href="web-forms.html" class="course-dropdown-item" data-num="11" data-title="Урок 11: Інтерактивні веб-форми. Валідація та збереження даних" data-topics="Елементи HTML5-форм, доступність label/id, клієнтська та серверна валідація, FormData та localStorage." data-icon="📋" data-img="img/preview-lesson-11.svg" data-badge="Розділ 11 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">11</span><span class="item-title">11. Валідація та збереження даних форм</span></div>
+                  <span class="lesson-tag">Розділ 11</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span><span>УРОК 11 · ІНТЕРАКТИВНІ ВЕБ-ФОРМИ · INPUT · ВАЛІДАЦІЯ · LOCALSTORAGE · </span></div></div>
+                </a>
+                <a href="web-api.html" class="course-dropdown-item" data-num="12" data-title="Урок 12: Веб-сервер, база даних та API" data-topics="Архітектура Клієнт–Сервер, HTTP-методи, статус-коди, SQL vs NoSQL, REST API, JSON та fetch() + async/await." data-icon="🔌" data-img="img/preview-lesson-12.svg" data-badge="Розділ 12 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">12</span><span class="item-title">12. Веб-сервер, БД та API</span></div>
+                  <span class="lesson-tag">Розділ 12</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗА ДАНИХ · REST API · FETCH · JSON · </span><span>УРОК 12 · ВЕБ-СЕРВЕР · БАЗА ДАНИХ · REST API · FETCH · JSON · </span></div></div>
+                </a>
+                <a href="web-hosting.html" class="course-dropdown-item" data-num="13" data-title="Урок 13: Хостинг та доменні імена" data-topics="Розміщення сайту в Інтернеті. Хостинг, доменні імена, DNS, SSL/HTTPS, FTP та GitHub Pages." data-icon="🌐" data-img="img/preview-lesson-13.svg" data-badge="Розділ 13 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">13</span><span class="item-title">13. Хостинг та доменні імена</span></div>
+                  <span class="lesson-tag">Розділ 13</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · HTTPS · GITHUB PAGES · </span><span>УРОК 13 · ХОСТИНГ · ДОМЕННІ ІМЕНА · DNS · HTTPS · GITHUB PAGES · </span></div></div>
+                </a>
+                <a href="web-seo.html" class="course-dropdown-item active" data-num="14" data-title="Урок 14: Просування та SEO-оптимізація" data-topics="Пошукова оптимізація (SEO), мета-теги, Open Graph, robots.txt, sitemap.xml та веб-аналітика." data-icon="📈" data-img="img/preview-lesson-14.svg" data-badge="Поточний урок" data-status="current">
+                  <div class="item-left"><span class="item-num">14</span><span class="item-title">14. Просування та SEO-оптимізація</span></div>
+                  <span class="lesson-tag">Ви зараз тут</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · OPEN GRAPH · АНАЛІТИКА · </span><span>УРОК 14 · SEO-ОПТИМІЗАЦІЯ · МЕТА-ТЕГИ · OPEN GRAPH · АНАЛІТИКА · </span></div></div>
+                </a>
+                <a href="final-project.html" class="course-dropdown-item" data-num="15" data-title="Урок 15: Захист власного веб-проєкту" data-topics="Юзабіліті та доступність (a11y), чек-лист тестування, структура презентації та захист підсумкового веб-проєкту." data-icon="🏆" data-img="img/preview-lesson-15.svg" data-badge="Розділ 15 · Доступно" data-status="available">
+                  <div class="item-left"><span class="item-num">15</span><span class="item-title">15. Захист власного веб-проєкту</span></div>
+                  <span class="lesson-tag">Розділ 15</span>
+                  <div class="marquee" aria-hidden="true"><div class="marquee__inner"><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ЮЗАБІЛІТІ · ТЕСТУВАННЯ · ПРЕЗЕНТАЦІЯ · </span><span>УРОК 15 · ЗАХИСТ ВЕБ-ПРОЄКТУ · ЮЗАБІЛІТІ · ТЕСТУВАННЯ · ПРЕЗЕНТАЦІЯ · </span></div></div>
+                </a>
+              </div>
+
+              <!-- Права панель прев'ю -->
+              <div class="marquee-menu-preview" id="marqueeMenuPreview">
+                <div class="preview-card-visual" id="previewLessonVisual">
+                  <img src="img/preview-lesson-14.svg" alt="Урок 14: Просування та SEO-оптимізація" class="preview-card-img" loading="lazy" decoding="async" />
+                </div>
+                <div class="preview-card-content">
+                  <div class="preview-card-meta">
+                    <span class="preview-card-num" id="previewLessonNum">УРОК #14</span>
+                    <span class="lesson-tag current" id="previewLessonBadge">Поточний урок</span>
+                  </div>
+                  <h3 class="preview-card-title" id="previewLessonTitle">Урок 14: Просування та SEO-оптимізація</h3>
+                  <p class="preview-card-topics" id="previewLessonTopics">Пошукова оптимізація (SEO), мета-теги, Open Graph, robots.txt, sitemap.xml та веб-аналітика.</p>
+                  <a href="web-seo.html" class="btn btn-primary preview-card-btn" id="previewLessonBtn">Перейти до уроку →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Навігація по секціях уроку -->
+      <nav class="nav-links" id="navLinks" aria-label="Навігація по уроку">
+        <a href="#meta-tags" class="nav-link">Мета-теги</a>
+        <a href="#indexing" class="nav-link">Індексація</a>
+        <a href="#analytics" class="nav-link">SEO-аудит</a>
+        <a href="#practice" class="nav-link">Практикум</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Перемкнути тему">НІЧ 🌙</button>
+        <button class="burger-menu-btn" id="burgerMenuBtn" type="button" aria-expanded="false" aria-controls="navLinks">МЕНЮ ☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO-СЕКЦІЯ
+         ===================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">📈 УРОК 14 · ПОШУКОВА ОПТИМІЗАЦІЯ</div>
+          <h1 class="hero-title">Просування сайту та <span>SEO-оптимізація</span></h1>
+          <p class="hero-subtitle">
+            Опублікувати сайт — лише половина справи. <strong>SEO (Search Engine Optimization)</strong> допомагає пошуковим системам Google зрозуміти ваш контент і показати його на перших позиціях.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#meta-tags" class="btn btn-primary">Генератор мета-тегів →</a>
+            <a href="#analytics" class="btn btn-secondary">SEO-аудит чек-ліст</a>
+          </div>
+        </div>
+
+        <div class="seo-hero-card" aria-label="Приклад результату пошуку Google">
+          <div class="seo-hero-topbar">
+            <span>🔍 Google SERP Snippet</span>
+            <span>Crawling → Indexing → Ranking</span>
+          </div>
+          <div class="seo-hero-body">
+            <div class="serp-preview">
+              <div class="serp-url">https://my-portfolio.github.io/</div>
+              <h3 class="serp-title">Портфоліо веб-розробника — Проєкти на HTML, CSS та JS</h3>
+              <p class="serp-desc">Навчальні та комерційні веб-проєкти учня 11 класу: адаптивна верстка, інтерактивні інтерфейси, оптимізація швидкості та сучасний дизайн.</p>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:0;">
+              💡 Чіткий <code>&lt;title&gt;</code> (50–60 символів) і змістовний <code>description</code> (120–160 символів) підвищують <strong>CTR</strong> (клікабельність) у пошуку.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 1: МЕТА-ТЕГИ ТА OPEN GRAPH
+         ===================================================================== -->
+    <section class="content-section" id="meta-tags">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 1 · On-Page SEO</span>
+          <h2 class="section-title">Мета-теги та Open Graph для соцмереж</h2>
+          <p class="section-desc">
+            Пошукові роботи та месенджери (Telegram, Instagram, Discord) читають блок <code>&lt;head&gt;</code>, щоб сформувати красиву картку посилання. Спробуйте налаштувати власний сніпет:
+          </p>
+        </div>
+
+        <div class="seo-lab-grid">
+          <div class="seo-panel">
+            <h3>✏️ Налаштування сторінки</h3>
+            <div class="seo-field">
+              <label for="seoTitleInput">
+                <span>&lt;title&gt; (Заголовок)</span>
+                <span class="seo-counter" id="seoTitleCounter">0 / 60</span>
+              </label>
+              <input type="text" id="seoTitleInput" value="Шкільний IT-клуб — Курс вебтехнологій 10–11 клас">
+            </div>
+            <div class="seo-field">
+              <label for="seoDescInput">
+                <span>meta description (Опис)</span>
+                <span class="seo-counter" id="seoDescCounter">0 / 160</span>
+              </label>
+              <textarea id="seoDescInput" rows="3">Інтерактивні уроки з HTML5, CSS3, JavaScript, DOM, API та публікації власних веб-сайтів на GitHub Pages.</textarea>
+            </div>
+            <div class="seo-field">
+              <label for="seoUrlInput"><span>Canonical URL</span></label>
+              <input type="text" id="seoUrlInput" value="https://school-it-club.edu.ua/">
+            </div>
+          </div>
+
+          <div class="seo-panel">
+            <h3>👁️ Прев’ю в Google та готовий код</h3>
+            <div class="serp-preview">
+              <div class="serp-url" id="serpPreviewUrl"></div>
+              <h4 class="serp-title" id="serpPreviewTitle"></h4>
+              <p class="serp-desc" id="serpPreviewDesc"></p>
+            </div>
+            <pre class="seo-code-box" id="seoCodeOutput"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 2: ІНДЕКСАЦІЯ (ROBOTS.TXT ТА SITEMAP.XML)
+         ===================================================================== -->
+    <section class="content-section" id="indexing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 2 · Технічне SEO</span>
+          <h2 class="section-title">Індексація: robots.txt та sitemap.xml</h2>
+          <p class="section-desc">
+            Файл <code>robots.txt</code> у корені сайту вказує пошуковим ботам (Googlebot), які розділи можна сканувати, а які — ні. А <code>sitemap.xml</code> містить повну карту всіх сторінок сайту.
+          </p>
+        </div>
+
+        <div class="seo-lab-grid">
+          <div class="seo-panel">
+            <h3>⚙️ Конструктор robots.txt</h3>
+            <div class="robots-toggles">
+              <label class="robots-toggle-label">
+                <input type="checkbox" id="robotsAllowAll" checked>
+                <span>Дозволити індексацію сайту (<code>Allow: /</code>)</span>
+              </label>
+              <label class="robots-toggle-label">
+                <input type="checkbox" id="robotsDisallowAdmin" checked>
+                <span>Заборонити адмін-панель (<code>Disallow: /admin/</code>)</span>
+              </label>
+              <label class="robots-toggle-label">
+                <input type="checkbox" id="robotsDisallowPrivate">
+                <span>Заборонити службову папку (<code>Disallow: /private/</code>)</span>
+              </label>
+              <label class="robots-toggle-label">
+                <input type="checkbox" id="robotsIncludeSitemap" checked>
+                <span>Вказати шлях до <code>sitemap.xml</code></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="seo-panel">
+            <h3>📄 Згенерований файл robots.txt</h3>
+            <pre class="seo-code-box" id="robotsOutput"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 3: ВЕБ-АНАЛІТИКА ТА SEO-АУДИТ
+         ===================================================================== -->
+    <section class="content-section" id="analytics">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 3 · Аналітика та якість</span>
+          <h2 class="section-title">Веб-аналітика та SEO-аудит сайту</h2>
+          <p class="section-desc">
+            Інструменти на кшталт <strong>Google Search Console</strong>, <strong>Google Analytics 4</strong> та <strong>Lighthouse</strong> показують, за якими запитами приходять користувачі та наскільки швидко працює сайт (LCP, INP, CLS).
+          </p>
+        </div>
+
+        <div class="seo-checklist-box">
+          <div class="seo-score-header">
+            <h3 style="margin:0;">✅ Чек-ліст готовності сайту до SEO</h3>
+            <strong id="seoScoreText" style="font-family:var(--font-mono); color:var(--accent-primary);">0 / 8 (0%)</strong>
+          </div>
+          <div class="seo-score-bar-track">
+            <div class="seo-score-bar-fill" id="seoScoreBar"></div>
+          </div>
+
+          <div class="seo-checks-grid">
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox" checked><span>Унікальний <code>&lt;title&gt;</code> на кожній сторінці (до 60 символів)</span></label>
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox" checked><span>Заповнений <code>&lt;meta name="description"&gt;</code></span></label>
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox"><span>Один головний заголовок <code>&lt;h1&gt;</code> та логічні <code>&lt;h2&gt;–&lt;h3&gt;</code></span></label>
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox"><span>Усі зображення мають описовий атрибут <code>alt</code></span></label>
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox"><span>Налаштована адаптивність (<code>viewport</code>, Mobile-First)</span></label>
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox"><span>Сайт працює по захищеному протоколу <code>HTTPS</code></span></label>
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox"><span>Додано Open Graph теги для красивого поширення в соцмережах</span></label>
+            <label class="seo-check-item"><input type="checkbox" class="seo-audit-checkbox"><span>Створено <code>robots.txt</code> та <code>sitemap.xml</code></span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         СЕКЦІЯ 4: ПРАКТИЧНА РОБОТА
+         ===================================================================== -->
+    <section class="content-section" id="practice">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Частина 4 · Закріплення</span>
+          <h2 class="section-title">Практична робота №13: SEO-оптимізація власного сайту</h2>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion-item active">
+            <button class="accordion-header" type="button" aria-expanded="true">
+              <span>🛠️ Завдання та критерії оцінювання</span>
+              <span class="accordion-icon">−</span>
+            </button>
+            <div class="accordion-content" style="display: block;">
+              <p><strong>Завдання:</strong> Проведіть SEO-оптимізацію свого опублікованого сайту та перевірте його через вбудований аудит <strong>Chrome DevTools → Lighthouse</strong>.</p>
+              <ol style="margin-left: 1.25rem; line-height: 1.8; margin-bottom: 1rem;">
+                <li>Додайте оптимізовані <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code> та Open Graph теги (<code>og:title</code>, <code>og:description</code>).</li>
+                <li>Перевірте ієрархію заголовків (один <code>&lt;h1&gt;</code>) та атрибути <code>alt</code> для всіх зображень.</li>
+                <li>Створіть у корені проєкту файл <code>robots.txt</code>.</li>
+                <li>Запустіть Lighthouse (категорія SEO) та досягніть оцінки <strong>90+ балів</strong>.</li>
+              </ol>
+              <p><strong>Критерії оцінювання:</strong></p>
+              <ul style="margin-left: 1.25rem; line-height: 1.75;">
+                <li><strong>1–6 балів:</strong> додано базові <code>&lt;title&gt;</code> та <code>description</code>.</li>
+                <li><strong>7–9 балів:</strong> додано Open Graph теги, перевірено <code>h1</code> та <code>alt</code>.</li>
+                <li><strong>10 балів:</strong> додано <code>robots.txt</code> і пройдено аудит Lighthouse SEO ≥ 90.</li>
+                <li><strong>11–12 балів:</strong> створено <code>sitemap.xml</code>, оптимізовано зображення (WebP/lazy) та досягнуто 100/100 у Lighthouse SEO.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         НИЖНЯ НАВІГАЦІЯ МІЖ УРОКАМИ (PAGER)
+         ===================================================================== -->
+    <section class="lesson-pager-section" aria-label="Навігація між уроками">
+      <div class="container">
+        <div class="lesson-pager">
+          <a href="web-hosting.html" class="lesson-pager-card prev" title="Перейти до Уроку 13">
+            <span class="lesson-pager-direction">← Попередній урок</span>
+            <span class="lesson-pager-title">Урок 13: Хостинг та доменні імена</span>
+            <span class="lesson-pager-sub">DNS, SSL/HTTPS, види хостингу та GitHub Pages</span>
+          </a>
+
+          <button type="button" class="lesson-pager-all-btn" id="pagerAllLessonsBtn" title="Відкрити список усіх уроків курсу">
+            <span>📚 Усі уроки</span>
+            <span style="font-size: 0.72rem; opacity: 0.8;">(Програма курсу)</span>
+          </button>
+
+          <a href="final-project.html" class="lesson-pager-card next" title="Перейти до Уроку 15">
+            <span class="lesson-pager-direction">Наступний урок →</span>
+            <span class="lesson-pager-title">Урок 15: Захист власного веб-проєкту</span>
+            <span class="lesson-pager-sub">Юзабіліті, тестування, презентація та фінальний захист</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Підвал сайту -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-badge">&lt;/&gt;</span>
+            <span>Вебтехнології 10–11 класи</span>
+          </div>
+          <p class="footer-text">
+            Інтерактивний навчальний онлайн-курс зі створення сучасних веб-сайтів для старшокласників за програмою підручника Н. В. Речич (Видавництво «Ранок») із сучасними стандартами 2026 року.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4 class="footer-heading">Корисні ресурси до Уроку 14</h4>
+          <ul>
+            <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">Google: Посібник із SEO для початківців</a></li>
+            <li><a href="https://ogp.me/" target="_blank" rel="noopener noreferrer">Open Graph Protocol</a></li>
+            <li><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights / Lighthouse</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Інтерактивний веб-курс «Вебтехнології». Урок 14: Просування та SEO-оптимізація.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипти: core.js -> seo-lesson.js -->
+  <script src="js/core.js?v=11"></script>
+  <script src="js/seo-lesson.js?v=1"></script>
+</body>
+</html>
